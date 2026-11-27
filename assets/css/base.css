@@ -1,0 +1,90 @@
+/* ─────────────────────────────────────────────────────────────
+   Kamil Nadaf — shared styles (every page loads this file)
+   Colours come from content.yml (theme) through the variables
+   below. The values here are only the fallback.
+   Page-specific styles live in assets/css/pages/<page>.css
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --ink: #111519;
+  --paper: #E6EAEA;
+  --paper2: #DCE2E2;
+  --accent: #1E5E3F;
+  --accent-bright: #3FD27A;
+  --hero-hi: #D7DBDA;
+  --hero-lo: #9EA4A3;
+  --light: #F6F7F4;
+
+  --f-display: 'Big Shoulders Display', Impact, sans-serif;
+  --f-label: 'Big Shoulders Text', sans-serif;
+  --f-name: 'Gloock', Georgia, serif;
+  --f-script: 'Great Vibes', cursive;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-body: 'Spectral', Georgia, serif;
+}
+
+/* soft cross-fade when moving between pages (Chrome, Edge, Safari 18+) */
+@view-transition { navigation: auto; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 18px; line-height: 1.6; overflow-x: hidden; }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: .72; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+
+.wrap { max-width: 1380px; margin: 0 auto; padding-left: 48px; padding-right: 48px; }
+.section { padding-top: 96px; padding-bottom: 96px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* type */
+.d { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; line-height: .86; font-size: clamp(56px, 7vw, 108px); }
+.lb { font-family: var(--f-label); font-weight: 600; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; }
+.lb.small { font-size: 10px; }
+.sr { font-family: var(--f-serif); font-style: italic; font-weight: 500; font-size: 18px; }
+.accent { color: var(--accent); }
+.lede { font-size: 19px; max-width: 520px; }
+.body { margin-top: 20px; max-width: 560px; line-height: 1.7; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-line { border: 1.5px solid var(--ink); min-height: 44px; }
+
+/* ── NAV ─────────────────────────────────────────────────── */
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-top: 22px; padding-bottom: 22px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .lb { font-size: 14px; letter-spacing: .2em; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 12px; }
+.nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav-links a[aria-current="page"] { border-bottom-color: var(--accent); }
+.nav .btn-line { font-size: 12px; padding: 0 20px; }
+.nav .btn-line[aria-current="page"] { background: var(--ink); color: var(--paper); }
+
+/* ── PAGE HEAD (every page except home) ──────────────────── */
+.page-head { background-color: var(--hero-lo);
+  background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.4px), radial-gradient(ellipse at 30% 30%, var(--hero-hi) 0%, var(--hero-lo) 100%);
+  background-size: 4px 4px, 100% 100%; border-bottom: 1.5px solid var(--ink); }
+.page-head .wrap { padding-top: 56px; padding-bottom: 72px; }
+.ph-script { font-family: var(--f-script); font-size: clamp(30px, 3.4vw, 48px); line-height: 1.1; color: var(--accent); }
+.page-head h1 { margin-top: 10px; max-width: 1000px; font-size: clamp(60px, 9vw, 140px); }
+.page-head .lede { margin-top: 26px; }
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+.foot { background: var(--ink); color: var(--paper); }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-top: 26px; padding-bottom: 26px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 11px; }
+
+/* ── SMALL SCREENS ───────────────────────────────────────── */
+@media (max-width: 760px) {
+  .wrap { padding-left: 22px; padding-right: 22px; }
+  .section { padding-top: 64px; padding-bottom: 64px; }
+  .page-head .wrap { padding-top: 40px; padding-bottom: 52px; }
+  .nav-links { gap: 4px 20px; }
+}
+
+/* ── REDUCED MOTION / motion: false ──────────────────────── */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+.no-motion *, .no-motion *::before, .no-motion *::after { animation: none !important; transition: none !important; }

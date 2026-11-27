@@ -1,0 +1,10 @@
+/* Publications page: big year on the left, paper on the right */
+.entries { display: flex; flex-direction: column; }
+.entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: baseline; padding: 30px 0; border-top: 1.5px solid var(--ink); }
+.entries .entry:last-child { border-bottom: 1.5px solid var(--ink); }
+.entry .yr { font-family: var(--f-display); font-weight: 900; font-size: 84px; line-height: .85; color: var(--accent); }
+.entry .lb { font-size: 12px; }
+.entry h2 { margin-top: 10px; font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.4vw, 46px); line-height: .98; }
+.entry .sr { margin-top: 8px; font-size: 20px; }
+.underline { display: inline-block; margin-top: 34px; font-size: 12px; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+@media (max-width: 760px) { .entry { grid-template-columns: minmax(0, 1fr); gap: 8px; } .entry .yr { font-size: 56px; } }

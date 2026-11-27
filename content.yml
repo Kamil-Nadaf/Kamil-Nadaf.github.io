@@ -34,6 +34,46 @@ person:
   vertical_text: 时间之箭          # vertical text on the right of the hero
   vertical_caption: The arrow of time
 
+# ── Pages ────────────────────────────────────────────────────
+# One entry per page. Order here = order in the menu and on the home page.
+# Each page is its own file (for example research.html) with its own
+# stylesheet in assets/css/pages/ and script in assets/js/pages/.
+pages:
+  - id: research
+    label: Research
+    href: research.html
+    teaser: The engines behind gamma-ray bursts, and the signals they leave behind.
+    art: assets/media/jets.jpg
+  - id: journey
+    label: Journey
+    href: journey.html
+    teaser: Five places, stacked one on top of the other.
+    ink: assets/media/tree-ink.png
+  - id: about
+    label: About
+    href: about.html
+    teaser: A physicist who paints, and plays a little violin.
+  - id: studio
+    label: Studio
+    href: studio.html
+    teaser: Black holes next to violins. Sketches and paintings.
+    ink: assets/media/sketchbook-ink.png
+  - id: publications
+    label: Publications
+    href: publications.html
+    teaser: Papers and preprints.
+  - id: talks
+    label: Talks
+    href: talks.html
+    teaser: Talks, posters and seminars.
+  - id: contact
+    label: Contact
+    href: contact.html
+    teaser: Collaborations, questions, or a good book on entropy.
+
+home:
+  doors_title: Where to next
+
 # ── Moving strip under the hero ──────────────────────────────
 ticker:
   - Fragments of time
@@ -67,9 +107,10 @@ research:
       poster: assets/media/waves.jpg
 
 # ── Journey (oldest first; the last one is "now") ────────────
+# Add a new stop at the END of this list. It appears as a new block on top of the stack.
 journey:
-  title: Every choice branches time
-  intro: Five points on one timeline, from the roots to the crown. Pick one to read what happened there.
+  title: Every choice branches my timeline
+  intro: Each block is a place I worked. The newest sits on top. Select a block to read about it.
   stops:
     - year: "2022"
       short: NIT Jamshedpur
@@ -77,30 +118,35 @@ journey:
       role: MSc in Physics, 2022 to 2024
       mentor: Where the path began
       text: "[What first drew you to astrophysics.]"
+      topics: "[topics, tools, methods]"
     - year: "2024"
       short: IIA Bengaluru
       place: Indian Institute of Astrophysics, Bengaluru
       role: Master's thesis
       mentor: with Dr. Anusha L. S.
       text: "[What your thesis was about, in one or two sentences.]"
+      topics: "[topics, tools, methods]"
     - year: "[Year]"
       short: ARIES Nainital
       place: ARIES, Nainital
       role: Research
       mentor: with Dr. Jagdish C. Joshi
       text: "[What you worked on at ARIES.]"
+      topics: "[topics, tools, methods]"
     - year: "[Year]"
       short: IUCAA Pune
       place: IUCAA, Pune
       role: Research project
       mentor: with Dr. Apratim Ganguly
       text: "[What the IUCAA project explored.]"
+      topics: "[topics, tools, methods]"
     - year: Now
       short: Nanjing University
       place: Nanjing University
       role: PhD, gamma-ray bursts
       mentor: with Prof. Bin-Bin Zhang
       text: "[What you are working on now, and the question driving it.]"
+      topics: "[topics, tools, methods]"
 
 # ── About ────────────────────────────────────────────────────
 about:
@@ -110,6 +156,15 @@ about:
     I love general relativity, quantum mechanics, quantum field theory
     and electrodynamics. Away from the desk I paint and sketch, play the
     violin and piano, and collect old and new technology.
+  interests:
+    - title: Physics
+      items: [General relativity, Quantum mechanics, Quantum field theory, Electrodynamics, Black holes, Neutron stars, Time and entropy]
+    - title: Art and music
+      items: [Painting, Sketching, Violin, Piano, Hans Zimmer]
+    - title: Stories
+      items: [Loki, The Lord of the Rings, Marvel, Harry Potter, Interstellar, Inception]
+    - title: Technology
+      items: [New technology, Retro technology]
   photo: ""                   # e.g. assets/media/portrait.png (transparent background works best)
   now_playing:
     label: Now playing in the office
@@ -133,6 +188,7 @@ studio:
 
 # ── Publications ─────────────────────────────────────────────
 publications:
+  title: Publications
   ads_link: "https://ui.adsabs.harvard.edu/"
   items:
     - year: "[Year]"
@@ -148,14 +204,16 @@ publications:
 
 # ── Talks ────────────────────────────────────────────────────
 talks:
-  - date: "[Date]"
-    venue: "[Venue]"
-    title: "[Talk title]"
-    link: ""
-  - date: "[Date]"
-    venue: "[Venue]"
-    title: "[Talk title]"
-    link: ""
+  title: Talks
+  items:
+    - date: "[Date]"
+      venue: "[Venue]"
+      title: "[Talk title]"
+      link: ""
+    - date: "[Date]"
+      venue: "[Venue]"
+      title: "[Talk title]"
+      link: ""
 
 # ── Contact and links ────────────────────────────────────────
 contact:

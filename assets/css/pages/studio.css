@@ -1,0 +1,14 @@
+/* Studio page: sketchbook ink print, process steps, gallery */
+.split { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+.side { flex: 1 1 240px; }
+.book-wrap { flex: 1 1 720px; transform: rotate(-1.5deg); }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; font-size: 14px; }
+.steps li { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1.5px solid var(--ink); }
+.steps li::before { content: ""; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); flex: none; }
+.book { aspect-ratio: 1352 / 1086; background: var(--ink); -webkit-mask: url(../../media/sketchbook-ink.png) center / 100% 100% no-repeat; mask: url(../../media/sketchbook-ink.png) center / 100% 100% no-repeat; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; padding-bottom: 100px; }
+.gallery:empty { display: none; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1.5px solid var(--ink); }
+.gallery figcaption { margin-top: 10px; }
+@media (max-width: 760px) { .book-wrap { transform: none; } }

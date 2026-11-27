@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Kamil Nadaf</title>
+  <meta name="description" content="About Kamil Nadaf.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@600&family=Cormorant+Garamond:ital,wght@1,500&family=Gloock&family=Great+Vibes&family=Noto+Serif+SC:wght@600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages/about.css">
+</head>
+<body>
+
+<header id="site-header" class="nav wrap"></header>
+
+<main id="main">
+<section class="page-head">
+    <div class="wrap">
+      <p class="ph-script" data-page="about"></p>
+      <h1 class="d" data-k="about.title"></h1>
+      <p class="lede" data-k="about.lead"></p>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <div class="portrait-col">
+      <div class="sel sel-a"><span></span><span></span></div>
+      <div class="sel sel-b"></div>
+      <div class="portrait" id="portrait"><span class="lb">Your portrait,<br>posterised in ink</span></div>
+      <div class="player" id="player">
+        <div class="player-row">
+          <button class="play" id="play" aria-label="Pause">
+            <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+            <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z" fill="currentColor"/></svg>
+          </button>
+          <div>
+            <p class="lb small accent" data-k="about.now_playing.label"></p>
+            <p class="d player-title" data-k="about.now_playing.title"></p>
+            <p class="sr" data-k="about.now_playing.artist"></p>
+          </div>
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="bar"><div class="prog"></div></div>
+      </div>
+    </div>
+    <div class="bio">
+      <p class="body" data-k="about.text"></p>
+      <div class="interests" id="interests"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer" class="foot"></footer>
+
+<script src="assets/js/js-yaml.min.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pages/about.js"></script>
+</body>
+</html>
