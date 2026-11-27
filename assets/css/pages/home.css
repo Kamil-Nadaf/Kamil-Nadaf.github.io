@@ -16,8 +16,8 @@
 .script { position: absolute; left: .4%; top: 1%; font-family: var(--f-script); font-size: 2.6cqw; line-height: 1.2; }
 .with { position: absolute; left: 1.1%; top: 10.5%; font-family: var(--f-body); font-weight: 500; font-size: 1.5cqw; }
 .name { position: absolute; left: 0; right: 0; top: 14%; display: block; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; color: var(--light); z-index: 2; }
-/* the same name in green, pushed down and left behind the light one */
-.name-accent { color: var(--accent); z-index: 1; transform: translate(-1.1cqw, 1.3cqw); pointer-events: none; position: absolute; left: 0; right: 0; top: 14%; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; }
+/* the same name in green, shown only inside a box, so the letters are half green (as on the reference poster) */
+.name-accent { color: var(--accent); z-index: 2; pointer-events: none; position: absolute; left: 0; right: 0; top: 14%; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; clip-path: inset(40% 74% 0 0); }
 
 /* clock + GRB art, rendered by tools/clock_grb.py; sits in front of the name */
 .hero-art { position: absolute; left: 47%; top: -4%; width: 50%; margin: 0; z-index: 3; }
