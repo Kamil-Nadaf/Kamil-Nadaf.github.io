@@ -1,0 +1,175 @@
+# ─────────────────────────────────────────────────────────────
+#  Kamil Nadaf — website content
+#  Edit this one file to update the whole site.
+#  Rules: keep the indentation (spaces, not tabs). Text with a
+#  colon ":" in it should be wrapped in "double quotes".
+#  Anything in [square brackets] is a placeholder to replace.
+# ─────────────────────────────────────────────────────────────
+
+# ── Colours ──────────────────────────────────────────────────
+# Pick a preset (jade, crimson, indigo) or write "custom"
+# and set the custom colours below.
+theme:
+  preset: jade
+  custom:
+    accent: "#1E5E3F"     # deep accent (text, dots, frames)
+    accent_bright: "#3FD27A"  # bright accent (selection boxes, ticker stars)
+    paper: "#E6EAEA"      # page background
+    ink: "#111519"        # text and ink prints
+  motion: true            # false = turn all animation off
+
+# ── Who you are ──────────────────────────────────────────────
+person:
+  name: Kamil Nadaf
+  title_script: Journey Through the Cosmos
+  role: PhD student
+  institute: School of Astronomy and Space Science, Nanjing University
+  supervisor: Prof. Bin-Bin Zhang
+  field: Gamma-ray bursts
+  intro: >-
+    PhD student studying gamma-ray bursts at the School of Astronomy
+    and Space Science, Nanjing University, with Prof. Bin-Bin Zhang.
+    Physicist by day, painter by night.
+  email: "[your email]"
+  vertical_text: 时间之箭          # vertical text on the right of the hero
+  vertical_caption: The arrow of time
+
+# ── Moving strip under the hero ──────────────────────────────
+ticker:
+  - Fragments of time
+  - Relativistic jets
+  - Colliding neutron stars
+  - Ripples in spacetime
+  - Entropy only goes one way
+
+# ── Research ─────────────────────────────────────────────────
+# video: a short looping .mp4 in assets/media (poster = still image)
+research:
+  title: Drawn in gamma rays
+  intro: >-
+    Gamma-ray bursts are the brightest explosions since the Big Bang.
+    I study the engines that power them and the signals they leave behind.
+  items:
+    - tag: Jets
+      title: Jets and central engines
+      text: How a newborn black hole or magnetar punches relativistic jets through a collapsing star.
+      video: assets/media/jets.mp4
+      poster: assets/media/jets.jpg
+    - tag: Mergers
+      title: Neutron star mergers
+      text: Two dead stars spiral in and collide, powering a short burst and forging heavy elements.
+      video: assets/media/merger.mp4
+      poster: assets/media/merger.jpg
+    - tag: Waves
+      title: Gravitational waves
+      text: Ripples in spacetime that arrive with the light, so one event can be heard and seen.
+      video: assets/media/waves.mp4
+      poster: assets/media/waves.jpg
+
+# ── Journey (oldest first; the last one is "now") ────────────
+journey:
+  title: Every choice branches time
+  intro: Five points on one timeline, from the roots to the crown. Pick one to read what happened there.
+  stops:
+    - year: "2022"
+      short: NIT Jamshedpur
+      place: NIT Jamshedpur
+      role: MSc in Physics, 2022 to 2024
+      mentor: Where the path began
+      text: "[What first drew you to astrophysics.]"
+    - year: "2024"
+      short: IIA Bengaluru
+      place: Indian Institute of Astrophysics, Bengaluru
+      role: Master's thesis
+      mentor: with Dr. Anusha L. S.
+      text: "[What your thesis was about, in one or two sentences.]"
+    - year: "[Year]"
+      short: ARIES Nainital
+      place: ARIES, Nainital
+      role: Research
+      mentor: with Dr. Jagdish C. Joshi
+      text: "[What you worked on at ARIES.]"
+    - year: "[Year]"
+      short: IUCAA Pune
+      place: IUCAA, Pune
+      role: Research project
+      mentor: with Dr. Apratim Ganguly
+      text: "[What the IUCAA project explored.]"
+    - year: Now
+      short: Nanjing University
+      place: Nanjing University
+      role: PhD, gamma-ray bursts
+      mentor: with Prof. Bin-Bin Zhang
+      text: "[What you are working on now, and the question driving it.]"
+
+# ── About ────────────────────────────────────────────────────
+about:
+  title: A physicist who paints
+  lead: I study gamma-ray bursts, but the question under all of it is time, and why entropy only lets it run one way.
+  text: >-
+    I love general relativity, quantum mechanics, quantum field theory
+    and electrodynamics. Away from the desk I paint and sketch, play the
+    violin and piano, and collect old and new technology.
+  photo: ""                   # e.g. assets/media/portrait.png (transparent background works best)
+  now_playing:
+    label: Now playing in the office
+    title: Time
+    artist: Hans Zimmer
+
+# ── Studio ───────────────────────────────────────────────────
+studio:
+  title: From the sketchbook
+  text: Black holes next to violins. Paintings, pencil studies and notes on sound and time.
+  image: assets/media/sketchbook-ink.png
+  steps:
+    - Pencil sketch
+    - Ink
+    - Gouache and colour
+  # Add your artworks here (they appear in a gallery under the sketchbook):
+  gallery: []
+  #  - image: assets/media/art/painting-1.jpg
+  #    title: Event horizon
+  #    year: "2025"
+
+# ── Publications ─────────────────────────────────────────────
+publications:
+  ads_link: "https://ui.adsabs.harvard.edu/"
+  items:
+    - year: "[Year]"
+      journal: "[Journal]"
+      title: "[Paper title]"
+      authors: "[Authors]"
+      link: ""
+    - year: "[Year]"
+      journal: "[Journal]"
+      title: "[Paper title]"
+      authors: "[Authors]"
+      link: ""
+
+# ── Talks ────────────────────────────────────────────────────
+talks:
+  - date: "[Date]"
+    venue: "[Venue]"
+    title: "[Talk title]"
+    link: ""
+  - date: "[Date]"
+    venue: "[Venue]"
+    title: "[Talk title]"
+    link: ""
+
+# ── Contact and links ────────────────────────────────────────
+contact:
+  title: Let's talk about the universe
+  text: Collaborations, questions, or a good book on entropy.
+  links:
+    - label: GitHub
+      url: "https://github.com/Kamil-Nadaf"
+    - label: GitLab
+      url: ""
+    - label: LinkedIn
+      url: ""
+    - label: ORCID
+      url: ""
+    - label: Google Scholar
+      url: ""
+  footer_line: Some timelines never end.
