@@ -1,7 +1,7 @@
 /* Home page: hero, ticker, door tiles */
 
 /* ── HERO ─────────────────────────────────────────────────── */
-.hero { position: relative; overflow: hidden; padding: 30px 48px 64px;
+.hero { --hero-hi: #B9BEBD; --hero-lo: #8A9090; position: relative; overflow: hidden; padding: 30px 48px 64px;
   background-color: var(--hero-lo);
   background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.4px), radial-gradient(ellipse at 40% 40%, var(--hero-hi) 0%, var(--hero-lo) 100%);
   background-size: 4px 4px, 100% 100%; }
@@ -15,20 +15,13 @@
 .hero-title { position: static; font-weight: 400; }
 .script { position: absolute; left: .4%; top: 1%; font-family: var(--f-script); font-size: 2.6cqw; line-height: 1.2; }
 .with { position: absolute; left: 1.1%; top: 10.5%; font-family: var(--f-body); font-weight: 500; font-size: 1.5cqw; }
-.name { position: absolute; left: 0; right: 0; top: 16%; display: block; font-family: var(--f-name); font-size: 15.6cqw; line-height: .88; letter-spacing: -.01em; text-transform: uppercase; color: var(--ink); }
-.name-accent { color: var(--accent); clip-path: inset(0 8% 0 56%); pointer-events: none; }
+.name { position: absolute; left: 0; right: 0; top: 14%; display: block; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; color: var(--light); z-index: 2; }
+/* the same name in green, pushed down and left behind the light one */
+.name-accent { color: var(--accent); z-index: 1; transform: translate(-1.1cqw, 1.3cqw); pointer-events: none; position: absolute; left: 0; right: 0; top: 14%; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; }
 
-.frame { position: absolute; left: 56%; top: 4%; width: 36%; height: 92%; margin: 0; border: 1.5px solid var(--accent-bright); }
-.frame .h { position: absolute; width: 9px; height: 9px; background: var(--accent-bright); }
-.frame .tl { left: -5px; top: -5px; } .frame .tr { right: -5px; top: -5px; } .frame .bl { left: -5px; bottom: -5px; } .frame .br { right: -5px; bottom: -5px; }
-.frame .tag { position: absolute; left: -1.5px; top: -24px; padding: 3px 8px; background: var(--accent-bright); color: var(--ink); font-size: 10px; letter-spacing: .14em; }
-.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.clock { position: absolute; left: 50%; top: 50%; width: 106%; transform: translate(-50%, -50%); overflow: visible; }
-.clock .ln { fill: none; stroke: var(--ink); }
-.clock .numerals { font-family: var(--f-serif); font-style: normal; font-size: 24px; font-weight: 600; fill: var(--ink); }
-.clock .disk { fill: var(--light); stroke: var(--ink); stroke-width: 2; }
-.clock .fill-ink, .clock .knots { fill: var(--ink); }
-.clock .core { fill: var(--ink); stroke: var(--light); stroke-width: 2.5; }
+/* clock + GRB art, rendered by tools/clock_grb.py; sits in front of the name */
+.hero-art { position: absolute; left: 47%; top: -4%; width: 50%; margin: 0; z-index: 3; }
+.hero-art img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%); }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 18px; }
 .intro { max-width: 470px; }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -81,5 +74,9 @@
   .with { font-size: 16px; margin-top: 6px; }
   .name { font-size: 22vw; margin-top: 4px; }
   .name-accent { display: none; }
-  .frame { position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 1; margin-top: 40px; }
+  .hero-art { position: relative; left: auto; top: auto; width: 100%; margin-top: 8px; }
 }
+
+/* fine film grain over the hero, as on the reference poster */
+.hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
