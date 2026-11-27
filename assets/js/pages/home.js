@@ -1,8 +1,6 @@
 /* Home page: the moving strip and one door tile per page (from content.yml → pages) */
 Site.ready.then(function (data) {
   var esc = Site.esc;
-  var art = document.getElementById('clock-art');
-  if (art && Site.reduceMotion) art.src = 'assets/media/clock-grb.png';   // still image for reduced motion
 
   if (data.ticker && data.ticker.length) {
     var one = data.ticker.map(function (t) { return esc(t) + '<span class="star" aria-hidden="true">✦</span>'; }).join('');

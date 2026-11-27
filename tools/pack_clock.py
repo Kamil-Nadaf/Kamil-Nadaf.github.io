@@ -1,26 +1,33 @@
 """
-pack_clock.py — turn Manim's transparent PNG frames into the hero animation.
+pack_clock.py — finish the two Manim stills for the hero.
 
 Manim's Cairo renderer writes premultiplied colours into transparent PNGs, so
-translucent shapes come out darker than they should. This script divides the
-colour by alpha, then packs an animated WebP (and a still PNG for reduced motion).
+see-through shapes come out darker than they should. This divides colour by
+alpha, adds a fixed paper-tooth grain to the pencil lines, and saves WebPs.
 
-  python3 tools/pack_clock.py <frames-dir> [out-dir]
+  python3 tools/pack_clock.py <ClockGRB.png> <ClockDots.png> [out-dir]
 """
-import glob, os, subprocess, sys, tempfile
+import os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
-src = sys.argv[1]
-out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), "..", "assets", "media")
-tmp = tempfile.mkdtemp()
-frames = sorted(glob.glob(os.path.join(src, "*.png")))
-for i, f in enumerate(frames):
-    a = np.asarray(Image.open(f).convert("RGBA")).astype(np.float32)
+base, dots = sys.argv[1], sys.argv[2]
+out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "media")
+
+
+def finish(path, grain=True):
+    a = np.asarray(Image.open(path).convert("RGBA")).astype(np.float32)
     al = a[..., 3:4] / 255.0
     a[..., :3] = np.clip(a[..., :3] / np.maximum(al, 1e-4), 0, 255)
-    Image.fromarray(a.astype(np.uint8), "RGBA").save(os.path.join(tmp, f"f{i:04d}.png"))
-subprocess.check_call(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "20", "-i", os.path.join(tmp, "f%04d.png"),
-                       "-vf", "fps=15,scale=560:560:flags=lanczos", "-loop", "0", "-c:v", "libwebp_anim",
-                       "-quality", "60", "-compression_level", "4", os.path.join(out, "clock-grb.webp")])
-Image.open(os.path.join(tmp, f"f{len(frames)//4:04d}.png")).resize((560, 560), Image.LANCZOS).save(os.path.join(out, "clock-grb.png"))
+    if grain:
+        h, w = a.shape[:2]
+        g = Image.fromarray((np.random.default_rng(3).random((h, w)) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8))
+        g = np.asarray(g).astype(np.float32)
+        g = (g - g.min()) / (g.max() - g.min())
+        a[..., 3] *= 0.6 + 0.4 * np.clip((g - .25) * 2.2, 0, 1)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
+finish(base).save(os.path.join(out, "clock-grb.webp"), "WEBP", quality=86, method=6)
+finish(dots, grain=False).save(os.path.join(out, "clock-dots.webp"), "WEBP", quality=90, method=6)
+print("saved", out)

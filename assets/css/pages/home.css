@@ -20,8 +20,19 @@
 .name-accent { color: var(--accent); z-index: 2; pointer-events: none; position: absolute; left: 0; right: 0; top: 14%; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; clip-path: inset(40% 74% 0 0); }
 
 /* clock + GRB art, rendered by tools/clock_grb.py; sits in front of the name */
-.hero-art { position: absolute; left: 47%; top: -4%; width: 50%; margin: 0; z-index: 3; }
-.hero-art img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%); }
+/* clock + GRB: a Manim pencil drawing (tools/clock_grb.py) with two light CSS animations on top */
+.hero-art { position: absolute; left: 47%; top: -6%; width: 52%; aspect-ratio: 1; margin: 0; z-index: 3;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 80%, transparent 118%); mask-image: radial-gradient(circle closest-side, #000 80%, transparent 118%); }
+.hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ca-dots { animation: spin 120s linear infinite reverse; }
+/* a pale band runs outward along each jet; the triangles match ANG, L and half in clock_grb.py */
+.ca-jet { position: absolute; inset: 0; background: linear-gradient(45deg, transparent 47.6%, rgba(255,251,240,.85) 50%, transparent 52.4%) 50% 50% / 300% 300% no-repeat; mix-blend-mode: screen; opacity: 0; }
+.ca-up { clip-path: polygon(53.1% 46.9%, 97.7% -11.9%, 111.9% 2.3%); animation: jetUp 3.6s cubic-bezier(.25,.6,.35,1) infinite; }
+.ca-down { clip-path: polygon(46.9% 53.1%, 2.3% 111.9%, -11.9% 97.7%); animation: jetDown 3.6s cubic-bezier(.25,.6,.35,1) infinite; }
+@keyframes jetUp { 0% { background-position: 50% 50%; opacity: 0; } 12% { opacity: 1; } 100% { background-position: 4% 96%; opacity: 0; } }
+@keyframes jetDown { 0% { background-position: 50% 50%; opacity: 0; } 12% { opacity: 1; } 100% { background-position: 96% 4%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ca-dots, .ca-jet { animation: none; } }
+.no-motion .ca-dots, .no-motion .ca-jet { animation: none; }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 18px; }
 .intro { max-width: 470px; }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
