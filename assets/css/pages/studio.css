@@ -85,41 +85,64 @@
 .front .shade { background: linear-gradient(90deg, rgba(70,40,10,.32), rgba(70,40,10,.08) 4%, transparent 12%); }
 .back .shade { background: linear-gradient(270deg, rgba(70,40,10,.32), rgba(70,40,10,.08) 4%, transparent 12%); }
 
-/* covers: green leather, gold tooling, brass corners */
+/* covers: worn, mottled green leather with stitching, painted leaves, straps and charms */
+.nb { --leather: #34422d; --sage: #a9b58f; --brass: #b08a4a; --brass-hi: #e7cf8e; --strap: #4a3524;
+  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='700'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.016' numOctaves='5' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .1 0 0 0 0 .06 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='700'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .46 0 0 0 0 .33 -2.2 0 0 0 .78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"); }
 .cover { background-color: var(--leather);
-  background-image: var(--grain), var(--grain),
-    radial-gradient(120% 90% at 35% 25%, rgba(255,255,230,.10), transparent 60%),
-    radial-gradient(150% 130% at 50% 50%, transparent 50%, rgba(0,0,0,.45));
-  background-size: 240px 240px, 97px 97px, auto, auto; box-shadow: inset 0 0 0 1px rgba(0,0,0,.5); }
+  background-image: var(--grain), var(--mottle), var(--worn), radial-gradient(150% 130% at 50% 45%, transparent 45%, rgba(10,14,8,.6));
+  background-size: 240px 240px, cover, cover, auto;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.6), inset 0 0 1.2cqw rgba(0,0,0,.45); }
 .front .cover { border-radius: 0 1cqw 1cqw 0; }
-.front .cover::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 3.2cqw;
-  background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.1) 60%, rgba(255,255,255,.06) 75%, transparent); }   /* the hinge */
+.front .cover::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 3.2cqw; z-index: 1;
+  background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.1) 60%, rgba(255,255,255,.05) 75%, transparent); }   /* the hinge */
 .back .cover { border-radius: 1cqw 0 0 1cqw; }
-.cover .frame { position: absolute; inset: 4.5cqw 3.4cqw; border: .25cqw solid var(--gold);
-  box-shadow: 0 0 0 .7cqw var(--leather), 0 0 0 .85cqw var(--gold), inset 0 0 .6cqw rgba(0,0,0,.4); opacity: .85; }
-.front .cover .frame { left: 5.2cqw; }
-.back .cover .frame { right: 5.2cqw; }
-.cn { position: absolute; width: 5.5cqw; height: 5.5cqw; background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, #7d5f25);
-  box-shadow: inset 0 0 0 .15cqw rgba(60,40,10,.6); }
-.cn.tl { top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.cn.tr { top: 0; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
-.cn.bl { bottom: 0; left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-.cn.br { bottom: 0; right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-.front .cover .cn.tl, .front .cover .cn.bl, .back .cover .cn.tr, .back .cover .cn.br { display: none; }   /* no corners on the spine side */
-.medal { position: absolute; left: 50%; top: 26%; width: 13cqw; height: 13cqw; margin-left: -5cqw; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--gold-hi), var(--gold) 45%, #6e521f);
-  box-shadow: 0 .3cqw .8cqw rgba(0,0,0,.5), inset 0 0 0 .35cqw rgba(60,40,10,.45), inset 0 0 0 .6cqw rgba(241,216,145,.5); }
-.medal .logo, .charm .logo { position: absolute; inset: 18%; width: auto; height: auto; }
-.medal .logo i:first-child, .charm .logo i:first-child { background: var(--leather); }
-.medal .logo i:last-child, .charm .logo i:last-child { background: #4a3512; }
-.cv-title { position: absolute; left: 10%; right: 4%; top: 55%; margin: 0; text-align: center; font-family: var(--f-script); font-size: 6cqw; line-height: 1;
-  color: var(--gold-hi); text-shadow: 0 .12cqw 0 rgba(0,0,0,.6), 0 -.06cqw 0 rgba(255,240,190,.35); }
-.cv-name { position: absolute; left: 10%; right: 4%; top: 68%; margin: 0; text-align: center; font-family: var(--f-serif); font-style: italic; font-size: 1.9cqw; letter-spacing: .08em; color: var(--gold); opacity: .9; }
+.cover .art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stitch { fill: none; stroke: rgba(214,202,160,.55); stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.paint .stem { fill: none; stroke: var(--sage); stroke-width: 2.2; stroke-linecap: round; opacity: .8; }
+.paint .pl { fill: var(--sage); opacity: .8; }
+.paint .pl .rib, .lf .rib { fill: none; stroke: rgba(30,40,25,.45); stroke-width: .8; }
+.strap rect { fill: var(--strap); }
+.strap.s2 rect { fill: #3d2b1d; }
+.strap { filter: drop-shadow(0 .5px .6px rgba(0,0,0,.6)); }
+.sstitch { fill: none; stroke: rgba(210,190,150,.5); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.buckle rect, .buckle path { fill: none; stroke: var(--brass); stroke-width: 1.1; }
+.buckle rect { filter: drop-shadow(0 .4px .4px rgba(0,0,0,.6)); }
+
+/* the charms hang from a ring on the upper strap and sway a little */
+.hang { position: absolute; left: 18%; top: 41%; width: 23cqw; transform-origin: 50% 4%; animation: sway 5.5s ease-in-out infinite; z-index: 2; }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.charms { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(.3cqw .4cqw .3cqw rgba(0,0,0,.5)); }
+.cord { fill: none; stroke: #6b5638; stroke-width: .9; }
+.ring { fill: none; stroke: var(--brass); stroke-width: 1.8; }
+.lf { fill: #55703d; } .lf.l2 { fill: #6f8a4e; } .lf.l3 { fill: #3f5a30; }
+.fang { fill: #e9e0c8; stroke: rgba(90,70,40,.5); stroke-width: .5; }
+.bead { fill: #7a4f2a; } .bead.b2 { fill: #4f6f6a; }
+.coin { position: absolute; left: 50%; top: 60%; width: 8cqw; height: 8cqw; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--brass-hi), var(--brass) 50%, #5f4620);
+  box-shadow: 0 .3cqw .5cqw rgba(0,0,0,.5), inset 0 0 0 .25cqw rgba(60,40,10,.5); }
+.coin .logo { position: absolute; inset: 18%; width: auto; height: auto; }
+.coin .logo i:first-child { background: #3c2c12; }
+.coin .logo i:last-child { background: #3c2c12; }
+.charm .logo { position: absolute; inset: 18%; width: auto; height: auto; }
+.charm .logo i { background: #3c2c12 !important; }
+.cv-title { position: absolute; right: 10%; bottom: 13%; margin: 0; font-family: var(--f-script); font-size: 4.6cqw; line-height: 1; color: var(--sage); opacity: .85; transform: rotate(-4deg); }
+.cv-name { position: absolute; right: 11%; bottom: 8.5%; margin: 0; font-family: var(--f-serif); font-style: italic; font-size: 1.6cqw; color: var(--sage); opacity: .7; transform: rotate(-4deg); }
+
+/* paper tabs sticking out of the page block */
+.tabs { position: absolute; left: 50%; top: 0; width: 50%; height: 100%; transform: translateZ(-2px); pointer-events: none; }
+.tabs i { position: absolute; right: -1.6cqw; width: 3cqw; height: 4.5cqw; border-radius: 0 .4cqw .4cqw 0; background: #d9c79c; box-shadow: inset 0 0 0 1px rgba(80,55,20,.25); }
+.tabs i:nth-child(2) { background: #8f9e74; height: 3.4cqw; right: -1.2cqw; }
+.tabs i:nth-child(3) { background: #a8643d; height: 3cqw; }
+.tabs i:nth-child(4) { background: #c9b98f; right: -1.9cqw; height: 5.2cqw; }
+.nb[data-state="end"] .tabs { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .hang { animation: none; } }
 
 /* the leather case under an open book, the page block edges, and a ribbon with a brass charm */
 .case { position: absolute; inset: -2.2% -1.6%; border-radius: 1.2cqw; background-color: var(--leather);
-  background-image: var(--grain), radial-gradient(150% 130% at 50% 50%, transparent 55%, rgba(0,0,0,.5));
-  background-size: 240px 240px, auto; box-shadow: 0 2cqw 3.5cqw -1cqw rgba(30,20,5,.55); transform: translateZ(-3px);
+  box-shadow: 0 2cqw 3.5cqw -1cqw rgba(30,20,5,.55); transform: translateZ(-3px);
+  background-image: var(--grain), var(--mottle), radial-gradient(150% 130% at 50% 50%, transparent 55%, rgba(0,0,0,.5)); background-size: 240px 240px, cover, auto;
   opacity: 0; transition: opacity .5s .2s; }
 .case::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2cqw; margin-left: -1cqw; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.07), rgba(0,0,0,.45)); }
 .nb[data-state="open"] .case { opacity: 1; }

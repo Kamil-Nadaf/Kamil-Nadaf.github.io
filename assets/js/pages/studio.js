@@ -14,14 +14,43 @@ Site.ready.then(function (data) {
   if (!root) return;
 
   // ── what is printed on each page ─────────────────────────────────
+  // ── the cover: worn leather, stitching, painted leaves, two straps, charms on a ring ──
+  var LEAF = '<path d="M0 0C5-7 15-8 24 0C15 8 5 7 0 0Z"/><path class="rib" d="M1 0H22"/>';
+  function leafAt(x, y, r, s, cls) {
+    return '<g class="' + (cls || 'lf') + '" transform="translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + (s || 1) + ')">' + LEAF + '</g>';
+  }
+  function sprig(x, y, r, s) {          // a painted branch: a stem with leaves in pairs
+    var g = '<g class="paint" transform="translate(' + x + ' ' + y + ') rotate(' + r + ') scale(' + s + ')"><path class="stem" d="M0 0C2 -30 -2 -60 4 -96"/>';
+    [[-14, -40], [-30, 35], [-46, -38], [-62, 30], [-78, -30]].forEach(function (q) { g += leafAt(q[1] > 0 ? 1 : 2, q[0], q[1] > 0 ? q[1] - 75 : q[1] - 105, 0.85, 'pl'); });
+    return g + leafAt(4, -96, -86, 0.8, 'pl') + '</g>';
+  }
+  function stitches() { return '<rect class="stitch" x="2.6%" y="2.4%" width="94.8%" height="95.2%" rx="1.4%"/>'; }
+  function straps(withBuckle) {
+    return '<g class="strap" transform="rotate(-4 50 48)"><rect x="-5" y="41" width="110" height="5.2"/><path class="sstitch" d="M-5 41.8H105M-5 45.4H105"/></g>' +
+      '<g class="strap s2" transform="rotate(-2 50 52)"><rect x="-5" y="50" width="110" height="4.2"/><path class="sstitch" d="M-5 50.7H105M-5 53.5H105"/></g>' +
+      (withBuckle ? '<g class="buckle" transform="rotate(-4 50 48)"><rect x="76" y="39.6" width="7" height="8" rx=".8"/><path d="M79.5 39.6V47.6"/></g>' : '');
+  }
   function cover() {
-    return '<div class="pg cover"><span class="frame" aria-hidden="true"></span>' + corners() +
-      '<span class="medal" aria-hidden="true"><span class="logo"><i></i><i></i></span></span>' +
+    var charms =
+      '<svg class="charms" viewBox="0 0 60 110" aria-hidden="true">' +
+        '<path class="cord" d="M30 6C28 30 22 46 20 62M30 6C31 32 33 52 36 74M30 6C30 28 28 40 28 50M30 6C33 26 40 40 44 56"/>' +
+        leafAt(20, 60, 96, 1.3, 'lf') + leafAt(19, 58, 118, 1.1, 'lf l2') + leafAt(21, 59, 74, 1.05, 'lf l3') + leafAt(44, 55, 82, 0.95, 'lf l2') +
+        '<path class="fang" d="M27 50q5 9 1 24q-6-10-5-24z"/><path class="fang" d="M42 56q4 8 0 19q-4-9-3-19z"/>' +
+        '<circle class="bead" cx="20" cy="56" r="2"/><circle class="bead b2" cx="36" cy="70" r="2.2"/><circle class="bead" cx="44" cy="53" r="1.6"/>' +
+        '<circle class="ring" cx="30" cy="6" r="5"/>' +
+      '</svg>' +
+      '<span class="coin"><span class="logo"><i></i><i></i></span></span>';
+    return '<div class="pg cover">' +
+      '<svg class="art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + stitches() + straps(true) + '</svg>' +
+      '<svg class="art" viewBox="0 0 100 140" aria-hidden="true">' + sprig(76, 46, 14, 0.42) + '</svg>' +
+      '<span class="hang" aria-hidden="true">' + charms + '</span>' +
       '<p class="cv-title">' + esc(nb.cover_title || 'Sketchbook') + '</p>' +
       '<p class="cv-name">' + esc(Site.get(data, 'person.name') || '') + '</p></div>';
   }
-  function corners() { return '<span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>'; }
-  function backCover() { return '<div class="pg cover back"><span class="frame" aria-hidden="true"></span>' + corners() + '</div>'; }
+  function backCover() {
+    return '<div class="pg cover back"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + stitches() + straps(false) + '</svg>' +
+      '<svg class="art" viewBox="0 0 100 140" aria-hidden="true">' + sprig(50, 112, 0, 0.26) + '</svg></div>';
+  }
   var flourish = '<svg class="flourish" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12c30 0 40-9 62-9 14 0 18 9 34 9s20-9 34-9c22 0 32 9 62 9M100 12c-6 0-9 5-4 8 4 2 8-2 4-8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
   function endpaper() {
     return '<div class="pg paper endp">' + flourish + '<p class="hand">' + esc(nb.owner_note || '') + '</p>' + flourish + '</div>';
@@ -53,7 +82,8 @@ Site.ready.then(function (data) {
   P.push(backCover());                                 // always the back of the last leaf
 
   book.innerHTML = '<div class="case" aria-hidden="true"><span class="ribbon"><span class="charm"><span class="logo"><i></i><i></i></span></span></span></div>' +
-    '<div class="edges l" aria-hidden="true"></div><div class="edges r" aria-hidden="true"></div>';
+    '<div class="edges l" aria-hidden="true"></div><div class="edges r" aria-hidden="true"></div>' +
+    '<div class="tabs" aria-hidden="true"><i style="top:14%"></i><i style="top:31%"></i><i style="top:58%"></i><i style="top:77%"></i></div>';
   var edgeL = book.querySelector('.edges.l'), edgeR = book.querySelector('.edges.r');
   // the stack of page edges under each side: one line of paper per leaf lying there
   function edges(el, n, dir) {
