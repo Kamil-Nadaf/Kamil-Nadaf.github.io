@@ -26,15 +26,18 @@ Site.ready.then(function (data) {
 
   var r = data.research || {}, j = data.journey || {}, a = data.about || {};
   var stops = (j.stops || []).slice().reverse();
+  // every title and every row opens its page; the button says so in words
+  function hl(id, text) { var p = page(id); return '<a class="open-h" href="' + esc(p.href) + '">' + esc(text) + '</a>'; }
+  function row(id, tag, text) { var p = page(id); return '<li><a href="' + esc(p.href) + '"><b>' + esc(tag) + '</b>' + esc(text) + '</a></li>'; }
   var html = {
-    about: '<h2>' + esc(a.title) + '</h2><p class="say">' + esc(a.lead) + '</p>' + btn('about'),
-    research: '<h2>' + esc(r.title) + '</h2><p class="say">' + esc(r.intro) + '</p>' +
-      '<ul class="ch-list">' + (r.items || []).map(function (it) { return '<li><span><b>' + esc(it.tag) + '</b>' + esc(it.title) + '</span></li>'; }).join('') + '</ul>' + btn('research'),
-    journey: '<h2>' + esc(j.title) + '</h2>' +
-      '<ul class="ch-list">' + stops.map(function (s) { return '<li><span><b>' + esc(s.year) + '</b>' + esc(s.short) + '</span></li>'; }).join('') + '</ul>' + btn('journey', 'Follow the timeline'),
-    work: '<h2>' + esc(page('studio').label) + ', ' + esc(page('publications').label) + ', ' + esc(page('talks').label) + '</h2>' +
+    about: '<h2>' + hl('about', a.title) + '</h2><p class="say">' + esc(a.lead) + '</p>' + btn('about', 'Open About'),
+    research: '<h2>' + hl('research', r.title) + '</h2><p class="say">' + esc(r.intro) + '</p>' +
+      '<ul class="ch-list">' + (r.items || []).map(function (it) { return row('research', it.tag, it.title); }).join('') + '</ul>' + btn('research', 'Open Research'),
+    journey: '<h2>' + hl('journey', j.title) + '</h2>' +
+      '<ul class="ch-list">' + stops.map(function (s) { return row('journey', s.year, s.short); }).join('') + '</ul>' + btn('journey', 'Open Journey'),
+    work: '<h2>Studio, Publications, Talks</h2>' +
       '<ul class="ch-list">' + ['studio', 'publications', 'talks', 'contact'].map(function (id) {
-        var p = page(id); return '<li><a href="' + esc(p.href) + '"><b>' + esc(p.label) + '</b>' + esc(p.teaser || '') + '</a></li>';
+        var p = page(id); return row(id, p.label, p.teaser || '');
       }).join('') + '</ul>'
   };
   CH.forEach(function (c, i) {
@@ -57,6 +60,20 @@ Site.ready.then(function (data) {
     var p = c.p + (nx.p - c.p) * 0.35;
     window.scrollTo({ top: tl.offsetTop + p * span(), behavior: Site.reduceMotion ? 'auto' : 'smooth' });
   });
+
+  // opening a page: a ring of paper spreads from the click, then the page loads
+  panelsBox.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button || Site.reduceMotion) return;
+    e.preventDefault();
+    var o = document.createElement('div');
+    o.className = 'leave';
+    o.style.setProperty('--x', e.clientX + 'px'); o.style.setProperty('--y', e.clientY + 'px');
+    document.body.appendChild(o);
+    requestAnimationFrame(function () { o.classList.add('go'); });
+    setTimeout(function () { location.href = a.href; }, 520);
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) document.querySelectorAll('.leave').forEach(function (n) { n.remove(); }); });
 
   var GW = window.GW;
   if (GW) GW.marks(CH.slice(1, -1).map(function (c) { return c.p; }));

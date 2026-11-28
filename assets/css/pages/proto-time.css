@@ -23,8 +23,18 @@
 .ch-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .ch-list a, .ch-list span { display: inline-flex; gap: 12px; align-items: baseline; font-size: clamp(15px, 2.2vh, 18px); }
 .ch-list b { font-family: var(--f-label); font-weight: 600; font-size: 12px; letter-spacing: .2em; color: var(--accent); min-width: 44px; }
-.ch-list a { border-bottom: 1px solid transparent; }
-.ch-list a:hover { border-bottom-color: var(--ink); opacity: 1; }
+.ch-list a { border-bottom: 1px solid transparent; padding: 2px 0; transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .25s; }
+.ch-list a:hover, .ch-list a:focus-visible { border-bottom-color: var(--ink); opacity: 1; transform: translateX(6px); }
+.ch-list a::after { content: 'open'; margin-left: 4px; font-family: var(--f-label); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); opacity: 0; transition: opacity .25s; }
+.ch-list a:hover::after, .ch-list a:focus-visible::after { opacity: 1; }
+.open-h { color: inherit; border-bottom: 2px solid transparent; transition: border-color .25s, color .25s; }
+.open-h:hover, .open-h:focus-visible { color: var(--accent); border-bottom-color: var(--accent); opacity: 1; }
+.panel:not(.on) a { pointer-events: none; }
+
+/* page change */
+.leave { position: fixed; inset: 0; z-index: 100; background: var(--paper); pointer-events: none;
+  clip-path: circle(0 at var(--x) var(--y)); transition: clip-path .52s cubic-bezier(.7,0,.2,1); }
+.leave.go { clip-path: circle(150vmax at var(--x) var(--y)); }
 
 /* readout and waveform stay put while the panels change */
 .meter { width: 100%; max-width: 448px; margin-top: clamp(14px, 3vh, 30px); }
