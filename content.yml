@@ -28,10 +28,10 @@ person:
   supervisor: Prof. Bin-Bin Zhang
   field: Gamma-ray bursts
   intro: >-
-    PhD student at Nanjing University, studying the brightest flashes in the
-    universe. Outside the lab I am an artist and a music lover, looking for
-    the same thing in colour and sound as in the data: a pattern that feels true.
-  email: "[your email]"
+    PhD student at Nanjing University, studying the most violent explosions in
+    the universe. When the day's work is done, I paint, sketch and play violin
+    and piano.
+  email: kamilnadaf.phy@gmail.com
   vertical_text: 是时候了          # vertical text on the right of the hero
   vertical_caption: It's Time
 
@@ -106,6 +106,32 @@ research:
       text: Ripples in spacetime that arrive with the light, so one event can be heard and seen.
       video: assets/media/waves.mp4
       poster: assets/media/waves.jpg
+  experience_title: Projects so far
+  experience:
+    - year: "2024"
+      title: Gamma-ray burst afterglow modelling
+      place: ARIES
+      text: Modelling afterglows, starting with minimum variability time scales in short and long bursts. MCMC sampling to study parameter degeneracies in models like GRB 170817A, and alternatives to MCMC that reduce them, to fit recent very high energy bursts.
+    - year: "2024"
+      title: Dark matter inside the core of compact stars
+      place: IUCAA
+      text: Analytical and numerical models of neutron stars, boson stars and two-fluid dark matter core stars in Python, Julia and Mathematica. A solver for two-point boundary value problems, used to constrain the dark matter fraction with observations like GW170817.
+    - year: "2024"
+      title: Faster feature tracking for quiet Sun data
+      place: IIA
+      text: A new Julia and Python version of the IDL code by Anusha et al. (2017) that tracks small-scale magnetic features in the solar photosphere. Run time dropped from 7 hours to 2 hours 30 minutes in Python and from 1 hour to 25 minutes in Julia, with no parallelisation.
+    - year: "2023"
+      title: Roberts linkage for seismic isolation in LIGO
+      place: IUCAA
+      text: With the LIGO-India instrumentation team, analytical models of the Roberts linkage. Coupler curve equations in Mathematica and Python, and a search for the linkage's stability point to counter seismic noise.
+    - year: "2022"
+      title: Advanced microscopy, FCS and AFM
+      place: IISER Pune
+      text: Hands-on work with atomic force microscopy and fluorescence correlation spectroscopy, covering the setup, how they work and the theory behind them.
+    - year: "2020"
+      title: A laser microscope built around water droplets
+      place: Nowrosjee Wadia College, SPPU
+      text: Built a laser microscope with a dye laser to study the non-linear magnification of water droplets.
 
 # ── Journey (oldest first; the last one is "now") ────────────
 # Add a new stop at the END of this list. It appears as a new block on top of the stack.
@@ -115,32 +141,32 @@ journey:
   stops:
     - year: "2022"
       short: NIT Jamshedpur
-      place: NIT Jamshedpur
-      role: MSc in Physics, 2022 to 2024
-      mentor: Where the path began
+      place: National Institute of Technology Jamshedpur
+      role: M.Sc. in Physics, 2022 to 2024
+      mentor: ""
       text: "[What first drew you to astrophysics.]"
       topics: "[topics, tools, methods]"
     - year: "2024"
       short: IIA Bengaluru
       place: Indian Institute of Astrophysics, Bengaluru
-      role: Master's thesis
+      role: Visiting Student Programme, Jan to Aug 2024, and master's thesis
       mentor: with Dr. Anusha L. S.
-      text: "[What your thesis was about, in one or two sentences.]"
-      topics: "[topics, tools, methods]"
-    - year: "[Year]"
-      short: ARIES Nainital
-      place: ARIES, Nainital
-      role: Research
-      mentor: with Dr. Jagdish C. Joshi
-      text: "[What you worked on at ARIES.]"
-      topics: "[topics, tools, methods]"
-    - year: "[Year]"
+      text: I rewrote an IDL code that tracks small magnetic features in the quiet Sun, first in Python and then in Julia. Run time fell from 7 hours to 2 hours 30 minutes in Python, and from 1 hour to 25 minutes in Julia.
+      topics: Python, Julia, feature tracking, solar photosphere
+    - year: "2024"
       short: IUCAA Pune
-      place: IUCAA, Pune
-      role: Research project
+      place: Inter-University Centre for Astronomy and Astrophysics, Pune
+      role: Long Term Project Student, Aug 2024 to present
       mentor: with Dr. Apratim Ganguly
-      text: "[What the IUCAA project explored.]"
-      topics: "[topics, tools, methods]"
+      text: Neutron stars, boson stars and stars with a dark matter core, modelled with the Tolman-Oppenheimer-Volkoff and Einstein-Klein-Gordon equations. The aim is to limit how much dark matter a compact star can hold, using events like GW170817.
+      topics: Python, Julia, Mathematica, two-point boundary value problems
+    - year: "2024"
+      short: ARIES Nainital
+      place: Aryabhatta Research Institute of Observational Sciences, Nainital
+      role: Long Term Project Student, Dec 2024 to present
+      mentor: with Dr. Jagdish C. Joshi
+      text: Modelling gamma-ray burst afterglows, starting with minimum variability time scales. MCMC fits of events like GRB 170817A show where parameters trade off against each other, and I look for ways to reduce that.
+      topics: MCMC, Bayesian inference, afterglow models, VHE GRBs
     - year: Now
       short: Nanjing University
       place: Nanjing University
@@ -166,6 +192,27 @@ about:
       items: [Loki, The Lord of the Rings, Marvel, Harry Potter, Interstellar, Inception]
     - title: Technology
       items: [New technology, Retro technology]
+  details:
+    - title: Research interests
+      items: ["High energy astrophysics: compact objects, accretion, jets, GRBs, MHD", "Cosmology: early universe, CMB, large-scale structure, reionization, inflation", "Gravitational waves: BBH and BNS mergers, stochastic background, modified gravity"]
+    - title: Education
+      items: ["2022 to 2024: M.Sc. Physics, NIT Jamshedpur", "2018 to 2021: B.Sc. Physics, Savitribai Phule Pune University", "2017 to 2018: HSC, Fergusson College", "2015 to 2016: SSC, Himgiri Vidyalaya"]
+    - title: Work
+      items: ["Dec 2024 to present: Long Term Project Student, ARIES", "Aug 2024 to present: Long Term Project Student, IUCAA", "Jan to Aug 2024: Visiting Student Programme intern, IIA"]
+    - title: Skills
+      items: [Python, Julia, Mathematica, IDL, C++, Fortran, Git, TeX, MCMC, Bayesian inference, Bilby, Numba, Linux, Blender, Photoshop]
+    - title: Honours
+      items: ["2022: IIT-JAM qualified", "2014: INSPIRE Award Exhibition, state level champion", "2012: Best Design award, robotics competition"]
+    - title: Service
+      items: ["2024: volunteer for Asteroid Day, National Science Day and seminars at IIA", "2022 to 2023: Training and Placement Coordinator and Team Lead of the Physics Society, NIT Jamshedpur", "2019 to 2020: volunteer for cultural events, Nowrosjee Wadia College"]
+    - title: Mentors
+      items: ["Dr. Apratim Ganguly, IUCAA", "Dr. Jagdish C. Joshi, ARIES", "Dr. Anusha L. S., IIA", "Prof. Bin-Bin Zhang, Nanjing University"]
+    - title: Teachers
+      items: ["Dr. Vivek Antad, Nowrosjee Wadia College", "Dr. Neha Agnihotri, NIT Jamshedpur", "Dr. Tanmoy Paul, Visva-Bharati University"]
+    - title: Collaborators
+      items: ["Dr. Bala Sudhakara Reddy Arumalla, IIA", "Titir Mukharjee, St. Xavier's College Kolkata", "Jharnesh Verma, IISER Pune"]
+    - title: Summer project guides
+      items: ["Dr. Suresh Doravari, IUCAA", "Dr. Shivprasad Patil, IISER Pune"]
   photo: ""                   # e.g. assets/media/portrait.png (transparent background works best)
   now_playing:
     label: Now playing in the office
@@ -192,28 +239,65 @@ publications:
   title: Publications
   ads_link: "https://ui.adsabs.harvard.edu/"
   items:
-    - year: "[Year]"
-      journal: "[Journal]"
-      title: "[Paper title]"
-      authors: "[Authors]"
+    - year: "2025"
+      journal: In preparation
+      title: Constraining fraction of dark matter inside the core of compact stars using observations like GW170817
+      authors: Mahapatra, P., Nadaf, K., Mukherjee, T., Ganguly, A.
       link: ""
-    - year: "[Year]"
-      journal: "[Journal]"
-      title: "[Paper title]"
-      authors: "[Authors]"
+    - year: "2025"
+      journal: In preparation
+      title: Evolution of small-scale magnetic features on the solar photosphere
+      authors: Verma, J., Nadaf, K., Anusha, L. S.
       link: ""
+    - year: "2025"
+      journal: "Poster, International Solar Physics Conference: Sun, Space Weather, and Solar-Stellar Connection"
+      title: Enhancing the efficiency of feature tracking algorithms to analyze high resolution solar observations
+      authors: Verma, J., Anusha, L. S., Nadaf, K.
+      link: "https://drive.google.com/file/d/1bCc9i4wjVn5lyty332LAke9e0cuBgU4T/view?usp=sharing"
 
 # ── Talks ────────────────────────────────────────────────────
 talks:
   title: Talks
   items:
-    - date: "[Date]"
-      venue: "[Venue]"
-      title: "[Talk title]"
+    - date: "Jan 2025"
+      venue: "Poster, International Solar Physics Conference"
+      title: Enhancing the efficiency of feature tracking algorithms to analyze high resolution solar observations
+      link: "https://drive.google.com/file/d/1bCc9i4wjVn5lyty332LAke9e0cuBgU4T/view?usp=sharing"
+    - date: "Seminar"
+      venue: "IIA and NIT Jamshedpur"
+      title: Optimization of feature tracking code to analyze small-scale magnetic features
       link: ""
-    - date: "[Date]"
-      venue: "[Venue]"
-      title: "[Talk title]"
+    - date: "Seminar"
+      venue: "NIT Jamshedpur"
+      title: General theory of relativity and gravitational waves, with a 3D binary merger simulation made in Blender
+      link: ""
+    - date: "2024"
+      venue: "Attended, ICTS"
+      title: Workshop on Quantum Information, Quantum Field Theory and Gravity
+      link: ""
+    - date: "2024"
+      venue: "Attended, ICTS"
+      title: Summer School on Gravitational-Wave Astronomy
+      link: ""
+    - date: "2024"
+      venue: "Attended, LIGO-Caltech and IUCAA"
+      title: Gravitational Waves Open Data Workshop
+      link: ""
+    - date: "2024"
+      venue: "Attended, IISc"
+      title: Annual Meeting of the Astronomical Society of India
+      link: ""
+    - date: "2023"
+      venue: "Attended, Perimeter Institute"
+      title: Symmetries Graduate School
+      link: ""
+    - date: "2022"
+      venue: "Attended, IISER Tirupati and Qkrishi"
+      title: Introductory School on Quantum Computing
+      link: ""
+    - date: "2021"
+      venue: "Attended, IIST and BSS"
+      title: Basic Course in Astronomy and Astrophysics
       link: ""
 
 # ── Contact and links ────────────────────────────────────────
@@ -224,11 +308,9 @@ contact:
     - label: GitHub
       url: "https://github.com/Kamil-Nadaf"
     - label: GitLab
-      url: ""
+      url: "https://gitlab.com/Kamil-Nadaf"
     - label: LinkedIn
-      url: ""
-    - label: ORCID
-      url: ""
-    - label: Google Scholar
-      url: ""
+      url: "https://www.linkedin.com/in/kamil-nadaf"
+    - label: CV
+      url: "https://drive.google.com/file/d/13gMO9WSsgKhGrXZBZ8_lfxgSGRPQck5t/view"
   footer_line: Some timelines never end.

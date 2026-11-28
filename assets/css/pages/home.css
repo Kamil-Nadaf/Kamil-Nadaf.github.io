@@ -27,10 +27,9 @@
 .name-wrap { position: relative; display: inline-block; align-self: flex-start; }
 .name { display: block; font-family: 'Abril Fatface', var(--f-name); font-size: clamp(54px, min(8.8vw, 15.5vh), 156px); line-height: .9; letter-spacing: -.005em; text-transform: uppercase; color: var(--light); }
 .name-accent { position: absolute; inset: 0; color: var(--accent); pointer-events: none; clip-path: inset(40% 48% 0 0); }
-.role { margin: 0; display: flex; align-items: center; gap: 12px; font-size: clamp(13px, 2vh, 16px); letter-spacing: .28em; color: var(--accent); }
-.role::before { content: ''; width: 34px; height: 1.5px; background: var(--accent); }
+.role { margin: 0; font-size: clamp(13px, 2vh, 16px); letter-spacing: .28em; color: var(--accent); }
 .intro { margin: 0; max-width: 470px; font-size: clamp(15px, 2.3vh, 18px); }
-.wave-slot { width: 100%; max-width: 448px; height: clamp(36px, 6vh, 56px); }
+.wave-slot { width: 100%; max-width: 448px; height: clamp(56px, 10.5vh, 100px); }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* empty box that says where the clock goes; the canvas draws it */

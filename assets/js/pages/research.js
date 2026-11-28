@@ -11,6 +11,15 @@ Site.ready.then(function (data) {
       '<h2 class="d">' + esc(it.title) + '</h2><p>' + esc(it.text) + '</p></div></article>';
   }).join('');
 
+  var ex = Site.$('experience');
+  if (ex) {
+    Site.$('exp-title').textContent = r.experience_title || '';
+    ex.innerHTML = (r.experience || []).map(function (e) {
+      return '<article class="xp"><div class="yr">' + esc(e.year) + '</div><div><p class="lb">' + esc(e.place) + '</p>' +
+        '<h3>' + esc(e.title) + '</h3><p class="tx">' + esc(e.text) + '</p></div></article>';
+    }).join('');
+  }
+
   var vids = document.querySelectorAll('.media video');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {

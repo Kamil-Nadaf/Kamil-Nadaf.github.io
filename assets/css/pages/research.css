@@ -16,3 +16,13 @@
   .row, .row:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .row:nth-child(even) .media { order: 0; }
 }
+
+/* project list under the topics */
+.xp-sec h2 { font-size: clamp(40px, 4.4vw, 64px); margin-bottom: 28px; }
+.xp { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; align-items: baseline; padding: 26px 0; border-top: 1.5px solid var(--ink); }
+#experience .xp:last-child { border-bottom: 1.5px solid var(--ink); }
+.xp .yr { font-family: var(--f-display); font-weight: 900; font-size: 44px; line-height: .9; color: var(--accent); }
+.xp .lb { font-size: 12px; }
+.xp h3 { margin-top: 8px; font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 36px); line-height: 1; }
+.xp .tx { margin-top: 10px; font-size: 18px; line-height: 1.6; max-width: 720px; }
+@media (max-width: 760px) { .xp { grid-template-columns: minmax(0, 1fr); gap: 6px; } }

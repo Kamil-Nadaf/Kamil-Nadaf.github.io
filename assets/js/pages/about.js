@@ -14,7 +14,7 @@ Site.ready.then(function (data) {
   btn.addEventListener('click', function () { player.classList.toggle('paused'); sync(); });
   sync();
 
-  Site.$('interests').innerHTML = (a.interests || []).map(function (g) {
+  Site.$('interests').innerHTML = (a.interests || []).concat(a.details || []).map(function (g) {
     return '<div class="group"><h3>' + esc(g.title) + '</h3><ul>' +
       (g.items || []).map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
   }).join('');

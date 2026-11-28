@@ -406,7 +406,7 @@
     if (!L.wW) return;
     var x0 = L.wx0, k = L.wW / (T1 - T0), y = L.wy, A = L.wAmp;
     var tn = interp(Math.min(S, D.sEnd), D.S, t);
-    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = L.accent; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = L.accent; ctx.lineWidth = 1.3; ctx.lineJoin = 'round';
     ctx.beginPath();
     for (var i = 0; i < n && t[i] <= tn; i++) { var x = x0 + (t[i] - T0) * k, yy = y - h[i] * A; if (i) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); }
     var hx = x0 + (tn - T0) * k, hy = y - interp(tn, t, h) * A;
@@ -480,9 +480,9 @@
 
     if (u < FADE1) {
       drawRings(u, fade * (1 - smooth((u - D.sEnd - 1.4) / 0.8)));
-      drawWave(S, fade);
       drawFlash(u);
       drawJets(u, fade);
+      drawWave(S, fade);       // the waveform stays in front of the jets
       drawBodies(S, fade);
     } else {
       drawBodies(0, reborn);
