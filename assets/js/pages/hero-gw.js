@@ -406,9 +406,7 @@
     if (!L.wW) return;
     var x0 = L.wx0, k = L.wW / (T1 - T0), y = L.wy, A = L.wAmp;
     var tn = interp(Math.min(S, D.sEnd), D.S, t);
-    ctx.save(); ctx.globalAlpha = alpha * 0.5; ctx.strokeStyle = INK; ctx.lineWidth = 0.8; ctx.setLineDash([2, 4]);
-    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + L.wW, y); ctx.stroke(); ctx.setLineDash([]);
-    ctx.globalAlpha = alpha; ctx.strokeStyle = L.accent; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = L.accent; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
     ctx.beginPath();
     for (var i = 0; i < n && t[i] <= tn; i++) { var x = x0 + (t[i] - T0) * k, yy = y - h[i] * A; if (i) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); }
     var hx = x0 + (tn - T0) * k, hy = y - interp(tn, t, h) * A;
