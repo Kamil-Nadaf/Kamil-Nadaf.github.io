@@ -383,16 +383,21 @@ Site.ready.then(function (data) {
   P.push(backCover());                                 // always the back of the last leaf
 
   book.innerHTML = '<div class="case" aria-hidden="true"><span class="ribbon"><span class="charm"><span class="logo"><i></i><i></i></span></span></span></div>' +
+    '<div class="board l" aria-hidden="true"></div><div class="board r" aria-hidden="true"></div>' +
     '<div class="edges l" aria-hidden="true"></div><div class="edges r" aria-hidden="true"></div>' +
     '<div class="tabs" aria-hidden="true"><i style="top:14%"></i><i style="top:31%"></i><i style="top:58%"></i><i style="top:77%"></i></div>';
   var edgeL = book.querySelector('.edges.l'), edgeR = book.querySelector('.edges.r');
+  var boardL = book.querySelector('.board.l'), boardR = book.querySelector('.board.r');
   // the stack of page edges under each side: one line of paper per leaf lying there
+  // A hardcover seen from above: the cover board on top, the page block a little smaller and
+  // set back from the edges, then the back board, as big as the cover, at the bottom of the stack.
   function edges(el, n, dir) {
     var sh = [];
     var m = Math.min(n * 3, 12), i;
     for (i = 1; i <= m; i++) sh.push((dir * i * 0.55) + 'px ' + (i * 0.8) + 'px 0 ' + (i % 2 ? '#ece2c6' : '#cdbd96'));
-    if (m) sh.push((dir * (m + 1) * 0.55) + 'px ' + ((m + 1) * 0.8) + 'px 0 rgba(60,50,30,.5)', (dir * 12) + 'px 22px 30px rgba(40,35,20,.32)');
     el.style.boxShadow = sh.join(',') || 'none';
+    var b = el === edgeR ? boardR : boardL;
+    b.style.transform = 'translate(' + (dir * (m + 2) * 0.55) + 'px,' + ((m + 2) * 0.8) + 'px) translateZ(-2px)';
   }
   // rough, torn-looking paper edges (not on the spine side)
   function deckle(spineLeft) {
@@ -429,6 +434,7 @@ Site.ready.then(function (data) {
     });
     edges(edgeR, L - cur - 1, 1); edges(edgeL, cur - 1, -1);
     edgeR.classList.toggle('none', cur >= L - 1); edgeL.classList.toggle('none', cur <= 1);
+    boardR.classList.toggle('none', cur !== 0); boardL.classList.toggle('none', cur !== L);
     root.dataset.state = cur === 0 ? 'closed' : cur === L ? 'end' : 'open';
     prevB.disabled = cur === 0; nextB.disabled = cur === L;
     count.textContent = cur === 0 ? 'Cover' : cur === L ? 'Back cover' : 'Pages ' + (2 * cur - 1) + ' and ' + (2 * cur) + ' of ' + (P.length - 2);

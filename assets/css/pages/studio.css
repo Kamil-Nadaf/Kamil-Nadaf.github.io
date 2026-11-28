@@ -318,3 +318,14 @@
 .back .cover.cv-cloth::before { right: 0;
   background: linear-gradient(270deg, rgba(20,26,12,.42) 0, rgba(20,26,12,.16) .6cqw, rgba(255,252,230,.07) 1.6cqw, rgba(255,252,230,.03) 3cqw,
     rgba(20,26,12,.05) 3.5cqw, rgba(20,26,12,.2) 4.1cqw, rgba(20,26,12,.06) 4.7cqw, rgba(255,252,230,.09) 5.2cqw, rgba(255,252,230,0) 6.6cqw); }
+
+/* page block set inside the boards (the "squares" of a hardcover), back board under it */
+.edges { top: 1.3%; height: 97.4%; width: 48.8%; }
+.edges.r { left: 50%; }
+.edges.l { left: 1.2%; }
+.board { position: absolute; top: 0; height: 100%; width: 50%; pointer-events: none;
+  background-color: var(--lc, #6b7852); box-shadow: 10px 20px 28px rgba(40,35,20,.3), inset 0 0 0 1px rgba(0,0,0,.25); }
+.board.r { left: 50%; border-radius: 0 1.4cqw 1.4cqw 0; }
+.board.l { left: 0; border-radius: 1.4cqw 0 0 1.4cqw; }
+.board.none { visibility: hidden; }
+.nb[data-cover="cloth"] .board { background-color: #5c6845; }
