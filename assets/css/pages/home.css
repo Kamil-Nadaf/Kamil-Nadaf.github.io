@@ -2,13 +2,15 @@
 
 /* ── HERO ─────────────────────────────────────────────────── */
 .hero { --hero-hi: #B9BEBD; --hero-lo: #8A9090; --nav-h: 88px; position: relative; overflow: hidden;
-  display: flex; height: calc(100svh - var(--nav-h)); min-height: 560px; padding: 0 48px;
+  display: flex; height: calc(100svh - var(--nav-h)); min-height: 560px; padding: 0 104px 0 48px;
   background-color: var(--hero-lo);
   background-image: radial-gradient(ellipse at 40% 40%, var(--hero-hi) 0%, var(--hero-lo) 100%);
   /* the two neutron stars (decide the colours here) */
   --ns-a: #F2EDE2; --ns-b: #D6C198; }   /* ns-b = the birch of the gears */
 /* the animated drawing: dots, gear clock, stars, waveform, jets (assets/js/pages/hero-gw.js) */
-.gw-canvas { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; }
+.gw-canvas { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none;
+  /* keep the strip with the vertical text clean */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 96px), transparent calc(100% - 60px)); mask-image: linear-gradient(to right, #000 calc(100% - 96px), transparent calc(100% - 60px)); }
 .vertical { position: absolute; right: 22px; top: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 3; }
 .vert-cn { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: 24px; letter-spacing: .3em; }
 .vert-line { width: 1px; height: 70px; background: var(--ink); }
@@ -25,6 +27,8 @@
 .name-wrap { position: relative; display: inline-block; align-self: flex-start; }
 .name { display: block; font-family: 'Abril Fatface', var(--f-name); font-size: clamp(54px, min(8.8vw, 15.5vh), 156px); line-height: .9; letter-spacing: -.005em; text-transform: uppercase; color: var(--light); }
 .name-accent { position: absolute; inset: 0; color: var(--accent); pointer-events: none; clip-path: inset(40% 48% 0 0); }
+.role { margin: 0; display: flex; align-items: center; gap: 12px; font-size: clamp(13px, 2vh, 16px); letter-spacing: .28em; color: var(--accent); }
+.role::before { content: ''; width: 34px; height: 1.5px; background: var(--accent); }
 .intro { margin: 0; max-width: 470px; font-size: clamp(15px, 2.3vh, 18px); }
 .wave-slot { width: 100%; max-width: 448px; height: clamp(36px, 6vh, 56px); }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -66,6 +70,7 @@
 @media (max-width: 760px) {
   .hero { height: auto; min-height: 0; padding: 24px 22px 48px; }
   .vertical { display: none; }
+  .gw-canvas { -webkit-mask-image: none; mask-image: none; }
   .hero-stage { grid-template-columns: minmax(0, 1fr); }
   .kicker { flex-wrap: wrap; }
   .script { font-size: 32px; }

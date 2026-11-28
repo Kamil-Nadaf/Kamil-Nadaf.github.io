@@ -56,6 +56,10 @@ h1, h2, h3, p { margin: 0; }
 /* ── NAV ─────────────────────────────────────────────────── */
 .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-top: 22px; padding-bottom: 22px; }
 .brand { display: flex; align-items: center; gap: 12px; }
+.logo { position: relative; display: block; width: 46px; height: 46px; flex: none; }
+.logo i { position: absolute; inset: 0; background: var(--accent); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.logo i:first-child { --m: url(../media/logo-fill.png); }
+.logo i:last-child { --m: url(../media/logo-ring.png); background: var(--ink); }
 .brand .lb { font-size: 14px; letter-spacing: .2em; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 12px; }
 .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; }

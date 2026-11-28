@@ -99,7 +99,7 @@
       var contact = pages.filter(function (p) { return p.id === 'contact'; })[0];
       head.innerHTML =
         '<a href="index.html" class="brand"' + (here === 'index.html' ? ' aria-current="page"' : '') + '>' +
-          '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 32 L32 8" stroke="var(--accent)" stroke-width="2"/><circle cx="20" cy="20" r="3.5" fill="currentColor"/></svg>' +
+          '<span class="logo" aria-hidden="true"><i></i><i></i></span>' +
           '<span class="lb">' + Site.esc(Site.get(data, 'person.name')) + '</span></a>' +
         '<nav class="lb nav-links" aria-label="Pages">' +
           pages.filter(function (p) { return p.id !== 'contact'; }).map(function (p) {

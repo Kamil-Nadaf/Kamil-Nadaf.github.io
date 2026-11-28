@@ -23,16 +23,17 @@ person:
   name: Kamil Nadaf
   title_script: Journey Through the Cosmos
   role: PhD student
+  hero_title: Astrophysicist     # shown under the name on the home page
   institute: School of Astronomy and Space Science, Nanjing University
   supervisor: Prof. Bin-Bin Zhang
   field: Gamma-ray bursts
   intro: >-
-    PhD student studying gamma-ray bursts at the School of Astronomy
-    and Space Science, Nanjing University, with Prof. Bin-Bin Zhang.
-    Physicist by day, painter by night.
+    PhD student at Nanjing University, studying the brightest flashes in the
+    universe. Outside the lab I am an artist and a music lover, looking for
+    the same thing in colour and sound as in the data: a pattern that feels true.
   email: "[your email]"
-  vertical_text: 时间之箭          # vertical text on the right of the hero
-  vertical_caption: The arrow of time
+  vertical_text: 是时候了          # vertical text on the right of the hero
+  vertical_caption: It's Time
 
 # ── Pages ────────────────────────────────────────────────────
 # One entry per page. Order here = order in the menu and on the home page.
