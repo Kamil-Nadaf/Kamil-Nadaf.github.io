@@ -3,8 +3,12 @@
 /* ── HERO ─────────────────────────────────────────────────── */
 .hero { --hero-hi: #B9BEBD; --hero-lo: #8A9090; position: relative; overflow: hidden; padding: 30px 48px 64px;
   background-color: var(--hero-lo);
-  background-image: radial-gradient(rgba(0,0,0,.07) 1px, transparent 1.4px), radial-gradient(ellipse at 40% 40%, var(--hero-hi) 0%, var(--hero-lo) 100%);
-  background-size: 4px 4px, 100% 100%; }
+  background-image: radial-gradient(ellipse at 40% 40%, var(--hero-hi) 0%, var(--hero-lo) 100%);
+  /* the two neutron stars (decide the colours here) */
+  --ns-a: #F2EDE2; --ns-b: var(--accent); }
+/* the animated drawing: dots, gear clock, stars, waveform, jets (assets/js/pages/hero-gw.js) */
+.gw-canvas { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; }
+.hero-stage, .hero-foot { position: relative; z-index: 1; }
 .vertical { position: absolute; right: 22px; top: 50px; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 3; }
 .vert-cn { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: 24px; letter-spacing: .3em; }
 .vert-line { width: 1px; height: 70px; background: var(--ink); }
@@ -19,10 +23,8 @@
 /* the same name in green, shown only inside a box, so the letters are half green (as on the reference poster) */
 .name-accent { color: var(--accent); z-index: 2; pointer-events: none; position: absolute; left: 0; right: 0; top: 14%; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; clip-path: inset(40% 74% 0 0); }
 
-/* spiral clock: a Manim render from the Astro-Video pipeline, shown as a round window in front of the name */
-.hero-art { position: absolute; left: 49%; top: 2%; width: 46%; aspect-ratio: 1; margin: 0; z-index: 3; border-radius: 50%; overflow: hidden;
-  box-shadow: 0 0 0 3px var(--ink), 0 24px 60px -24px rgba(0,0,0,.55); background: #e9e3d3; }
-.hero-art video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* empty box that says where the clock goes; the canvas draws it */
+.hero-art { position: absolute; left: 49%; top: 1%; width: 46%; aspect-ratio: 1; margin: 0; pointer-events: none; }
 .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 18px; }
 .intro { max-width: 470px; }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }

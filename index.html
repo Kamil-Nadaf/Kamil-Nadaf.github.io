@@ -34,13 +34,8 @@
       <!-- the same name again in green, offset behind the light one -->
       <span class="name name-accent" aria-hidden="true" data-name>Kamil<br>Nadaf</span>
 
-      <figure class="hero-art">
-        <!-- Spiral clock rendered with Manim (Astro-Video: animations/spiral_clock_hero.py, theme "ink") -->
-        <video id="spiral" autoplay muted loop playsinline preload="auto" poster="assets/media/spiral-poster.jpg" aria-label="A spiral of clock faces and gears receding into the distance">
-          <source src="assets/media/spiral.webm" type="video/webm">
-          <source src="assets/media/spiral.mp4" type="video/mp4">
-        </video>
-      </figure>
+      <!-- Where the clock is drawn. The animation itself is assets/js/pages/hero-gw.js (one canvas behind the hero). -->
+      <div class="hero-art" role="img" aria-label="A gear clock in which two neutron stars spiral together and merge; their gravitational waveform is traced on the dial, a ripple crosses the page and two jets break out of the clock"></div>
     </div>
 
     <div class="hero-foot">
@@ -67,5 +62,6 @@
 <script src="assets/js/js-yaml.min.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/pages/home.js"></script>
+<script src="assets/js/pages/hero-gw.js"></script>
 </body>
 </html>

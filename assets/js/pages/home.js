@@ -1,8 +1,6 @@
 /* Home page: the moving strip and one door tile per page (from content.yml → pages) */
 Site.ready.then(function (data) {
   var esc = Site.esc;
-  var sp = document.getElementById('spiral');
-  if (sp && Site.reduceMotion) { sp.removeAttribute('autoplay'); sp.pause(); }   // poster only for reduced motion
 
   if (data.ticker && data.ticker.length) {
     var one = data.ticker.map(function (t) { return esc(t) + '<span class="star" aria-hidden="true">✦</span>'; }).join('');
