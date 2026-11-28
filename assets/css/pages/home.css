@@ -5,7 +5,7 @@
   background-color: var(--hero-lo);
   background-image: radial-gradient(ellipse at 40% 40%, var(--hero-hi) 0%, var(--hero-lo) 100%);
   /* the two neutron stars (decide the colours here) */
-  --ns-a: #F2EDE2; --ns-b: var(--accent); }
+  --ns-a: #F2EDE2; --ns-b: #D6C198; }   /* ns-b = the birch of the gears */
 /* the animated drawing: dots, gear clock, stars, waveform, jets (assets/js/pages/hero-gw.js) */
 .gw-canvas { position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none; }
 .hero-stage, .hero-foot { position: relative; z-index: 1; }
