@@ -55,7 +55,7 @@ Site.ready.then(function (data) {
   // ── more cover styles, chosen with studio.notebook.cover_style in content.yml ──
   // Every cover is drawn in a 72 × 100 box (the page shape); the spine is on the left (x = 0).
   var STYLES = ['flower', 'key', 'tooled', 'glass', 'charms'];
-  var style = STYLES.indexOf(nb.cover_style) >= 0 ? nb.cover_style : 'key';
+  var style = STYLES.indexOf(nb.cover_style) >= 0 ? nb.cover_style : 'flower';
   try { var q = new URLSearchParams(location.search).get('cover'); if (STYLES.indexOf(q) >= 0) style = q; } catch (e) {}
   function seeded(n) { return function () { n = (n * 16807) % 2147483647; return (n - 1) / 2147483646; }; }
   function svg(inner, cls) { return '<svg class="art ' + (cls || '') + '" viewBox="0 0 72 100" aria-hidden="true">' + inner + '</svg>'; }
@@ -63,38 +63,114 @@ Site.ready.then(function (data) {
     return '<p class="cv-title ' + (cls || '') + '">' + esc(nb.cover_title || 'Sketchbook') + '</p>';
   }
 
-  // pressed forget-me-nots under a round window, a stitched ring, a cord with knots
-  function flowers() {
-    var r = seeded(42), g = '', i, k, x, y;
-    var heads = [[33, 24], [38, 21], [43, 25], [36, 28], [41, 30], [30, 30], [46, 31], [39, 34], [34, 33], [44, 22]];
-    heads.forEach(function (h) { g += '<path class="fstem" d="M' + (38 + (h[0] - 38) * 0.15) + ' 52Q' + (h[0] + 1) + ' 42 ' + h[0] + ' ' + h[1] + '"/>'; });
-    g += '<path class="fleaf" d="M38 46q-6-3-7-8q5 2 7 8z"/><path class="fleaf" d="M39 44q6-3 8-7q-5 1-8 7z"/>';
-    heads.forEach(function (h) {
-      for (k = 0; k < 7; k++) {
-        x = h[0] + (r() - 0.5) * 6; y = h[1] + (r() - 0.5) * 5;
-        var c = r() < 0.5 ? 'fl' : 'fl f2';
-        g += '<g class="' + c + '" transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + (0.55 + r() * 0.35).toFixed(2) + ')">' +
-          '<circle cx="0" cy="-.9" r=".75"/><circle cx=".86" cy="-.28" r=".75"/><circle cx=".53" cy=".73" r=".75"/><circle cx="-.53" cy=".73" r=".75"/><circle cx="-.86" cy="-.28" r=".75"/>' +
-          '<circle class="eye" r=".35"/></g>';
+  // ── brown leather journal with a glass window of pressed forget-me-nots (after a photo Kamil chose)
+  // The leather is lit with an SVG lighting filter: noise becomes a bumpy surface, a light from the
+  // top left shades it, and the result is multiplied onto the brown. The ring around the window is
+  // a raised band of leather; the window is sunk into it.
+  function leatherDefs(id) {
+    return '<filter id="lth' + id + '" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+        '<feTurbulence type="fractalNoise" baseFrequency=".022 .017" numOctaves="4" seed="' + (id === 'f' ? 8 : 3) + '" result="n"/>' +
+        '<feDiffuseLighting in="n" surfaceScale="1.5" diffuseConstant="1" lighting-color="#fff3e2" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>' +
+        '<feSpecularLighting in="n" surfaceScale="1.5" specularConstant=".7" specularExponent="12" lighting-color="#ffe9cc" result="sp"><feDistantLight azimuth="235" elevation="40"/></feSpecularLighting>' +
+        '<feFlood flood-color="#55301b"/><feComposite in2="d" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0" result="c"/>' +
+        '<feComposite in="sp" in2="c" operator="arithmetic" k1="0" k2=".22" k3="1" k4="0"/></filter>' +
+      '<filter id="bev' + id + '" x="-10%" y="-10%" width="120%" height="120%">' +
+        '<feGaussianBlur in="SourceAlpha" stdDeviation=".9" result="b"/>' +
+        '<feSpecularLighting in="b" surfaceScale="3" specularConstant=".7" specularExponent="16" lighting-color="#ffe6c4" result="s"><feDistantLight azimuth="235" elevation="38"/></feSpecularLighting>' +
+        '<feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>' +
+        '<feOffset in="SourceAlpha" dx=".5" dy=".9" result="o"/><feGaussianBlur in="o" stdDeviation=".7" result="sh"/>' +
+        '<feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="sh" operator="in" result="sh2"/>' +
+        '<feMerge><feMergeNode in="sh2"/><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge></filter>' +
+      '<filter id="mot' + id + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="' + (id === 'f' ? 21 : 6) + '"/><feColorMatrix values="0 0 0 0 .08 0 0 0 0 .03 0 0 0 0 .01 1.7 0 0 0 -.68"/></filter>' +
+      '<filter id="pore' + id + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 -.55"/></filter>' +
+      '<filter id="scuff' + id + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .6" numOctaves="3" seed="13"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .86 0 0 0 0 .7 3 0 0 0 -2.15"/></filter>' +
+      '<radialGradient id="sheen' + id + '" cx=".32" cy=".22" r=".75"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".22"/><stop offset=".55" stop-color="#ffd9a8" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>' +
+      '<linearGradient id="cordg' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0743f"/><stop offset=".5" stop-color="#7a4523"/><stop offset="1" stop-color="#4a2611"/></linearGradient>';
+  }
+  function leatherBase(id, spineLeft) {
+    var spine = spineLeft
+      ? '<rect x="0" y="0" width="9" height="100" fill="url(#spine' + id + ')"/>'
+      : '<rect x="63" y="0" width="9" height="100" fill="url(#spine' + id + ')"/>';
+    return '<linearGradient id="spine' + id + '" x1="' + (spineLeft ? 0 : 1) + '" y1="0" x2="' + (spineLeft ? 1 : 0) + '" y2="0">' +
+        '<stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".35" stop-color="#ffdcae" stop-opacity=".18"/><stop offset=".7" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>' +
+      '<rect width="72" height="100" filter="url(#lth' + id + ')"/>' +
+      '<rect width="72" height="100" filter="url(#mot' + id + ')"/>' +
+      '<rect width="72" height="100" filter="url(#pore' + id + ')" opacity=".35"/>' +
+      '<rect width="72" height="100" filter="url(#scuff' + id + ')" opacity=".2" transform="rotate(-12 36 50)"/>' +
+      '<rect width="72" height="100" fill="url(#sheen' + id + ')"/>' + spine;
+  }
+  function cordPath(d, id) {          // a round leather thong: shadow, body, highlight
+    return '<path class="th-sh" d="' + d + '"/><path class="th" stroke="url(#cordg' + id + ')" d="' + d + '"/><path class="th-hi" d="' + d + '"/>';
+  }
+  function knot(x, y, s, id) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+      cordPath('M-2.2 -1.4C-1 -2.4 1 -2.4 2.2 -1.2C1 .2 -1 .2 -2.2 1.2', id) +
+      cordPath('M-2 1.4C-.8 2.4 1 2.2 2.2 1.2C1.2 -.4 -.6 -.8 -2.2 -1.4', id) + '</g>';
+  }
+  function bouquet() {
+    var r = seeded(1234), g = '', k, i, x, y, a;
+    // stems gather at the bottom of the window and spread upward
+    var tips = [];
+    for (i = 0; i < 24; i++) tips.push([30 + r() * 19, 21 + r() * 15]);
+    tips.forEach(function (t) {
+      var bx = 39.3 + (r() - 0.5) * 2.2, by = 51.5;
+      g += '<path class="stm" d="M' + bx.toFixed(2) + ' ' + by + 'C' + (bx + (t[0] - bx) * 0.2).toFixed(2) + ' ' + (by - 8) + ' ' + (t[0] - (t[0] - bx) * 0.1).toFixed(2) + ' ' + (t[1] + 7).toFixed(2) + ' ' + t[0].toFixed(2) + ' ' + t[1].toFixed(2) + '"/>';
+    });
+    // a few narrow leaves
+    [[37, 43, -40], [42, 41, 35], [35, 37, -60], [45, 36, 55], [40, 46, 10]].forEach(function (l) {
+      g += '<path class="flf" transform="translate(' + l[0] + ' ' + l[1] + ') rotate(' + l[2] + ')" d="M0 0C1 -2 1 -4 0 -6C-1 -4 -1 -2 0 0Z"/>';
+    });
+    // florets: five round petals and a yellow eye; buds are small dark dots
+    var blues = ['#3d66b8', '#4c7bd0', '#5f8de0', '#7aa1ea', '#6e86d6', '#8a9be0'];
+    tips.forEach(function (t) {
+      var n = 9 + Math.floor(r() * 7);
+      for (k = 0; k < n; k++) {
+        a = r() * Math.PI * 2; var d = Math.sqrt(r()) * 2.8;
+        x = t[0] + Math.cos(a) * d; y = t[1] + Math.sin(a) * d * 0.8 + 0.6;
+        if (r() < 0.22) { g += '<circle class="bud" cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r=".42"/>'; continue; }
+        var sc = (0.42 + r() * 0.3).toFixed(2), col = blues[Math.floor(r() * blues.length)];
+        g += '<g transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + Math.floor(r() * 72) + ') scale(' + sc + ')" fill="' + col + '">' +
+          '<circle cx="0" cy="-1.05" r=".9"/><circle cx="1" cy="-.32" r=".9"/><circle cx=".62" cy=".85" r=".9"/><circle cx="-.62" cy=".85" r=".9"/><circle cx="-1" cy="-.32" r=".9"/>' +
+          '<circle r=".42" fill="#f1d561"/><circle r=".18" fill="#fffbe6"/></g>';
       }
     });
     return g;
   }
   function coverFlower() {
-    return '<div class="pg cover cv-flower">' + svg(
-      '<defs><clipPath id="win"><circle cx="40" cy="36" r="15.5"/></clipPath><radialGradient id="winbg" cx=".45" cy=".4"><stop offset="0" stop-color="#e4e6e1"/><stop offset="1" stop-color="#b8bdb8"/></radialGradient></defs>' +
-      '<path class="fold" d="M7.5 0V100"/><path class="fold-st" d="M9.2 2V98"/>' +
-      '<circle class="ring-st" cx="40" cy="36" r="19.5"/>' +
-      '<circle class="win-rim" cx="40" cy="36" r="16.2"/>' +
-      '<g clip-path="url(#win)"><rect x="20" y="16" width="40" height="40" fill="url(#winbg)"/><rect class="winpaper" x="20" y="16" width="40" height="40"/>' + flowers() + '</g>' +
-      '<circle class="win-in" cx="40" cy="36" r="15.5"/>' +
-      '<path class="cord" d="M-1 63.5Q36 61 73 58.5M-1 66Q36 63.6 73 61.2"/>' +
-      '<path class="cord" d="M17 65.2Q44 57 73 48.5"/><path class="cord" d="M17 65.6Q46 60 73 53.5"/>' +
-      '<path class="cord" d="M17 65.2q-2 3-5 6M17.5 65.5q-1 3.5-2 7.5"/>' +
-      '<g class="knot"><ellipse cx="17" cy="65.2" rx="1.8" ry="1.3"/><path d="M15.6 64.6q1.4 1.4 2.8 0M15.6 65.8q1.4-1.2 2.8 0"/></g>' +
-      '<path class="cord" d="M3 28Q8 27 12.5 28.4M3 29.8Q8 29 12.5 30.2"/>' +
-      '<g class="knot"><ellipse cx="9" cy="29" rx="1.6" ry="1.2"/><path d="M7.8 28.4q1.2 1.3 2.4 0"/></g><path class="cord" d="M9 29.6l-2 3.4M9.4 29.8l.6 3.6"/>'
-    ) + titles('deboss') + '</div>';
+    var id = 'f';
+    return '<div class="pg cover cv-flower real">' + svg(
+      '<defs>' + leatherDefs(id) +
+        '<clipPath id="winf"><circle cx="39" cy="35" r="14.6"/></clipPath>' +
+        '<filter id="fibre"><feTurbulence type="fractalNoise" baseFrequency="1.6 .9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .34 0 0 0 0 .4 0 0 0 .35 0"/></filter>' +
+        '<radialGradient id="wpaper" cx=".45" cy=".42" r=".6"><stop offset="0" stop-color="#e7e9e6"/><stop offset=".8" stop-color="#c7ccca"/><stop offset="1" stop-color="#9aa09d"/></radialGradient>' +
+        '<radialGradient id="wdepth" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a1608" stop-opacity=".75"/></radialGradient>' +
+        '<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+        '<mask id="ringm"><rect width="72" height="100" fill="#000"/><circle cx="39" cy="35" r="20.5" fill="#fff"/><circle cx="39" cy="35" r="15.3" fill="#000"/></mask>' +
+      '</defs>' +
+      leatherBase(id, true) +
+      // the seam beside the spine, stepping out near the bottom like the photo
+      '<path class="seam-d" d="M9.6 -1C9.6 30 10.2 58 10.8 70L14 78.5V101"/><path class="seam" d="M9.2 -1C9.2 30 9.8 58 10.4 70L13.6 78.5V101"/>' +
+      // raised leather ring with saddle stitching
+      '<g filter="url(#bevf)"><rect width="72" height="100" filter="url(#lthf)" mask="url(#ringm)"/></g>' +
+      '<circle class="ring-shade" cx="39" cy="35" r="20.5"/>' +
+      '<circle class="stitchf" cx="39" cy="35" r="18.6"/>' +
+      // the window: paper, flowers, depth, glass
+      '<g clip-path="url(#winf)"><rect x="22" y="18" width="34" height="34" fill="url(#wpaper)"/><rect x="22" y="18" width="34" height="34" filter="url(#fibre)"/>' +
+        bouquet() + '<circle cx="39" cy="35" r="14.6" fill="url(#wdepth)"/><rect x="22" y="18" width="34" height="34" fill="url(#glass)"/></g>' +
+      '<circle class="win-lip" cx="39" cy="35" r="14.8"/>' +
+      // the thongs: one ties around the spine up top; two wrap the book and tie at the spine
+      cordPath('M-1 26.2C3 25 7 25 12 26.4', id) + cordPath('M-1 27.6C3 26.6 7 26.8 12 27.8', id) + knot(11.6, 27.1, 0.75, id) +
+      cordPath('M10.6 27.6Q9.4 30 8.2 32.4', id) + cordPath('M11.8 27.8Q12.2 30.6 12 33', id) +
+      cordPath('M-1 58.6C20 57.2 45 55 73 52.4', id) + cordPath('M-1 60.8C20 59.4 46 57.6 73 55.4', id) +
+      cordPath('M17.4 62.2C34 56 52 49.6 73 43.4', id) + cordPath('M18 62.6C36 57.4 54 52.4 73 47.6', id) +
+      knot(17.4, 62.4, 0.9, id) + cordPath('M16.4 63.4Q14.2 66 12.4 68.6', id) + cordPath('M17.8 63.6Q16.8 66.6 15.6 69.6', id)
+    ) + '</div>';
+  }
+  function backFlower() {
+    var id = 'fb';
+    return '<div class="pg cover back cv-flower real">' + svg('<defs>' + leatherDefs(id) + '</defs>' + leatherBase(id, false) +
+      '<path class="seam-d" d="M62.4 -1C62.4 30 61.8 58 61.2 70L58 78.5V101"/><path class="seam" d="M62.8 -1C62.8 30 62.2 58 61.6 70L58.4 78.5V101"/>' +
+      cordPath('M-1 52.4C26 55 52 57.2 73 58.6', id) + cordPath('M-1 55.4C26 57.6 52 59.4 73 60.8', id)) + '</div>';
   }
 
   // an antique key held by a riveted tab, a strap around the book, and an envelope flap
@@ -175,7 +251,7 @@ Site.ready.then(function (data) {
   function cover() {
     return style === 'flower' ? coverFlower() : style === 'key' ? coverKey() : style === 'tooled' ? coverTooled() : style === 'glass' ? coverGlass() : coverCharms();
   }
-  function backCover() { return style === 'charms' ? backCharms() : backPlain(); }
+  function backCover() { return style === 'charms' ? backCharms() : style === 'flower' ? backFlower() : backPlain(); }
   var flourish = '<svg class="flourish" viewBox="0 0 200 24" aria-hidden="true"><path d="M4 12c30 0 40-9 62-9 14 0 18 9 34 9s20-9 34-9c22 0 32 9 62 9M100 12c-6 0-9 5-4 8 4 2 8-2 4-8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
   function endpaper() {
     return '<div class="pg paper endp">' + flourish + '<p class="hand">' + esc(nb.owner_note || '') + '</p>' + flourish + '</div>';
