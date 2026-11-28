@@ -44,7 +44,7 @@ Site.ready.then(function (data) {
     if (!c.id) return;
     var d = document.createElement('div');
     d.className = 'panel'; d.dataset.ch = i;
-    d.innerHTML = '<div class="ch-head"><span class="ch-num">' + c.num + '</span><span class="ch-phase">' + c.phase + '</span></div>' + html[c.id];
+    d.innerHTML = html[c.id];
     panelsBox.appendChild(d);
   });
   var panels = panelsBox.querySelectorAll('.panel');
@@ -92,7 +92,7 @@ Site.ready.then(function (data) {
       var ts = (t < 0 ? '−' : '+') + Math.abs(t).toFixed(1);
       return 't = ' + ts + ' ms  ·  f<sub>GW</sub> = ' + Math.round(f) + ' Hz';
     }
-    return 't > +7 ms \u00a0\u00b7\u00a0 after the merger (schematic)';
+    return '';
   }
 
   // ── scroll → time ─────────────────────────────────────────────────
