@@ -108,8 +108,7 @@ Site.ready.then(function (data) {
       rail.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === i); });
       cur = i;
     }
-    var txt = read(u);
-    if (txt !== last) { readout.innerHTML = txt || '&nbsp;'; last = txt; }
+    if (readout) { var txt = read(u); if (txt !== last) { readout.innerHTML = txt || '&nbsp;'; last = txt; } }
     cue.classList.toggle('gone', p > 0.02);
   }
   var queued = false;

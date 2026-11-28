@@ -17,12 +17,19 @@ Site.ready.then(function (data) {
   function sync() { btn.setAttribute('aria-label', player.classList.contains('paused') ? 'Play' : 'Pause'); }
   if (!src) { player.hidden = true; }
   else {
-    var au = new Audio(src); au.loop = true; au.preload = 'auto';
+    var START = 25.1;                   /* the main theme comes in here; the first 25 s are very quiet */
+    var au = new Audio(src); au.preload = 'auto'; au.volume = 0;
+    function fadeIn() { var t0 = performance.now(); (function step(t) { var k = Math.min(1, (t - t0) / 1800); au.volume = k * k; if (k < 1 && !au.paused) requestAnimationFrame(step); })(t0); }
+    function seekStart() { try { au.currentTime = START; } catch (e) {} }
+    au.addEventListener('loadedmetadata', seekStart); au.addEventListener('canplay', function () { if (!au.dataset.seeked) { au.dataset.seeked = '1'; if (au.currentTime < START - 0.5) seekStart(); } });
+    if (au.readyState > 0) seekStart();
+    au.addEventListener('ended', function () { seekStart(); au.play().catch(function () {}); });
     var chosen = false;                 /* true once the visitor presses the button themselves */
     var kinds = ['pointerdown', 'keydown', 'touchstart'];
     function stopWaiting() { kinds.forEach(function (k) { document.removeEventListener(k, firstTouch, true); }); }
     function start() {
-      return au.play().then(function () { player.classList.remove('paused'); sync(); stopWaiting(); });
+      if (au.currentTime < START - 0.5) seekStart();
+      return au.play().then(function () { fadeIn(); player.classList.remove('paused'); sync(); stopWaiting(); });
     }
     function firstTouch(e) {
       if (chosen || (e.target.closest && e.target.closest('#play'))) return;
@@ -33,7 +40,7 @@ Site.ready.then(function (data) {
       if (au.paused) { start().catch(function () { player.classList.add('paused'); sync(); }); }
       else { au.pause(); player.classList.add('paused'); sync(); }
     });
-    au.addEventListener('timeupdate', function () { if (au.duration) prog.style.width = (au.currentTime / au.duration * 100) + '%'; });
+    au.addEventListener('timeupdate', function () { if (au.duration) prog.style.width = Math.max(0, (au.currentTime - START) / (au.duration - START) * 100) + '%'; });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden && !au.paused) { au.pause(); player.classList.add('paused'); sync(); }
       else if (!document.hidden && au.paused && !chosen && player.dataset.started === '1') start().catch(function () {});
