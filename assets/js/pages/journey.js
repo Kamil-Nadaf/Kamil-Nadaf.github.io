@@ -84,7 +84,7 @@ Site.ready.then(function (data) {
     var hl = hull(b.xs.map(function (x, m) { return [x, b.ys[m]]; })).map(function (p) {
       return pc(((p[0] - xL) / (xR - xL)) * 100) + '% ' + pc(((p[1] - yL) / (yR - yL)) * 100) + '%';
     }).join(',');
-    var place = s.place || s.short || '';
+    var place = s.place || s.short || '', abbr = s.abbr || s.short || place;
     var onLeft = k % 2 === 0;
     var z = n - Math.abs(k - horizonAt);          /* blocks nearest the horizon are drawn last */
 
@@ -100,8 +100,9 @@ Site.ready.then(function (data) {
     labels += '<div class="label ' + (onLeft ? 'on-left' : 'on-right') + '" data-i="' + k + '" style="top:' + pc((b.midY / H) * 100) + '%;' +
       (onLeft ? 'right:' + pc(((W - (xL - 26)) / W) * 100) : 'left:' + pc(((xR + 26) / W) * 100)) + '%">' +
       '<span class="pill">' + esc(s.year) + '</span>' +
-      '<h2 class="name-wrap" style="margin:0"><button type="button" class="name" data-i="' + k + '">' + esc(place) + '</button></h2>' +
+      '<h2 class="name-wrap" style="margin:0"><button type="button" class="name" data-i="' + k + '" title="' + esc(place) + '">' + esc(abbr) + '</button></h2>' +
       '<div class="more">' +
+        (abbr !== place ? '<p class="full">' + esc(place) + '</p>' : '') +
         (s.role ? '<p class="sr">' + esc(s.role) + '</p>' : '') +
         (s.mentor ? '<p class="sr">' + esc(s.mentor) + '</p>' : '') +
         (s.text ? '<p class="txt">' + esc(s.text) + '</p>' : '') +
@@ -116,6 +117,17 @@ Site.ready.then(function (data) {
   function select(i) {
     document.querySelectorAll('.blk').forEach(function (el) { el.setAttribute('data-sel', String(+el.getAttribute('data-i') === i)); });
     document.querySelectorAll('.label').forEach(function (el) { el.setAttribute('data-sel', String(+el.getAttribute('data-i') === i)); });
+    /* an open label grows downward: fade the labels on the same side that it now covers */
+    var labs = Array.prototype.slice.call(document.querySelectorAll('.label')), sel = labs[i];
+    labs.forEach(function (el) { el.removeAttribute('data-dim'); });
+    if (sel) {
+      var r = sel.getBoundingClientRect();
+      labs.forEach(function (el) {
+        if (el === sel || el.className.split(' ')[1] !== sel.className.split(' ')[1]) return;
+        var q = el.getBoundingClientRect();
+        if (q.top < r.bottom && q.bottom > r.top) el.setAttribute('data-dim', 'true');
+      });
+    }
     document.querySelectorAll('.blk button').forEach(function (el) { el.setAttribute('aria-pressed', String(+el.getAttribute('data-i') === i)); });
   }
   Site.$('tower').addEventListener('click', function (e) {

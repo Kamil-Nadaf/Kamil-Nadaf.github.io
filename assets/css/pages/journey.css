@@ -1,6 +1,6 @@
 /* Journey page: stack of blocks drawn in two-point perspective.
    The drawing is built by assets/js/pages/journey.js from content.yml → journey.stops */
-.tower { max-width: 1296px; margin: 0 auto; }
+.tower { max-width: 1296px; margin: 0 auto; container-type: inline-size; }
 .stage { position: relative; }
 .art { position: relative; width: 100%; }
 .defs { position: absolute; width: 0; height: 0; }
@@ -15,21 +15,24 @@
 .blk button:focus-visible { background: rgba(17,21,25,.14); outline: none; }
 
 .labels { position: absolute; inset: 0; pointer-events: none; }
-.label { position: absolute; z-index: 100; transform: translateY(-50%); width: 300px; display: flex; flex-direction: column; gap: 8px; }
+.label { position: absolute; z-index: 100; margin-top: -2.4em; transition: opacity .25s; width: 26cqw; max-width: 300px; display: flex; flex-direction: column; gap: 8px; }
+.label[data-dim="true"] { opacity: 0; pointer-events: none; }
+.label[data-dim="true"] * { pointer-events: none; }
 .label.on-left { text-align: right; align-items: flex-end; }
 .label.on-right { text-align: left; align-items: flex-start; }
-.label .pill { display: inline-block; border: 2px solid var(--accent); border-radius: 6px; padding: 2px 10px; font-family: var(--f-label); font-weight: 600; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); line-height: 1.3; }
-.label .name { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; font-family: var(--f-name); font-size: 30px; line-height: 1.05; color: var(--ink); text-align: inherit; }
+.label .pill { display: inline-block; border: 2px solid var(--accent); border-radius: 6px; padding: 2px 10px; font-family: var(--f-label); font-weight: 600; font-size: clamp(12px, 1.2cqw, 15px); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); line-height: 1.3; }
+.label .name { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; font-family: var(--f-name); font-size: clamp(22px, 3.2cqw, 34px); line-height: 1.05; letter-spacing: .01em; color: var(--ink); text-align: inherit; }
 .label .name:hover { color: var(--accent); }
 .label .more { display: none; flex-direction: column; gap: 8px; }
 .label[data-sel="true"] .more { display: flex; }
-.label .more .sr { font-size: 18px; }
+.label .more .sr { font-size: clamp(13px, 1.5cqw, 18px); }
+.label .more .full { font-family: var(--f-name); font-size: clamp(14px, 1.6cqw, 19px); line-height: 1.25; color: var(--accent); }
 .label .more p { margin: 0; }
-.label .more .txt { font-size: 16px; line-height: 1.5; }
-.label .more .topics { font-size: 14px; line-height: 1.45; color: #3d444d; }
+.label .more .txt { font-size: clamp(13px, 1.4cqw, 16px); line-height: 1.5; }
+.label .more .topics { font-size: clamp(12px, 1.2cqw, 14px); line-height: 1.45; color: #3d444d; }
 
-@media (max-width: 1000px) {
+@media (max-width: 620px) {
   .art { aspect-ratio: auto; }
   .labels { position: static; display: flex; flex-direction: column; gap: 28px; margin-top: 32px; }
-  .label, .label.on-left, .label.on-right { position: static !important; transform: none; width: auto; text-align: left; align-items: flex-start; }
+  .label, .label.on-left, .label.on-right { position: static !important; margin-top: 0; opacity: 1 !important; width: auto; text-align: left; align-items: flex-start; }
 }

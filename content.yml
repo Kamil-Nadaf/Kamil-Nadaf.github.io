@@ -142,6 +142,7 @@ journey:
   stops:
     - year: "2022"
       short: NIT Jamshedpur
+      abbr: NITJ
       place: National Institute of Technology Jamshedpur
       role: M.Sc. in Physics, 2022 to 2024
       mentor: ""
@@ -149,6 +150,7 @@ journey:
       topics: "[topics, tools, methods]"
     - year: "2024"
       short: IIA Bengaluru
+      abbr: IIA
       place: Indian Institute of Astrophysics, Bengaluru
       role: Visiting Student Programme, Jan to Aug 2024, and master's thesis
       mentor: with Dr. Anusha L. S.
@@ -156,6 +158,7 @@ journey:
       topics: Python, Julia, feature tracking, solar photosphere
     - year: "2024"
       short: IUCAA Pune
+      abbr: IUCAA
       place: Inter-University Centre for Astronomy and Astrophysics, Pune
       role: Long Term Project Student, Aug 2024 to present
       mentor: with Dr. Apratim Ganguly
@@ -163,6 +166,7 @@ journey:
       topics: Python, Julia, Mathematica, two-point boundary value problems
     - year: "2024"
       short: ARIES Nainital
+      abbr: ARIES
       place: Aryabhatta Research Institute of Observational Sciences, Nainital
       role: Long Term Project Student, Dec 2024 to present
       mentor: with Dr. Jagdish C. Joshi
@@ -170,6 +174,7 @@ journey:
       topics: MCMC, Bayesian inference, afterglow models, VHE GRBs
     - year: Now
       short: Nanjing University
+      abbr: NJU
       place: Nanjing University
       role: PhD, gamma-ray bursts
       mentor: with Prof. Bin-Bin Zhang
@@ -219,6 +224,7 @@ about:
     label: Now playing in the office
     title: Time
     artist: Hans Zimmer
+    audio: assets/media/time.mp3
 
 # ── Studio ───────────────────────────────────────────────────
 studio:

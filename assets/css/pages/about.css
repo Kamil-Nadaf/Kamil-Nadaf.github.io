@@ -22,10 +22,9 @@
 .eq span { width: 3px; height: 22px; background: var(--accent); transform-origin: bottom; animation: eq 1s ease-in-out infinite alternate; }
 .eq span:nth-child(2) { animation-delay: -.3s; } .eq span:nth-child(3) { animation-delay: -.6s; } .eq span:nth-child(4) { animation-delay: -.9s; }
 .bar { margin-top: 14px; height: 3px; background: rgba(0,0,0,.12); }
-.prog { height: 3px; background: var(--ink); animation: prog 24s linear infinite; }
-.player.paused .prog, .player.paused .eq span { animation-play-state: paused; }
+.prog { height: 3px; width: 0; background: var(--ink); }
+.player.paused .eq span { animation-play-state: paused; }
 @keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
-@keyframes prog { from { width: 0; } to { width: 100%; } }
 
 .interests { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 36px; }
 .group h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: 26px; line-height: 1; padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
