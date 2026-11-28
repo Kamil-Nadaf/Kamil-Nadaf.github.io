@@ -167,3 +167,82 @@
   .nb-book, .leaf { transition: none; }
   .leaf.turning, .leaf.turning .shade::after { animation: none; }
 }
+
+/* ── realistic leather for the cover styles (flower, key, tooled, glass) ───────────
+   One base colour per style (--lc); everything else is light and shadow laid over it:
+   fine pebble grain, long soft creases, darker mottling, a sheen, and rubbed lighter edges. */
+.nb { --l-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --l-crease: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .013' numOctaves='5' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.8 0 0 0 -1.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  --l-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .026' numOctaves='5' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .88 .9 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E");
+  --l-mot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='5' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"); }
+.nb[data-cover="flower"] { --lc: #6a3d22; }
+.nb[data-cover="key"]    { --lc: #637d4c; }
+.nb[data-cover="tooled"] { --lc: #2c4630; }
+.nb[data-cover="glass"]  { --lc: #181b22; }
+.cover[class*="cv-"] { background-color: var(--lc);
+  background-image: radial-gradient(90% 60% at 30% 22%, rgba(255,250,235,.16), transparent 70%),
+    var(--l-grain), var(--l-light), var(--l-crease), var(--l-mot),
+    radial-gradient(140% 120% at 50% 45%, transparent 50%, rgba(0,0,0,.5));
+  background-size: auto, 220px 220px, cover, cover, cover, auto;
+  box-shadow: inset 0 0 0 .25cqw rgba(255,240,210,.08), inset 0 0 2.4cqw rgba(0,0,0,.55); }
+.cover[class*="cv-"] .art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nb[data-cover]:not([data-cover="charms"]) .case { background-color: var(--lc);
+  background-image: var(--l-grain), var(--l-crease), var(--l-mot), radial-gradient(150% 130% at 50% 50%, transparent 55%, rgba(0,0,0,.5));
+  background-size: 220px 220px, cover, cover, auto; }
+.fold { stroke: rgba(0,0,0,.35); stroke-width: .7; fill: none; filter: drop-shadow(.35px 0 0 rgba(255,240,210,.12)); }
+.fold-st { stroke: rgba(230,200,160,.45); stroke-width: .35; stroke-dasharray: 1.1 .9; fill: none; }
+
+/* titles pressed into the leather */
+.cv-title.deboss, .cv-title.gilt { left: 6%; right: 0; top: auto; bottom: 7%; text-align: center; transform: none; font-size: 4.2cqw; opacity: 1; }
+.cv-title.deboss { color: rgba(0,0,0,.38); text-shadow: 0 .12cqw 0 rgba(255,240,210,.14); }
+.cv-title.gilt { color: #e8c56c; text-shadow: 0 .1cqw 0 rgba(0,0,0,.7); bottom: 6%; font-size: 3.6cqw; }
+
+/* flower window */
+.ring-st { fill: none; stroke: rgba(235,205,160,.6); stroke-width: .45; stroke-dasharray: 1.2 1; }
+.win-rim { fill: rgba(0,0,0,.25); stroke: rgba(255,235,200,.12); stroke-width: .5; }
+.winpaper { fill: rgba(255,255,255,.08); }
+.win-in { fill: none; stroke: rgba(0,0,0,.55); stroke-width: .9; filter: blur(.25px); }
+.fstem { fill: none; stroke: #5d7348; stroke-width: .38; }
+.fleaf { fill: #5d7348; }
+.fl circle { fill: #5a82cf; } .fl.f2 circle { fill: #8aaae6; } .fl circle.eye { fill: #e8d36a; }
+.cord { fill: none; stroke: #8a5a34; stroke-width: .75; stroke-linecap: round; filter: drop-shadow(.2px .35px .2px rgba(0,0,0,.6)); }
+.knot { fill: #7b4d2b; stroke: #5a3519; stroke-width: .3; }
+.knot path { fill: none; stroke: #a87148; stroke-width: .35; }
+
+/* key, flap, straps, rivets */
+.flap { fill: rgba(255,250,235,.05); }
+.flap-edge { fill: none; stroke: rgba(0,0,0,.45); stroke-width: .8; filter: drop-shadow(-.5px 0 .6px rgba(0,0,0,.5)); }
+.strapk path:first-child { fill: color-mix(in srgb, var(--lc) 80%, black); filter: drop-shadow(0 .5px .5px rgba(0,0,0,.55)); }
+.strapk .edge, .strapt .edge { fill: none; stroke: rgba(255,235,200,.25); stroke-width: .3; stroke-dasharray: 1 .8; }
+.loop { fill: none; stroke: color-mix(in srgb, var(--lc) 85%, white); stroke-width: 2.6; stroke-linecap: round; filter: drop-shadow(.3px .5px .4px rgba(0,0,0,.6)); }
+.tab rect { fill: color-mix(in srgb, var(--lc) 88%, white); filter: drop-shadow(.3px .6px .5px rgba(0,0,0,.6)); }
+.rivet { fill: #b59a62; stroke: #6b5428; stroke-width: .3; filter: drop-shadow(.2px .3px .2px rgba(0,0,0,.6)); }
+.key path, .key circle { fill: none; stroke: #c3a362; stroke-width: .95; stroke-linecap: round; filter: drop-shadow(.25px .45px .3px rgba(0,0,0,.65)); }
+.key .kfill { stroke-width: .5; }
+.strapt path:first-child, .strapt rect:first-child { fill: #b87a4b; filter: drop-shadow(0 .5px .5px rgba(0,0,0,.6)); }
+.strapt .pat { fill: url(#tool); opacity: .9; }
+.back .strapt .pat { fill: url(#tool2); }
+.tl { fill: none; stroke: rgba(80,40,15,.45); stroke-width: .5; }
+.emb-hi path { fill: none; stroke: rgba(255,255,240,.1); stroke-width: .7; stroke-linecap: round; }
+.emb-lo path { fill: none; stroke: rgba(0,0,0,.4); stroke-width: .7; stroke-linecap: round; }
+
+/* stained glass and gold */
+.gframe { fill: none; stroke: #c9a24e; stroke-width: .7; }
+.gframe.thin { stroke-width: .3; }
+.gold-s, .gold-s path { fill: none; stroke: #d7b45f; stroke-width: .7; stroke-linecap: round; filter: drop-shadow(0 .3px .2px rgba(0,0,0,.8)); }
+.gold-s circle { fill: #d7b45f; }
+.vine { fill: none; stroke: rgba(255,255,255,.07); stroke-width: .6; }
+.vine-l path { fill: rgba(255,255,255,.06); }
+.jet { fill: #f4c15a; opacity: .9; }
+.burst { fill: #fff6d6; } .burst.c2 { fill: #ffffff; }
+.leadl path, .leadl circle, .leadl ellipse { fill: none; stroke: #15130f; stroke-width: .6; stroke-linejoin: round; }
+.jet { fill: #fff1c4; } .jet.j2 { fill: #f7a94a; }
+.garch { fill: none; stroke: #d9b55e; stroke-width: 1.3; filter: drop-shadow(0 .4px .3px rgba(0,0,0,.8)); }
+.garch.thin { stroke-width: .45; }
+
+/* cover picker */
+.nb-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; margin-top: 18px; font-family: var(--f-serif); font-style: italic; font-size: 16px; }
+.nb-pick:empty { display: none; }
+.nb-pick button { all: unset; cursor: pointer; font-family: var(--f-label); font-style: normal; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border: 1px solid rgba(17,21,25,.3); }
+.nb-pick button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.nb-pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

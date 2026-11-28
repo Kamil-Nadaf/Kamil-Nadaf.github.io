@@ -244,6 +244,8 @@ studio:
   #   - an empty entry ( - {} ) gives a blank page
   notebook:
     cover_title: Sketchbook
+    cover_style: key            # flower, key, tooled, glass or charms
+    show_cover_picker: true     # buttons under the notebook to compare the covers; set false when you have chosen
     owner_note: If found, please return to Kamil Nadaf
     pages:
       - ink: assets/media/notebook/page-left.png
