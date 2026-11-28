@@ -176,10 +176,11 @@ Site.ready.then(function (data) {
   // ── cloth-bound journal: matte sage cloth, a printed linen strip on the opening edge, a snap tab,
   // daisies embroidered in thread and a little gold-foil sprig. Drawn in a 72 × 100 box, spine on the left.
   function vines(id) {                         // the small printed vine on the linen strip
-    return '<pattern id="vine' + id + '" width="9" height="12" patternUnits="userSpaceOnUse">' +
-      '<path d="M4.5 0C3 3 6 5 4.5 8S3 11 4.5 12" fill="none" stroke="#6f7a53" stroke-width=".28"/>' +
-      '<path d="M4.4 2.2q-2.2-.6-2.6-2q1.8.1 2.6 2zM4.8 5.2q2.2-.4 2.8-1.8q-1.9 0-2.8 1.8zM4 9.4q-2.1-.2-2.8-1.5q1.9-.2 2.8 1.5z" fill="#7d8960"/>' +
-      '<circle cx="7" cy="9.6" r=".35" fill="#a7a27f"/><circle cx="1.6" cy="4.6" r=".3" fill="#a7a27f"/></pattern>' +
+    var sp = function (x, y, r, c) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><path d="M0 0C.3 -2 .2 -4 0 -6" fill="none" stroke="' + c + '" stroke-width=".22"/>' +
+      '<path fill="' + c + '" d="M0 -1.4q-1.5-.2-2-1.3q1.4 0 2 1.3zM.1 -2.8q1.5-.3 1.9-1.4q-1.4 0-1.9 1.4zM0 -4.4q-1.3-.3-1.6-1.3q1.2.1 1.6 1.3zM0 -6q-.5-.9 0-1.6q.5.7 0 1.6z"/></g>'; };
+    return '<pattern id="vine' + id + '" width="12" height="16" patternUnits="userSpaceOnUse">' +
+      sp(3.4, 7.6, -16, '#6b774c') + sp(8.8, 15.6, 18, '#82905f') +
+      '<circle cx="7.4" cy="3.4" r=".32" fill="#b3ab86"/><circle cx="10.6" cy="6.4" r=".26" fill="#b3ab86"/><circle cx="2.4" cy="12.6" r=".28" fill="#a59f7a"/></pattern>' +
       '<filter id="linen' + id + '" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.2 .25" numOctaves="2" seed="3" result="a"/>' +
       '<feTurbulence type="fractalNoise" baseFrequency=".25 2.2" numOctaves="2" seed="5" result="b"/><feBlend in="a" in2="b" mode="multiply"/>' +
       '<feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 -1.1 .62"/></filter>' +
@@ -189,30 +190,64 @@ Site.ready.then(function (data) {
       '<linearGradient id="foil' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2c"/><stop offset=".35" stop-color="#e9cf8a"/><stop offset=".6" stop-color="#b48d43"/><stop offset="1" stop-color="#f0dca0"/></linearGradient>' +
       '<radialGradient id="snap' + id + '" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f4e2a8"/><stop offset=".45" stop-color="#c3a056"/><stop offset="1" stop-color="#6e5222"/></radialGradient>';
   }
-  function daisy(x, y, s, rot) {               // white petals in long stitches, a knotted yellow middle
-    var g = '<g class="daisy" transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ') scale(' + s + ')">';
-    for (var i = 0; i < 12; i++) g += '<path transform="rotate(' + (i * 30) + ')" d="M0 -.7C.45 -1.3 .4 -2.6 0 -3.1C-.4 -2.6 -.45 -1.3 0 -.7Z"/>';
-    return g + '<circle class="dz-c" r=".85"/><circle class="dz-k" cx="-.3" cy="-.25" r=".22"/><circle class="dz-k" cx=".3" cy=".2" r=".22"/><circle class="dz-k" cx=".25" cy="-.35" r=".18"/></g>';
-  }
-  function embroidery() {
-    var g = '<g class="thread">' +
-      '<path d="M24 77C23.5 66 22 58 21.5 46M24 77C25 66 27.5 56 29 44M24 77C24.6 68 24 58 25.2 38M24 77C22 70 18.5 60 16.6 52M24 77C26.6 70 31 62 33.4 54"/>' +
-      '<path d="M21.6 47C19.6 44.6 18.6 42.4 17.4 40.6M29 44.2C30.6 42.2 31.4 40.2 32.6 38.6M25.2 38.2C24.2 35 23.4 33.4 22.2 31.6M25.3 40C27 37.2 27.8 35.6 29.2 34"/></g>' +
-      '<g class="lv">';
-    [[22.6, 62, -30], [25.6, 64, 30], [21.8, 54, -40], [27.4, 56, 36], [24.6, 50, -20], [19, 56, -55], [31, 58, 55], [23.9, 70, -15], [24.6, 71, 25]].forEach(function (l) {
-      g += '<path transform="translate(' + l[0] + ' ' + l[1] + ') rotate(' + l[2] + ')" d="M0 0C1.2 -1 1.4 -2.6 0 -4.2C-1.4 -2.6 -1.2 -1 0 0Z"/><path class="lv-v" transform="translate(' + l[0] + ' ' + l[1] + ') rotate(' + l[2] + ')" d="M0 -.2V-3.8"/>';
-    });
-    g += '</g>';
-    g += daisy(25.2, 37.6, 1.15, 8) + daisy(29, 43.6, .95, -10) + daisy(21.4, 45.6, 1.05, 20) + daisy(17.4, 40.4, .7, 0) + daisy(32.8, 38.4, .72, 14) +
-      daisy(22.1, 31.4, .8, -6) + daisy(29.3, 33.8, .74, 22) + daisy(16.6, 52, .62, 0) + daisy(33.4, 54, .6, 10);
-    // gold foil sprig curving under the bouquet
-    g += '<g class="foil"><path d="M16 82C21 86 30 86 37 80" fill="none" stroke="url(#foilc)" stroke-width=".45"/>';
-    for (var i = 0; i < 9; i++) {
-      var t = i / 8, x = 16 + t * 21, y = 82 + Math.sin(t * Math.PI) * 3.2 - t * 2, a = -40 + t * 70;
-      g += '<path transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (a - 60).toFixed(1) + ')" d="M0 0C.7 -.6 .8 -1.6 0 -2.4C-.8 -1.6 -.7 -.6 0 0Z" fill="url(#foilc)"/>';
-      g += '<path transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (a + 60).toFixed(1) + ')" d="M0 0C.7 -.6 .8 -1.6 0 -2.4C-.8 -1.6 -.7 -.6 0 0Z" fill="url(#foilc)"/>';
+  // embroidery, drawn the way thread lies: each petal is a satin stitch with a fine line down it,
+  // the middle is a cluster of French knots, stems are stitched lines that curve a little.
+  function daisy(x, y, s, rot, seed) {
+    var r = seeded(seed), g = '<g class="daisy" transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ' ' + (s * 0.86).toFixed(3) + ')">';
+    var n = 15;
+    for (var i = 0; i < n; i++) {
+      var L = (2.7 + r() * 0.7).toFixed(2), w = (0.36 + r() * 0.1).toFixed(2), a = (i * 360 / n + (r() - 0.5) * 8).toFixed(1);
+      g += '<g transform="rotate(' + a + ')"><path d="M0 -.7C' + w + ' -1.3 ' + w + ' -' + (L - 0.6) + ' 0 -' + L + 'C-' + w + ' -' + (L - 0.6) + ' -' + w + ' -1.3 0 -.7Z"/>' +
+        '<path class="pv" d="M0 -.95V-' + (L - 0.35) + '"/></g>';
+    }
+    g += '<circle class="dz-c" r="1.05"/>';
+    for (i = 0; i < 9; i++) {
+      var aa = r() * Math.PI * 2, d = Math.sqrt(r()) * 0.75;
+      g += '<circle class="' + (r() < 0.5 ? 'kn' : 'kn k2') + '" cx="' + (Math.cos(aa) * d).toFixed(2) + '" cy="' + (Math.sin(aa) * d).toFixed(2) + '" r=".24"/>';
     }
     return g + '</g>';
+  }
+  function bud(x, y, rot) {
+    return '<g class="bud-c" transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"><path class="bw" d="M0 0C-.9 -.6 -.8 -2 0 -2.6C.8 -2 .9 -.6 0 0Z"/><path class="bs" d="M0 .3C-.8 -.1 -.9 -.7 -.7 -1.1L0 -.2L.7 -1.1C.9 -.7 .8 -.1 0 .3Z"/></g>';
+  }
+  function leaf(x, y, ang, sz) {
+    return '<g transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + ang.toFixed(1) + ') scale(' + sz + ')"><path class="lfm" d="M0 0C1 -.9 1.1 -2.6 0 -3.8C-1.1 -2.6 -1 -.9 0 0Z"/><path class="lfv" d="M0 -.3V-3.3"/></g>';
+  }
+  function embroidery() {
+    var r = seeded(77), base = [24.6, 79], g = '', stems = '', leaves = '', heads = '';
+    var H = [[24.4, 33.6, 1.18, 4], [30.6, 39.2, 0.98, -12], [19.2, 40.8, 1.02, 14], [27.8, 46.4, 0.86, 6], [15.8, 49.6, 0.72, -8],
+             [33.8, 48.6, 0.78, 18], [21.6, 52.6, 0.66, -4], [29.4, 28.2, 0.8, -16], [19.8, 30.6, 0.68, 10]];
+    var B = [[34.6, 34.8, 25], [14.2, 43.4, -30], [26.4, 23.6, 6], [36.6, 55.6, 38]];
+    function stem(t, k) {
+      var mx = (base[0] + t[0]) / 2, my = (base[1] + t[1]) / 2, dx = t[0] - base[0], dy = t[1] - base[1], len = Math.sqrt(dx * dx + dy * dy);
+      var off = (r() - 0.5) * 5, cx = mx - dy / len * off, cy = my + dx / len * off;
+      stems += '<path d="M' + (base[0] + (r() - 0.5) * 1.4).toFixed(2) + ' ' + base[1] + 'Q' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ' ' + t[0] + ' ' + (t[1] + 1.2) + '"/>';
+      [0.34, 0.58].forEach(function (u, j) {          // two leaves on each stem, on alternate sides
+        var x = (1 - u) * (1 - u) * base[0] + 2 * (1 - u) * u * cx + u * u * t[0];
+        var y = (1 - u) * (1 - u) * base[1] + 2 * (1 - u) * u * cy + u * u * t[1];
+        var tx = 2 * (1 - u) * (cx - base[0]) + 2 * u * (t[0] - cx), ty = 2 * (1 - u) * (cy - base[1]) + 2 * u * (t[1] - cy);
+        var ang = Math.atan2(ty, tx) * 180 / Math.PI + 90 + ((j + k) % 2 ? 48 : -48);
+        if (len > 22 || j === 0) leaves += leaf(x, y, ang, 0.62 + r() * 0.3);
+      });
+    }
+    H.forEach(stem); B.forEach(stem);
+    H.forEach(function (h, i) { heads += daisy(h[0], h[1], h[2], h[3], 100 + i); });
+    B.forEach(function (b) { heads += bud(b[0], b[1] + 0.6, b[2]); });
+    g += '<g class="thread">' + stems + '</g><g class="thread-hi">' + stems + '</g><g class="lv">' + leaves + '</g>' + heads;
+
+    // gold foil sprig pressed under the bouquet, and a few gold specks
+    var foil = '<path d="M13.6 86.4C19 89.6 30.4 89.4 38.4 82.2" fill="none" stroke-width=".4"/>';
+    for (var i = 0; i < 11; i++) {
+      var t = i / 10, x = 13.6 + t * 24.8, y = 86.4 + Math.sin(t * Math.PI) * 2.4 - t * 4.2, sz = 1 - t * 0.45, ang = -62 + t * 50;
+      foil += '<path transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (ang - 55).toFixed(1) + ') scale(' + sz.toFixed(2) + ')" d="M0 0C.55 -.6 .6 -1.7 0 -2.5C-.6 -1.7 -.55 -.6 0 0Z"/>' +
+             '<path transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (ang + 55).toFixed(1) + ') scale(' + sz.toFixed(2) + ')" d="M0 0C.55 -.6 .6 -1.7 0 -2.5C-.6 -1.7 -.55 -.6 0 0Z"/>';
+    }
+    foil += '<path transform="translate(38.6 81.6) rotate(52)" d="M0 0C.5 -.5 .55 -1.5 0 -2.2C-.55 -1.5 -.5 -.5 0 0Z"/>';
+    [[13, 27, .5], [36.4, 26.2, .38], [38.8, 42, .3], [10.8, 36.4, .32], [33, 20.6, .28], [17.4, 21.4, .26]].forEach(function (d) {
+      foil += '<path transform="translate(' + d[0] + ' ' + d[1] + ') scale(' + d[2] + ')" d="M0 -1.6L.35 -.35 1.6 0 .35 .35 0 1.6-.35 .35-1.6 0-.35-.35Z"/>';
+    });
+    g += '<g class="foil-d" transform="translate(-.12 -.18)">' + foil + '</g><g class="foil">' + foil + '</g>';
+    return g;
   }
   function clothBase(id, spineLeft) {
     var x = spineLeft ? 5.4 : 66.6;
@@ -230,9 +265,11 @@ Site.ready.then(function (data) {
       '<defs>' + vines(id) + '<linearGradient id="foilc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2c"/><stop offset=".35" stop-color="#ecd38e"/><stop offset=".62" stop-color="#b08940"/><stop offset="1" stop-color="#f2dfa4"/></linearGradient></defs>' +
       clothBase(id, true) + strip(id, 54, 69.5) + embroidery() +
       // the snap tab comes round from the back and closes over the strip
-      '<g filter="url(#soft' + id + ')"><path class="tabc" d="M73 53H50.5Q46.5 53 46.5 57.4Q46.5 61.8 50.5 61.8H73Z"/></g>' +
-      '<path class="st-t" d="M73 54.1H50.7Q47.6 54.1 47.6 57.4Q47.6 60.7 50.7 60.7H73"/>' +
-      '<circle cx="51.4" cy="57.4" r="2.05" fill="url(#snapc)" filter="url(#soft' + id + ')"/><circle cx="51.4" cy="57.4" r="1.25" fill="none" stroke="rgba(90,64,22,.55)" stroke-width=".25"/>' +
+      '<g filter="url(#soft' + id + ')"><path class="tabc" d="M73 52.6H51Q46.2 52.6 46.2 57.4Q46.2 62.2 51 62.2H73Z"/></g>' +
+      '<path class="tab-hi" d="M73 53.1H51Q46.8 53.1 46.7 56.8"/><path class="tab-lo" d="M46.9 58.6Q47.4 61.6 51 61.7H73"/>' +
+      '<path class="st-t" d="M73 54H51Q47.6 54 47.6 57.4Q47.6 60.8 51 60.8H73"/>' +
+      '<circle cx="51.6" cy="57.4" r="2.2" fill="url(#snapc)" filter="url(#soft' + id + ')"/><circle cx="51.6" cy="57.4" r="1.45" fill="none" stroke="rgba(80,56,18,.6)" stroke-width=".28"/>' +
+      '<circle cx="51.6" cy="57.4" r=".75" fill="url(#snapc)"/><ellipse cx="50.9" cy="56.6" rx=".7" ry=".35" fill="rgba(255,248,220,.7)" transform="rotate(-30 50.9 56.6)"/>' +
       '<defs><radialGradient id="snapc" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#f4e2a8"/><stop offset=".45" stop-color="#c3a056"/><stop offset="1" stop-color="#6e5222"/></radialGradient></defs>'
     ) + '</div>';
   }
@@ -358,7 +395,9 @@ Site.ready.then(function (data) {
   // the stack of page edges under each side: one line of paper per leaf lying there
   function edges(el, n, dir) {
     var sh = [];
-    for (var i = 1; i <= Math.min(n * 2, 10); i++) sh.push((dir * i * 0.6) + 'px ' + (i * 0.7) + 'px 0 ' + (i % 2 ? '#e4d3aa' : '#b89d6c'));
+    var m = Math.min(n * 3, 12), i;
+    for (i = 1; i <= m; i++) sh.push((dir * i * 0.55) + 'px ' + (i * 0.8) + 'px 0 ' + (i % 2 ? '#ece2c6' : '#cdbd96'));
+    if (m) sh.push((dir * (m + 1) * 0.55) + 'px ' + ((m + 1) * 0.8) + 'px 0 rgba(60,50,30,.5)', (dir * 12) + 'px 22px 30px rgba(40,35,20,.32)');
     el.style.boxShadow = sh.join(',') || 'none';
   }
   // rough, torn-looking paper edges (not on the spine side)
