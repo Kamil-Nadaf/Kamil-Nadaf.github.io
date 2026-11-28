@@ -1,6 +1,9 @@
 /* Home page: the moving strip and one door tile per page (from content.yml → pages) */
 Site.ready.then(function (data) {
   var esc = Site.esc;
+  // the hero fills the screen under the menu
+  var nav = document.getElementById('site-header');
+  if (nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
 
   if (data.ticker && data.ticker.length) {
     var one = data.ticker.map(function (t) { return esc(t) + '<span class="star" aria-hidden="true">✦</span>'; }).join('');

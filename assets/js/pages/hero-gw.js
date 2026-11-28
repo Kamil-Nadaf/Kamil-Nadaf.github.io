@@ -30,7 +30,7 @@
 
   // ── timeline, seconds into the loop ───────────────────────────────
   var LOOP = 16;
-  var JET0 = 8.9, JET1 = 9.7, JET2 = 10.6;   // bow-tie grows, then breaks out, then holds
+  var JET0 = 8.5, JET2 = 10.7;               // the jets grow without stopping, from a bow-tie to the edges
   var FADE0 = 14.2, FADE1 = 15.2;            // fade out, then the two stars fade back in
   var STILL_AT = 12;                         // the frame shown when motion is off (sketch 6)
   var JET_ANGLE = 58 * Math.PI / 180;        // jet axis, measured up from horizontal
@@ -287,9 +287,9 @@
   }
 
   function drawDots(u) {
-    var W = L.W, H = L.H, since = u - D.sPeak, lam = L.lam, front = since * L.rv, A = L.rA * Math.exp(-since / 3);
-    if (since <= 0 || front - 5 * lam > L.maxR) { ctx.drawImage(L.dots, 0, 0, W, H); return; }
-    var inner = Math.max(0, front - 5 * lam);
+    var W = L.W, H = L.H, since = u - D.sPeak, lam = L.lam, front = since * L.rv, A = L.rA * Math.exp(-since / 5);
+    if (since <= 0 || front - 11 * lam > L.maxR) { ctx.drawImage(L.dots, 0, 0, W, H); return; }
+    var inner = Math.max(0, front - 11 * lam);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H);
     ctx.moveTo(L.cx + front, L.cy); ctx.arc(L.cx, L.cy, front, 0, TAU);
     if (inner > 0) { ctx.moveTo(L.cx + inner, L.cy); ctx.arc(L.cx, L.cy, inner, 0, TAU); }
@@ -298,9 +298,9 @@
     var pHi = new Path2D(), pMid = new Path2D(), pLo = new Path2D(), n = L.dx.length;
     for (var i = 0; i < n; i++) {
       var X = L.dx[i], Y = L.dy[i], ex = X - L.cx, ey = Y - L.cy, r = Math.sqrt(ex * ex + ey * ey), x = front - r;
-      if (x < 0 || x > 5 * lam) continue;
+      if (x < 0 || x > 11 * lam) continue;
       var lead = x < lam * 0.25 ? x / (lam * 0.25) : 1;
-      var d = A * lead * Math.exp(-x / (1.4 * lam)) * Math.sin(TAU * x / lam);
+      var d = A * lead * Math.exp(-x / (5 * lam)) * Math.sin(TAU * x / lam);   // a long train of crests
       var ux = r ? ex / r : 0, uy = r ? ey / r : 0, px = X + ux * d, py = Y + uy * d - d * 0.55;
       if (d > A * 0.35) pHi.rect(px - 1.3, py - 1.3, 2.6, 2.6);
       else if (d < -A * 0.35) pLo.rect(px - 0.45, py - 0.45, 0.9, 0.9);
@@ -428,8 +428,9 @@
   function wob(s, seed) { return 0.9 * Math.sin(s * 11 + seed) + 0.5 * Math.sin(s * 23 + seed * 2.3); }
   function drawJets(u, alpha) {
     if (u < JET0 || alpha <= 0) return;
-    var e1 = easeOut((u - JET0) / (JET1 - JET0)), e2 = easeOut((u - JET1) / (JET2 - JET1));
-    var stub = L.Ri * 0.5, len = stub * e1 + (L.jetMax - stub) * e2;
+    var x = clamp01((u - JET0) / (JET2 - JET0));
+    var g = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2;   // one smooth push, no pause
+    var len = L.jetMax * g, e2 = smooth(len / (L.Ri * 1.3));           // wide while short, narrow as it grows
     var half = (20 - 15.5 * e2) * Math.PI / 180;
     if (len < 2) return;
     ctx.save(); ctx.globalAlpha = alpha; ctx.lineCap = 'round'; ctx.strokeStyle = INK;
@@ -478,7 +479,7 @@
     ctx.drawImage(L.dial.img, L.cx - L.dial.S / 2, L.cy - L.dial.S / 2, L.dial.S, L.dial.S);
 
     if (u < FADE1) {
-      drawRings(S, fade * (u < D.sEnd ? 1 : 1 - smooth((u - D.sEnd) / 0.8)));
+      drawRings(u, fade * (1 - smooth((u - D.sEnd - 1.4) / 0.8)));
       drawWave(S, fade);
       drawFlash(u);
       drawJets(u, fade);
@@ -521,7 +522,7 @@
     }
 
     // ripple: wavelength, speed and size scale with the hero
-    L.lam = Math.max(46, R * 0.3); L.rv = Math.max(W, H) * 0.36; L.rA = Math.max(6, R * 0.05);
+    L.lam = Math.max(36, R * 0.22); L.rv = Math.max(W, H) * 0.36; L.rA = Math.max(6, R * 0.05);
     L.maxR = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy));
     // how far the jets must reach to leave the hero
     var jx = Math.cos(JET_ANGLE), jy = Math.sin(JET_ANGLE);
@@ -557,7 +558,10 @@
       var a = Math.max(0, j - 1), b = Math.min(n - 1, j + 1);
       return 0.5 * (d.phase[b] - d.phase[a]) / (d.S[b] - d.S[a]);
     });
-    d.em = em; d.sEnd = d.S[n - 1]; d.sPeak = d.s_peak;
+    d.sEnd = d.S[n - 1]; d.sPeak = d.s_peak;
+    var gap = em.length > 1 ? em[em.length - 1] - em[em.length - 2] : 0.1;   // keep the last spacing, a few more rings
+    for (var j = 1; j <= 10; j++) em.push(d.sEnd + j * Math.max(gap, 0.12));
+    d.em = em;
     return d;
   }
 
