@@ -20,7 +20,7 @@
 .nb-book { position: relative; width: 100%; aspect-ratio: 1440 / 1000; container-type: inline-size; cursor: pointer;
   transform-style: preserve-3d; transition: transform .9s cubic-bezier(.65,0,.35,1); touch-action: pan-y; user-select: none;
   /* the book lies on a desk, seen from above and a little to the side */
-  --sx: 0%; transform: scale(.88) rotateX(24deg) rotateZ(-7deg) translateX(var(--sx)); }
+  --sx: 0%; transform: scale(.9) rotateX(12deg) rotateZ(-3deg) translateX(var(--sx)); }
 .nb[data-state="closed"] .nb-book { --sx: -25%; }
 .nb[data-state="end"] .nb-book { --sx: 25%; }
 
@@ -246,3 +246,16 @@
 .nb-pick button { all: unset; cursor: pointer; font-family: var(--f-label); font-style: normal; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border: 1px solid rgba(17,21,25,.3); }
 .nb-pick button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .nb-pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* the notebook stays on screen while the page scrolls past it */
+.nb-scroll { position: relative; }
+.nb-sticky { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; }
+.nb-sticky > .split { width: 100%; padding-top: 24px; padding-bottom: 24px; }
+.book-wrap { min-width: 0; max-width: calc((100svh - 190px) * 1.44 / .9); }
+@media (max-width: 760px) {
+  .nb-sticky > .split { gap: 20px; }
+  .nb-sticky .side { display: none; }
+  .nb-sticky .book-wrap { flex: 1 1 100%; min-width: 0; padding: 0 4px; }
+  .nb-ctrl { gap: 14px; }
+  .nb-count { min-width: 0; font-size: 15px; }
+}

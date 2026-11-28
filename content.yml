@@ -245,7 +245,7 @@ studio:
   notebook:
     cover_title: Sketchbook
     cover_style: key            # flower, key, tooled, glass or charms
-    show_cover_picker: true     # buttons under the notebook to compare the covers; set false when you have chosen
+    show_cover_picker: false    # true shows buttons under the notebook to compare the covers
     owner_note: If found, please return to Kamil Nadaf
     pages:
       - ink: assets/media/notebook/page-left.png

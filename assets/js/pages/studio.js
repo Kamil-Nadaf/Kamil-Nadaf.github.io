@@ -265,27 +265,55 @@ Site.ready.then(function (data) {
     el._t = setTimeout(function () { el.classList.remove('turning', 'back-turn'); stack(); }, DUR);
     stack();
   }
-  prevB.addEventListener('click', function () { go(-1); });
-  nextB.addEventListener('click', function () { go(1); });
+  // ── scrolling turns the pages ─────────────────────────────────────
+  // The studio section is made tall; the notebook stays on screen (sticky) while you scroll
+  // through it, and how far you are decides how many leaves lie on the left.
+  var run = Site.$('nb-scroll'), STEP = 0.55;          // one leaf per 55% of the window height
+  function span() { return run.offsetHeight - innerHeight; }
+  function want() {
+    var p = (scrollY - run.offsetTop) / Math.max(1, span());
+    return Math.max(0, Math.min(L, Math.floor(p * (L + 1))));
+  }
+  var stepT = null;
+  function follow() {                                   // turn one leaf at a time toward the scroll position
+    clearTimeout(stepT);
+    var t = want();
+    if (t === cur) return;
+    go(t > cur ? 1 : -1);
+    if (want() !== cur) stepT = setTimeout(follow, Site.reduceMotion ? 0 : 160);
+  }
+  function scrollToLeaf(k) {                            // buttons, keys, clicks and swipes move the page there
+    k = Math.max(0, Math.min(L, k));
+    if (!run) { while (cur !== k) go(k > cur ? 1 : -1); return; }
+    window.scrollTo({ top: run.offsetTop + ((k + 0.5) / (L + 1)) * span(), behavior: Site.reduceMotion ? 'auto' : 'smooth' });
+  }
+  if (run) {
+    run.style.height = 'calc(100svh + ' + (L * STEP * 100 + 30) + 'svh)';
+    var queued = false;
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; follow(); }); } }, { passive: true });
+    window.addEventListener('resize', follow);
+  }
+  prevB.addEventListener('click', function () { scrollToLeaf(cur - 1); });
+  nextB.addEventListener('click', function () { scrollToLeaf(cur + 1); });
 
   // swipe left/right; a plain click on the right page goes on, on the left page goes back
   var x0 = null, swiped = false;
   book.addEventListener('pointerdown', function (e) { x0 = e.clientX; swiped = false; });
   book.addEventListener('pointerup', function (e) {
     if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) { swiped = true; go(dx < 0 ? 1 : -1); }
+    if (Math.abs(dx) > 40) { swiped = true; scrollToLeaf(cur + (dx < 0 ? 1 : -1)); }
   });
   book.addEventListener('click', function (e) {
     if (swiped) { swiped = false; return; }
     var st = root.dataset.state;
-    if (st === 'closed') return go(1);
-    if (st === 'end') return go(-1);
+    if (st === 'closed') return scrollToLeaf(1);
+    if (st === 'end') return scrollToLeaf(L - 1);
     var r = book.getBoundingClientRect();
-    go(e.clientX >= r.left + r.width / 2 ? 1 : -1);
+    scrollToLeaf(cur + (e.clientX >= r.left + r.width / 2 ? 1 : -1));
   });
   root.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(1); }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); scrollToLeaf(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToLeaf(cur - 1); }
   });
 
   // a small picker to compare the cover styles (turn it off with show_cover_picker: false)
@@ -306,4 +334,5 @@ Site.ready.then(function (data) {
     });
   }
   stack();
+  if (run) follow();
 });
