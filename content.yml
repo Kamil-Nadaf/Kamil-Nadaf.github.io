@@ -235,11 +235,26 @@ studio:
     - Pencil sketch
     - Ink
     - Gouache and colour
-  # Add your artworks here (they appear in a gallery under the sketchbook):
+  # The notebook on the Studio page. Each entry below is one page; pages pair up into spreads
+  # (left page, right page). Turn pages with Next / Back, the arrow keys, a click on a page, or a swipe.
+  # Kinds of page:
+  #   - ink: path to a transparent PNG; the dark parts are printed in ink colour on the paper
+  #   - image: path to a photo of a painting or sketch (jpg/png), shown taped onto the page
+  #     title, year and note are optional and are written under it
+  #   - an empty entry ( - {} ) gives a blank page
+  notebook:
+    cover_title: Sketchbook
+    owner_note: If found, please return to Kamil Nadaf
+    pages:
+      - ink: assets/media/notebook/page-left.png
+        title: Violin and a black hole
+      - ink: assets/media/notebook/page-right.png
+        title: Sound and time
+      #  - image: assets/media/art/painting-1.jpg
+      #    title: Event horizon
+      #    year: "2025"
+      #    note: Gouache on paper
   gallery: []
-  #  - image: assets/media/art/painting-1.jpg
-  #    title: Event horizon
-  #    year: "2025"
 
 # ── Publications ─────────────────────────────────────────────
 publications:

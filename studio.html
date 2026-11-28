@@ -30,7 +30,14 @@
       <ol class="lb steps" id="steps"></ol>
     </div>
     <div class="book-wrap">
-      <div class="book" role="img" aria-label="An ink print of an open sketchbook"></div>
+      <div class="nb" id="nb" tabindex="0" aria-roledescription="notebook" aria-label="Sketchbook. Use the arrow keys or the buttons to turn pages.">
+        <div class="nb-book" id="nb-book"></div>
+      </div>
+      <div class="nb-ctrl">
+        <button type="button" class="lb nb-btn" id="nb-prev">Back</button>
+        <p class="nb-count" id="nb-count" aria-live="polite"></p>
+        <button type="button" class="lb nb-btn" id="nb-next">Next</button>
+      </div>
     </div>
   </section>
   <section class="wrap gallery" id="gallery"></section>
