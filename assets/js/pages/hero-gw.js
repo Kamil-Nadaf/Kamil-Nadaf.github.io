@@ -459,7 +459,9 @@
   }
 
   // ── one frame ─────────────────────────────────────────────────────
-  var gearAng = 0;
+  var gearAng = 0, scrollY0 = window.scrollY;
+  // scrolling winds the clock
+  window.addEventListener('scroll', function () { gearAng += (window.scrollY - scrollY0) * 0.014; scrollY0 = window.scrollY; }, { passive: true });
   function frame(u, dt) {
     var S = Math.min(u, D.sEnd);
     var fade = 1 - smooth((u - FADE0) / (FADE1 - FADE0));

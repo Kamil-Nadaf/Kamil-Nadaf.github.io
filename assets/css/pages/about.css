@@ -28,7 +28,7 @@
 @keyframes prog { from { width: 0; } to { width: 100%; } }
 
 .interests { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 36px; }
-.group h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: 1; padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
+.group h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: 26px; line-height: 1; padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
 .group ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .group li { padding: 3px 12px; border: 1.5px solid var(--ink); font-family: var(--f-serif); font-style: italic; font-weight: 500; font-size: 18px; line-height: 1.5; }
 @media (max-width: 760px) { .portrait-col { height: 480px; } }

@@ -9,7 +9,7 @@
 .tagline { display: flex; align-items: center; gap: 14px; }
 .tagline .lb { font-size: 12px; color: var(--accent); }
 .tagline span:last-child { flex: 1; height: 1.5px; background: var(--ink); }
-.row h2 { margin-top: 18px; font-size: clamp(44px, 5vw, 76px); }
+.row h2 { margin-top: 18px; font-size: clamp(30px, 3.4vw, 50px); }
 .row p { margin-top: 18px; font-size: 19px; line-height: 1.6; max-width: 460px; }
 @media (max-width: 900px) {
   .rows { gap: 64px; }
@@ -18,10 +18,10 @@
 }
 
 /* project list under the topics */
-.xp-sec h2 { font-size: clamp(40px, 4.4vw, 64px); margin-bottom: 28px; }
+.xp-sec h2 { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 28px; }
 .xp { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; align-items: baseline; padding: 26px 0; border-top: 1.5px solid var(--ink); }
 #experience .xp:last-child { border-bottom: 1.5px solid var(--ink); }
-.xp .yr { font-family: var(--f-display); font-weight: 900; font-size: 44px; line-height: .9; color: var(--accent); }
+.xp .yr { font-family: var(--f-display); font-weight: 900; font-size: 34px; line-height: .9; color: var(--accent); }
 .xp .lb { font-size: 12px; }
 .xp h3 { margin-top: 8px; font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(26px, 2.6vw, 36px); line-height: 1; }
 .xp .tx { margin-top: 10px; font-size: 18px; line-height: 1.6; max-width: 720px; }
