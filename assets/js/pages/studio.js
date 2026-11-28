@@ -236,13 +236,7 @@ Site.ready.then(function (data) {
     g += '<g class="thread">' + stems + '</g><g class="thread-hi">' + stems + '</g><g class="lv">' + leaves + '</g>' + heads;
 
     // gold foil sprig pressed under the bouquet, and a few gold specks
-    var foil = '<path d="M13.6 86.4C19 89.6 30.4 89.4 38.4 82.2" fill="none" stroke-width=".4"/>';
-    for (var i = 0; i < 11; i++) {
-      var t = i / 10, x = 13.6 + t * 24.8, y = 86.4 + Math.sin(t * Math.PI) * 2.4 - t * 4.2, sz = 1 - t * 0.45, ang = -62 + t * 50;
-      foil += '<path transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (ang - 55).toFixed(1) + ') scale(' + sz.toFixed(2) + ')" d="M0 0C.55 -.6 .6 -1.7 0 -2.5C-.6 -1.7 -.55 -.6 0 0Z"/>' +
-             '<path transform="translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + (ang + 55).toFixed(1) + ') scale(' + sz.toFixed(2) + ')" d="M0 0C.55 -.6 .6 -1.7 0 -2.5C-.6 -1.7 -.55 -.6 0 0Z"/>';
-    }
-    foil += '<path transform="translate(38.6 81.6) rotate(52)" d="M0 0C.5 -.5 .55 -1.5 0 -2.2C-.55 -1.5 -.5 -.5 0 0Z"/>';
+    var foil = '<path d=""/>';
     [[13, 27, .5], [36.4, 26.2, .38], [38.8, 42, .3], [10.8, 36.4, .32], [33, 20.6, .28], [17.4, 21.4, .26]].forEach(function (d) {
       foil += '<path transform="translate(' + d[0] + ' ' + d[1] + ') scale(' + d[2] + ')" d="M0 -1.6L.35 -.35 1.6 0 .35 .35 0 1.6-.35 .35-1.6 0-.35-.35Z"/>';
     });
@@ -251,7 +245,7 @@ Site.ready.then(function (data) {
   }
   function clothBase(id, spineLeft) {
     var x = spineLeft ? 5.4 : 66.6;
-    return '<path class="groove" d="M' + x + ' 0V100"/><path class="groove-hi" d="M' + (x + (spineLeft ? .7 : -.7)) + ' 0V100"/>';
+    return '';
   }
   function strip(id, xL, xR) {
     return '<g filter="url(#soft' + id + ')"><rect class="lin" x="' + xL + '" y="-1" width="' + (xR - xL) + '" height="102"/></g>' +

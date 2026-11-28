@@ -308,3 +308,13 @@
 .cv-cloth .tab-hi { fill: none; stroke: rgba(255,250,225,.22); stroke-width: .3; }
 .cv-cloth .tab-lo { fill: none; stroke: rgba(20,28,12,.35); stroke-width: .4; }
 .foil { filter: drop-shadow(0 0 .08px rgba(255,240,190,.4)); }
+
+/* hardcover hinge on the cloth cover: the cloth wraps round the spine edge, the board rises
+   a little, then dips into a soft groove before the flat of the cover */
+.front .cover.cv-cloth::before, .back .cover.cv-cloth::before { content: ''; position: absolute; top: 0; bottom: 0; width: 9cqw; z-index: 1; pointer-events: none; }
+.front .cover.cv-cloth::before { left: 0;
+  background: linear-gradient(90deg, rgba(20,26,12,.42) 0, rgba(20,26,12,.16) .6cqw, rgba(255,252,230,.07) 1.6cqw, rgba(255,252,230,.03) 3cqw,
+    rgba(20,26,12,.05) 3.5cqw, rgba(20,26,12,.2) 4.1cqw, rgba(20,26,12,.06) 4.7cqw, rgba(255,252,230,.09) 5.2cqw, rgba(255,252,230,0) 6.6cqw); }
+.back .cover.cv-cloth::before { right: 0;
+  background: linear-gradient(270deg, rgba(20,26,12,.42) 0, rgba(20,26,12,.16) .6cqw, rgba(255,252,230,.07) 1.6cqw, rgba(255,252,230,.03) 3cqw,
+    rgba(20,26,12,.05) 3.5cqw, rgba(20,26,12,.2) 4.1cqw, rgba(20,26,12,.06) 4.7cqw, rgba(255,252,230,.09) 5.2cqw, rgba(255,252,230,0) 6.6cqw); }
