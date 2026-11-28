@@ -7,7 +7,7 @@ Site.ready.then(function (data) {
   var root = Site.$('nb'), book = Site.$('nb-book');
   var prevB = Site.$('nb-prev'), nextB = Site.$('nb-next'), count = Site.$('nb-count');
 
-  Site.$('steps').innerHTML = (s.steps || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+  if (Site.$('steps')) Site.$('steps').innerHTML = (s.steps || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
   Site.$('gallery').innerHTML = (s.gallery || []).map(function (g) {
     return '<figure><img src="' + esc(g.image) + '" alt="' + esc(g.title) + '" loading="lazy"><figcaption class="sr">' + esc(g.title) + (g.year ? ', ' + esc(g.year) : '') + '</figcaption></figure>';
   }).join('');

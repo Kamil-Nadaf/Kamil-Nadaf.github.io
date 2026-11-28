@@ -58,9 +58,8 @@
     radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(120,80,30,.38));
   background-size: 240px 240px, cover, auto, auto, auto; color: var(--sepia); }
 .dots { background-image: var(--grain), var(--blotch),
-    repeating-linear-gradient(0deg, transparent 0 2.6cqw, rgba(110,80,40,.16) 2.6cqw calc(2.6cqw + 1px)),
     radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(120,80,30,.38));
-  background-size: 240px 240px, cover, auto, auto; }
+  background-size: 240px 240px, cover, auto; }
 /* drawings printed in sepia, soaked into the paper */
 .inkp .ink { position: absolute; inset: 3.5%; background: var(--sepia); opacity: .88; mix-blend-mode: multiply;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
@@ -329,3 +328,4 @@
 .board.l { left: 0; border-radius: 1.4cqw 0 0 1.4cqw; }
 .board.none { visibility: hidden; }
 .nb[data-cover="cloth"] .board { background-color: #5c6845; }
+.book-wrap { margin-left: auto; margin-right: auto; }
