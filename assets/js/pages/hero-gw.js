@@ -25,6 +25,7 @@
   'use strict';
   var hero = document.querySelector('.hero');
   var slot = document.querySelector('.hero-art');
+  var wslot = document.querySelector('.wave-slot');   // where the waveform is traced (above the buttons)
   if (!hero || !slot || !window.fetch || !window.requestAnimationFrame) return;
 
   // ── timeline, seconds into the loop ───────────────────────────────
@@ -202,7 +203,7 @@
     var R = L.R, Ri = L.Ri, S = 2 * R + 30, h = S / 2, g = off(S, S), c = g.x, rnd = rng(77);
     c.beginPath(); c.arc(h, h, R, 0, TAU); c.arc(h, h, Ri, 0, TAU, true);
     c.fillStyle = PAPER + '0.92)'; c.fill(); c.fillStyle = WALNUT + '0.10)'; c.fill();
-    c.beginPath(); c.arc(h, h, Ri, 0, TAU); c.fillStyle = PAPER + '0.86)'; c.fill();
+    c.beginPath(); c.arc(h, h, Ri, 0, TAU); c.fillStyle = PAPER + '0.74)'; c.fill();
 
     // shading on the lower-left of the bezel, like a pencil study
     c.lineWidth = 0.8;
@@ -220,15 +221,52 @@
     pCircle(c, h, h, Ri, { width: 1.8, alpha: 0.9, seed: 13 });
     pCircle(c, h, h, Ri * 1.03, { passes: 1, width: 0.8, alpha: 0.45, seed: 14 });
 
+    // fluted outer edge, like a turned bezel
+    for (var fl = 0; fl < 180; fl++) {
+      var af = fl * TAU / 180, r0f = R * 1.0, r1f = R * 1.028;
+      c.globalAlpha = 0.35 + 0.35 * (0.5 + 0.5 * Math.cos(af - 2.4)); c.lineWidth = 0.9;
+      c.beginPath(); c.moveTo(h + r0f * Math.cos(af), h + r0f * Math.sin(af)); c.lineTo(h + r1f * Math.cos(af + 0.004), h + r1f * Math.sin(af + 0.004)); c.stroke();
+    }
+    c.globalAlpha = 1;
+    pCircle(c, h, h, R * 1.03, { passes: 1, width: 1.2, alpha: 0.7, seed: 15 });
+    // minute track: two rings, fine quarter ticks, dots at every five minutes
+    pCircle(c, h, h, R * 0.955, { passes: 1, width: 0.9, alpha: 0.6, seed: 16 });
+    pCircle(c, h, h, R * 0.905, { passes: 2, width: 0.9, alpha: 0.6, seed: 17 });
+    c.lineWidth = 0.55; c.globalAlpha = 0.4;
+    for (var qt = 0; qt < 240; qt++) {
+      if (qt % 4 === 0) continue;
+      var aq = qt * TAU / 240;
+      c.beginPath(); c.moveTo(h + R * 0.943 * Math.cos(aq), h + R * 0.943 * Math.sin(aq)); c.lineTo(h + R * 0.955 * Math.cos(aq), h + R * 0.955 * Math.sin(aq)); c.stroke();
+    }
+    c.globalAlpha = 1;
+    // chapter ring inside the numerals, with a row of beads
+    pCircle(c, h, h, R * 0.765, { passes: 2, width: 0.9, alpha: 0.65, seed: 18 });
+    c.fillStyle = INK; c.globalAlpha = 0.55;
+    for (var bd = 0; bd < 120; bd++) {
+      var ab = bd * TAU / 120; c.beginPath(); c.arc(h + R * 0.743 * Math.cos(ab), h + R * 0.743 * Math.sin(ab), bd % 10 === 0 ? 1.6 : 0.8, 0, TAU); c.fill();
+    }
+    c.globalAlpha = 1;
+    // small screws between the numerals, slots at random angles
+    for (var sc = 0; sc < 12; sc++) {
+      var as = -Math.PI / 2 + (sc + 0.5) * TAU / 12, sx = h + R * 0.86 * Math.cos(as), sy = h + R * 0.86 * Math.sin(as), sr = R * 0.017;
+      c.beginPath(); c.arc(sx, sy, sr, 0, TAU); c.fillStyle = BIRCH + '0.9)'; c.fill();
+      c.lineWidth = 0.9; c.globalAlpha = 0.85; c.stroke();
+      var sa2 = rnd() * Math.PI; c.beginPath(); c.moveTo(sx - Math.cos(sa2) * sr * 0.75, sy - Math.sin(sa2) * sr * 0.75); c.lineTo(sx + Math.cos(sa2) * sr * 0.75, sy + Math.sin(sa2) * sr * 0.75); c.stroke();
+      c.globalAlpha = 1;
+    }
+    // faint engraved rings on the face, like a guilloché dial
+    c.lineWidth = 0.5; c.globalAlpha = 0.18;
+    for (var gr = 0.12; gr < 0.98; gr += 0.055) { c.beginPath(); c.arc(h, h, Ri * gr, 0, TAU); c.stroke(); }
+    c.globalAlpha = 1;
     // minute ticks
     for (var m = 0; m < 60; m++) {
-      var a = m * TAU / 60, big = m % 5 === 0, ra = R * (big ? 0.915 : 0.93), rb = R * 0.955;
+      var a = m * TAU / 60, big = m % 5 === 0, ra = R * (big ? 0.905 : 0.925), rb = R * 0.955;
       pLine(c, h + ra * Math.cos(a), h + ra * Math.sin(a), h + rb * Math.cos(a), h + rb * Math.sin(a),
         { passes: 1, width: big ? 2 : 0.9, alpha: big ? 0.85 : 0.6, seed: 100 + m });
     }
     // numerals, each a touch off-level, with a faint pencil ghost
     var names = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
-    c.font = Math.round(R * 0.095) + 'px Gloock, Georgia, serif';
+    c.font = Math.round(R * 0.088) + 'px Gloock, Georgia, serif';
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK;
     names.forEach(function (t, k) {
       var a = -Math.PI / 2 + k * TAU / 12, x = h + R * 0.835 * Math.cos(a), y = h + R * 0.835 * Math.sin(a);
@@ -237,10 +275,6 @@
       c.globalAlpha = 0.88; c.fillText(t, 0, 0);
       c.restore();
     });
-    // the waveform's base line
-    c.setLineDash([2, 4]);
-    pLine(c, h - L.wHalf, h + L.wy - L.cy, h + L.wHalf, h + L.wy - L.cy, { passes: 1, width: 0.8, alpha: 0.45, seed: 9 });
-    c.setLineDash([]);
     return { img: g.c, S: S };
   }
 
@@ -369,9 +403,12 @@
   function drawWave(S, alpha) {
     if (alpha <= 0.01) return;
     var t = D.t, h = D.h, n = t.length, T0 = t[0], T1 = t[n - 1];
-    var x0 = L.cx - L.wHalf, k = 2 * L.wHalf / (T1 - T0), y = L.wy, A = L.wAmp;
+    if (!L.wW) return;
+    var x0 = L.wx0, k = L.wW / (T1 - T0), y = L.wy, A = L.wAmp;
     var tn = interp(Math.min(S, D.sEnd), D.S, t);
-    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = L.accent; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
+    ctx.save(); ctx.globalAlpha = alpha * 0.5; ctx.strokeStyle = INK; ctx.lineWidth = 0.8; ctx.setLineDash([2, 4]);
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + L.wW, y); ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = alpha; ctx.strokeStyle = L.accent; ctx.lineWidth = 1.1; ctx.lineJoin = 'round';
     ctx.beginPath();
     for (var i = 0; i < n && t[i] <= tn; i++) { var x = x0 + (t[i] - T0) * k, yy = y - h[i] * A; if (i) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); }
     var hx = x0 + (tn - T0) * k, hy = y - interp(tn, t, h) * A;
@@ -404,19 +441,6 @@
       ctx.beginPath(); ctx.moveTo(L.cx, L.cy); ctx.lineTo(fx + nx * w, fy + ny * w); ctx.lineTo(fx - nx * w, fy - ny * w); ctx.closePath();
       ctx.fillStyle = 'rgba(251,248,240,0.9)'; ctx.fill();
       ctx.fillStyle = BIRCH + (0.5 - 0.3 * e2).toFixed(3) + ')'; ctx.fill();   // warmer while it is a bow-tie on the face
-      // streaks along the flow
-      ctx.lineWidth = 0.7; ctx.globalAlpha = alpha * 0.32;
-      [-0.6, -0.25, 0.1, 0.45].forEach(function (f, k) {
-        ctx.beginPath(); ctx.moveTo(L.cx + dx * len * 0.08, L.cy + dy * len * 0.08);
-        ctx.lineTo(fx + nx * w * f + nx * wob(k, 3) * 2, fy + ny * w * f + ny * wob(k, 3) * 2); ctx.stroke();
-      });
-      // short hatching along one edge
-      ctx.globalAlpha = alpha * 0.38; ctx.lineWidth = 0.8;
-      var R = rng(31 + j);
-      for (var k = 0; k < Math.round(26 * e2); k++) {
-        var s = 0.06 + R() * 0.9, ex = L.cx + dx * len * s - nx * w * s * 0.96, ey = L.cy + dy * len * s - ny * w * s * 0.96;
-        ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + nx * (6 + w * s * 0.25) + dx * 4, ey + ny * (6 + w * s * 0.25) + dy * 4); ctx.stroke();
-      }
       // pencil edges
       [1, -1].forEach(function (side, m) {
         for (var pass = 0; pass < 2; pass++) {
@@ -430,14 +454,6 @@
           ctx.stroke();
         }
       });
-      // knots running outward while the jets hold
-      if (u > JET2) {
-        for (var q = 0; q < 3; q++) {
-          var s3 = ((u - JET2) * 0.42 + q / 3) % 1, r = L.RM * 1.4 + s3 * (len - L.RM * 1.4);
-          ctx.globalAlpha = alpha * (1 - s3) * 0.85; ctx.lineWidth = 1.1;
-          ctx.beginPath(); ctx.arc(L.cx + dx * r, L.cy + dy * r, 2 + s3 * 4, 0, TAU); ctx.stroke();
-        }
-      }
       ctx.globalAlpha = alpha;
     });
     ctx.restore();
@@ -452,14 +468,14 @@
 
     // gears are driven by the orbit (for the eye only): faster as the stars speed up, back to idle after
     var orb = u < D.sEnd ? interp(S, D.S, D.rate) : 0;
-    gearAng += dt * (0.1 + orb / 44 * (1 - smooth((u - D.sPeak) / 1.5)));
+    gearAng += dt * (0.32 + orb / 40 * (1 - smooth((u - D.sPeak) / 1.5)));
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, L.W, L.H);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     drawDots(u);
 
-    L.gears.forEach(function (g) { ctx.globalAlpha = g === L.gears[0] ? 0.55 : 1; drawGear(g.G, g.x, g.y, g.angle(gearAng)); });
+    L.gears.forEach(function (g) { ctx.globalAlpha = g === L.gears[0] ? 0.8 : 1; drawGear(g.G, g.x, g.y, g.angle(gearAng)); });
     ctx.globalAlpha = 1;
     ctx.drawImage(L.dial.img, L.cx - L.dial.S / 2, L.cy - L.dial.S / 2, L.dial.S, L.dial.S);
 
@@ -489,9 +505,9 @@
     L.nsA = cssVar('--ns-a', '#F2EDE2'); L.nsB = cssVar('--ns-b', L.accent); L.nsM = mix(L.nsA, L.nsB, 0.5);
 
     // stars: radii in the ratio of the Astro-Video scene (0.17 : 0.16), contact (a = R1 + R2) at the peak,
-    // widest orbit fits in the upper part of the face, clear of the waveform
+    // widest orbit uses half the face
     var M = D.m1 + D.m2, k = D.f_peak / D.f[0];
-    var unit = 0.40 * Ri / (Math.pow(k, 2 / 3) * 0.33 * D.m1 / M + 0.17);
+    var unit = 0.5 * Ri / (Math.pow(k, 2 / 3) * 0.33 * D.m1 / M + 0.17);
     L.R1 = 0.17 * unit; L.R2 = 0.16 * unit; L.AC = L.R1 + L.R2;
     L.RM = Math.cbrt(Math.pow(L.R1, 3) + Math.pow(L.R2, 3));
     L.aJoin = L.AC;
@@ -500,7 +516,11 @@
       if (joined(cs, [L.R1, L.R2])) { L.aJoin = a; break; }
     }
     L.ringV = Ri / 1.1;
-    L.wHalf = Ri * 0.62; L.wy = cy + Ri * 0.66; L.wAmp = Ri * 0.12;
+    L.wW = 0;
+    if (wslot) {
+      var wr = wslot.getBoundingClientRect();
+      if (wr.width) { L.wx0 = wr.left - hr.left; L.wW = wr.width; L.wy = wr.top - hr.top + wr.height / 2; L.wAmp = wr.height * 0.44; }
+    }
 
     // ripple: wavelength, speed and size scale with the hero
     L.lam = Math.max(46, R * 0.3); L.rv = Math.max(W, H) * 0.36; L.rA = Math.max(6, R * 0.05);
@@ -583,7 +603,7 @@
       }).observe(hero);
     }
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (onScreen) start(); });
-    if ('ResizeObserver' in window) { var ro = new ResizeObserver(rebuild); ro.observe(hero); ro.observe(slot); }
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(rebuild); ro.observe(hero); ro.observe(slot); if (wslot) ro.observe(wslot); }
     else window.addEventListener('resize', rebuild);
     if (window.Site && Site.ready) Site.ready.then(rebuild);
     start();

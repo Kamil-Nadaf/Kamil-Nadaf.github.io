@@ -18,7 +18,7 @@
 .hero-stage, .hero-foot { max-width: 1284px; margin-left: auto; margin-right: auto; }
 .hero-title { position: static; font-weight: 400; }
 .script { position: absolute; left: .4%; top: 1%; font-family: var(--f-script); font-size: 2.6cqw; line-height: 1.2; }
-.with { position: absolute; left: 1.1%; top: 10.5%; font-family: var(--f-body); font-weight: 500; font-size: 1.5cqw; }
+.with { position: absolute; left: 0; width: 49%; text-align: center; top: 10.5%; font-family: var(--f-body); font-weight: 500; font-size: 1.5cqw; }
 .name { position: absolute; left: 0; right: 0; top: 14%; display: block; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; color: var(--light); z-index: 2; }
 /* the same name in green, shown only inside a box, so the letters are half green (as on the reference poster) */
 .name-accent { color: var(--accent); z-index: 2; pointer-events: none; position: absolute; left: 0; right: 0; top: 14%; font-family: 'Abril Fatface', var(--f-name); font-size: 15.2cqw; line-height: .9; letter-spacing: -.005em; text-transform: uppercase; clip-path: inset(40% 74% 0 0); }
@@ -28,6 +28,8 @@
 .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 18px; }
 .intro { max-width: 470px; }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+.foot-right { display: flex; flex-direction: column; gap: 16px; }
+.wave-slot { height: 58px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes travel { 0% { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateX(280px); opacity: 0; } }
 
@@ -66,7 +68,7 @@
   .hero-stage { aspect-ratio: auto; display: flex; flex-direction: column; }
   .script, .with, .name { position: static; }
   .script { font-size: 34px; }
-  .with { font-size: 16px; margin-top: 6px; }
+  .with { font-size: 16px; margin-top: 6px; width: 78%; }
   .name { font-size: 22vw; margin-top: 4px; }
   .name-accent { display: none; }
   .hero-art { position: relative; left: auto; top: auto; width: 100%; margin-top: 8px; }
