@@ -27,6 +27,11 @@
   var slot = document.querySelector('.hero-art');
   var wslot = document.querySelector('.wave-slot');   // where the waveform is traced (above the buttons)
   if (!hero || !slot || !window.fetch || !window.requestAnimationFrame) return;
+  // data-scrub on .hero: scroll drives the time (proto-time.html) instead of the 16 s loop.
+  // window.GW.set(u, p) sets the target time u (s into the story) and progress p (0..1) for the arc on the bezel.
+  var SCRUB = hero.hasAttribute('data-scrub');
+  var scrub = { u: 0, target: 0, p: 0, marks: [] };
+  var GW = window.GW = { set: function (u, p) { scrub.target = u; scrub.p = p; }, marks: function (m) { scrub.marks = m; }, data: null };
 
   // ── timeline, seconds into the loop ───────────────────────────────
   var LOOP = 16;
@@ -461,7 +466,7 @@
   // ── one frame ─────────────────────────────────────────────────────
   var gearAng = 0, scrollY0 = window.scrollY;
   // scrolling winds the clock
-  window.addEventListener('scroll', function () { gearAng += (window.scrollY - scrollY0) * 0.014; scrollY0 = window.scrollY; }, { passive: true });
+  if (!SCRUB) window.addEventListener('scroll', function () { gearAng += (window.scrollY - scrollY0) * 0.014; scrollY0 = window.scrollY; }, { passive: true });
   function frame(u, dt) {
     var S = Math.min(u, D.sEnd);
     var fade = 1 - smooth((u - FADE0) / (FADE1 - FADE0));
@@ -489,6 +494,26 @@
     } else {
       drawBodies(0, reborn);
     }
+    if (SCRUB) drawArc();
+  }
+
+  // scrub mode: a green arc on the bezel shows how far through the story the page is
+  function drawArc() {
+    var r = L.R * 1.075, a0 = -Math.PI / 2;
+    ctx.save(); ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(43,36,28,.22)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(L.cx, L.cy, r, 0, TAU); ctx.stroke();
+    scrub.marks.forEach(function (m) {
+      var a = a0 + m * TAU, c = Math.cos(a), s = Math.sin(a);
+      ctx.beginPath(); ctx.moveTo(L.cx + c * (r - 6), L.cy + s * (r - 6)); ctx.lineTo(L.cx + c * (r + 6), L.cy + s * (r + 6)); ctx.stroke();
+    });
+    if (scrub.p > 0.001) {
+      ctx.strokeStyle = L.accent; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(L.cx, L.cy, r, a0, a0 + scrub.p * TAU); ctx.stroke();
+      var ae = a0 + scrub.p * TAU;
+      ctx.fillStyle = L.accent; ctx.beginPath(); ctx.arc(L.cx + Math.cos(ae) * r, L.cy + Math.sin(ae) * r, 5, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
   }
 
   // ── layout and data ───────────────────────────────────────────────
@@ -577,11 +602,18 @@
     if (t0 === null) t0 = now;
     var dt = prev === null ? 0 : Math.min(0.05, (now - prev) / 1000);
     prev = now;
+    if (SCRUB) {
+      var before = scrub.u;
+      scrub.u = still() ? scrub.target : scrub.u + (scrub.target - scrub.u) * Math.min(1, dt * 7);
+      if (Math.abs(scrub.target - scrub.u) < 1e-4) scrub.u = scrub.target;
+      frame(scrub.u, scrub.u - before);     // scrolling back runs the gears backwards
+      return;
+    }
     frame(((now - t0) / 1000) % LOOP, dt);
   }
   function start() {
     if (raf || !L) return;
-    if (still()) { gearAng = 0.6; frame(STILL_AT, 0); return; }
+    if (still() && !SCRUB) { gearAng = 0.6; frame(STILL_AT, 0); return; }
     if (pausedAt !== null && t0 !== null) t0 += performance.now() - pausedAt;
     pausedAt = null; prev = null; raf = requestAnimationFrame(tick);
   }
@@ -592,13 +624,13 @@
     clearTimeout(timer);
     timer = setTimeout(function () {
       if (!D || !build()) return;
-      if (!raf) { if (still()) frame(STILL_AT, 0); else if (onScreen && !document.hidden) start(); }
+      if (!raf) { if (still() && !SCRUB) frame(STILL_AT, 0); else if (onScreen && !document.hidden) start(); }
     }, 120);
   }
 
   var fontsReady = document.fonts && document.fonts.load ? document.fonts.load('40px Gloock').catch(function () {}) : Promise.resolve();
   Promise.all([fetch('assets/data/gw170817.json').then(function (r) { return r.json(); }), fontsReady]).then(function (res) {
-    D = prep(res[0]);
+    D = prep(res[0]); GW.data = D; window.dispatchEvent(new Event('gw-ready'));
     if (!build()) return;
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {

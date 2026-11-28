@@ -128,7 +128,7 @@
     return url ? '<a href="' + Site.esc(url) + '" target="_blank" rel="noopener">' + inner + '</a>' : inner;
   };
 
-  Site.ready = fetch('content.yml', { cache: 'no-cache' })
+  Site.ready = fetch(window.SITE_CONTENT || 'content.yml', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('content.yml: HTTP ' + r.status); return r.text(); })
     .then(function (txt) {
       var data = jsyaml.load(txt);

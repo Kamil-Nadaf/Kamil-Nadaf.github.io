@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kamil Nadaf · Scroll is time (prototype)</title>
+  <meta name="description" content="Kamil Nadaf, PhD student studying gamma-ray bursts at the School of Astronomy and Space Science, Nanjing University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Big+Shoulders+Text:wght@600&family=Cormorant+Garamond:ital,wght@1,500&family=Abril+Fatface&family=Gloock&family=Great+Vibes&family=Noto+Serif+SC:wght@600&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+  <link rel="icon" type="image/png" href="assets/media/favicon.png">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+  <link rel="stylesheet" href="assets/css/pages/proto-time.css">
+</head>
+<body class="proto-time">
+
+<header id="site-header" class="nav wrap"></header>
+
+<main id="main">
+
+  <!-- One tall section. The stage inside it stays on screen while you scroll, and the scroll
+       position is the time in the story (assets/js/pages/proto-time.js → window.GW in hero-gw.js). -->
+  <section class="tl" id="tl">
+    <div class="hero tl-stage" data-scrub>
+      <div class="vertical" aria-hidden="true">
+        <span class="vert-cn" data-k="person.vertical_text">是时候了</span>
+        <span class="vert-line"></span>
+        <span class="lb vert-cap" data-k="person.vertical_caption">It's Time</span>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-left">
+          <div class="panels" id="panels">
+            <div class="panel on" data-ch="0">
+              <h1 class="hero-title">
+          <span class="kicker"><span class="script" data-k="person.title_script">Journey Through the Cosmos</span> <span class="with">with</span></span>
+          <span class="name-wrap">
+            <span class="name" data-name>Kamil<br>Nadaf</span>
+            <!-- the same name in green, shown only in the lower-left box, so the letters are half green -->
+            <span class="name name-accent" aria-hidden="true" data-name>Kamil<br>Nadaf</span>
+          </span>
+        </h1>
+        <p class="role lb" data-k="person.hero_title">Astrophysicist</p>
+          <p class="intro" data-k="person.intro"></p>
+              <div class="btns">
+          <a href="research.html" class="lb btn btn-ink">Explore the research</a>
+          <a href="journey.html" class="lb btn btn-line">Follow the timeline</a>
+        </div>
+            </div>
+          </div>
+          <div class="meter">
+            <p class="readout" id="readout" aria-live="off">&nbsp;</p>
+            <div class="wave-slot" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="A gear clock in which two neutron stars spiral together and merge as you scroll; jets break out and a ripple crosses the page"></div>
+      </div>
+
+      <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+      <p class="cue lb" id="cue">Scroll to wind time</p>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Themes"><div class="marquee lb" id="ticker"></div></div>
+
+  <section class="wrap section">
+    <h2 class="d doors-title" data-k="home.doors_title"></h2>
+    <nav class="doors" id="doors" aria-label="All pages"></nav>
+  </section>
+</main>
+
+<footer id="site-footer" class="foot"></footer>
+
+<script src="assets/js/js-yaml.min.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/scroll.js"></script>
+<script src="assets/js/pages/home.js"></script>
+<script src="assets/js/pages/hero-gw.js"></script>
+<script src="assets/js/pages/proto-time.js"></script>
+</body>
+</html>

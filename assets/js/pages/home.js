@@ -10,7 +10,7 @@ Site.ready.then(function (data) {
     Site.$('ticker').innerHTML = '<span>' + one + '</span><span aria-hidden="true">' + one + '</span>';
   }
 
-  Site.$('doors').innerHTML = (data.pages || []).map(function (p) {
+  if (Site.$('doors')) Site.$('doors').innerHTML = (data.pages || []).map(function (p) {
     var art = '', cls = 'door';
     if (p.art) art = '<div class="art" style="background-image:url(\'' + esc(p.art) + '\')"></div>';
     else if (p.ink) art = '<div class="art ink" style="-webkit-mask-image:url(\'' + esc(p.ink) + '\');mask-image:url(\'' + esc(p.ink) + '\')"></div>';

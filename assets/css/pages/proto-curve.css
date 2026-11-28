@@ -1,0 +1,63 @@
+/* Prototype 2, "The light curve". Loaded after home.css. Drawing: assets/js/pages/proto-curve.js */
+
+.lc { position: relative; overflow: hidden; background: var(--paper); }
+.lc-head { position: relative; z-index: 2; padding-top: 72px; }
+.lc-note { margin: 6px 0 0; max-width: 460px; font-size: 15px; color: rgba(17,21,25,.7); }
+.lc-svg { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
+.lc-cards { position: absolute; inset: 0; pointer-events: none; }
+
+/* the drawing */
+.lc-svg .axis { stroke: var(--ink); stroke-width: 1.2; }
+.lc-svg .axis.gap { stroke-dasharray: 3 6; }
+.lc-svg .tick { font-family: var(--f-label); font-weight: 600; font-size: 11px; letter-spacing: .16em; fill: rgba(17,21,25,.6); text-transform: uppercase; }
+.lc-svg .ghost { fill: none; stroke: rgba(17,21,25,.16); stroke-width: 1; }
+.lc-svg .curve { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
+.lc-svg .area { fill: var(--accent); opacity: .2; }
+.lc-svg .now { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 5; transition: opacity .3s; }
+.lc-svg .tip { fill: var(--accent); stroke: var(--paper); stroke-width: 2; filter: drop-shadow(0 0 6px rgba(63,210,122,.9)); transition: opacity .3s; }
+.lc-svg .read { font-family: var(--f-body); font-size: 13px; fill: var(--ink); transition: opacity .3s; }
+.lc-svg .lead { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.7,0,.2,1) .25s; }
+.lc-svg .lead.on { stroke-dashoffset: 0; }
+.lc-svg .pk { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; transition: fill .3s; }
+.lc-svg .pk.on { fill: var(--accent); stroke: var(--accent); }
+.lc-svg .ring { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.lc-svg .ring.on { animation: flare 1.1s cubic-bezier(.16,1,.3,1) 1; }
+@keyframes flare { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(7); } }
+
+/* the cards on the pulses */
+.card { position: absolute; pointer-events: auto; padding: 22px 26px 26px; background: var(--paper); border: 1.5px solid var(--ink);
+  clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.7,0,.2,1); }
+.card.in { clip-path: inset(-2px -2px -2px -2px); }
+.card .tag { margin: 0 0 10px; font-size: 12px; color: var(--accent); }
+.card h3 { margin: 0; font-family: 'Abril Fatface', var(--f-name); font-weight: 400; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; }
+.card p { margin: 12px 0 0; font-size: 17px; line-height: 1.55; }
+.card .btn { margin-top: 18px; min-height: 42px; font-size: 12px; padding: 0 18px; }
+.card .two { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.mini { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.4; }
+.mini b { display: inline-block; min-width: 56px; margin-right: 10px; font-family: var(--f-label); font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.mini.links { flex-direction: row; flex-wrap: wrap; gap: 6px 20px; font-family: var(--f-label); font-weight: 600; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+.mail { border-bottom: 1.5px solid var(--ink); }
+
+/* the jet diagram draws itself between the prompt and the afterglow (--d from 0 to 1) */
+.card.diagram { border: 0; background: none; padding: 0; }
+.diag { width: 100%; height: auto; display: block; overflow: visible; }
+.diag .ink { fill: none; stroke: var(--ink); stroke-width: 2; }
+.diag .ink.fill { fill: var(--ink); }
+.diag .acc { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.diag .dash { stroke-dasharray: 6 7; }
+.diag [pathLength] { stroke-dasharray: 1; }
+.diag .dash[pathLength] { stroke-dasharray: .012 .014; }
+.diag .d1 { stroke-dashoffset: calc(1 - min(1, var(--d, 0) * 4)); }
+.diag .d2 { stroke-dashoffset: calc(1 - min(1, max(0, var(--d, 0) * 4 - 1))); }
+.diag .d3 { opacity: min(1, max(0, var(--d, 0) * 4 - 2)); stroke-dashoffset: 0; }
+.diag .d4 { stroke-dashoffset: calc(1 - min(1, max(0, var(--d, 0) * 4 - 3))); }
+.diag-key { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.diag-key p { margin: 0; font-size: 15px; line-height: 1.5; }
+.diag-key b { display: block; font-family: var(--f-label); font-weight: 600; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+
+@media (max-width: 760px) {
+  .lc-head { padding-top: 48px; }
+  .card { padding: 18px 18px 20px; }
+  .card h3 { font-size: 24px; }
+  .diag-key { grid-template-columns: 1fr; }
+}
