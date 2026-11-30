@@ -312,17 +312,18 @@ talks:
   sections:
     - title: International conference talks
       items:
-        - date: "2026"
-          venue: "Talk, BH Nepal 2026"
+        - date: "Oct 2026"
+          venue: "BH Nepal 2026"
           title: Study of GRB Pulse Morphology Using Internal Shock Hydrodynamic Model
           link: "https://sites.google.com/view/bh-nepal-2026/home"
+          image: assets/media/shocks.jpg
     - title: Given talks
       items:
-        - date: ""
+        - date: "Apr 2026"
           venue: "SWIFR, Yunnan University"
           title: Testing Internal-Shock Model for GRB Prompt Pulses
           link: ""
-        - date: "Aug 2024, May 2024, Apr 2024"
+        - date: "Aug 2024"
           venue: "IIA Bengaluru (Aug 2024), NIT Jamshedpur (May 2024), IIA Bengaluru (Apr 2024)"
           title: Optimization of the Feature Tracking Code to Analyze Small-Scale Magnetic Features of the Quiet Sun
           link: ""
@@ -332,19 +333,19 @@ talks:
           link: ""
     - title: Teaching
       items:
-        - date: "2026"
+        - date: "Jul 2026"
           venue: "Summer School GRIPS, Nanjing University"
           title: "The Dark Night: A hands-on introduction to Fermi-GBM GRB analysis"
           link: ""
           image: assets/media/talks/teaching-dark-night.jpg
     - title: Open discussions with young students
       items:
-        - date: "2025"
+        - date: "Dec 2025"
           venue: "Nanjing University"
           title: "The Dark Night: Journey into High Energy Astrophysics"
           link: ""
           image: assets/media/talks/open-dark-night.jpg
-        - date: "2025"
+        - date: "Jul 2025"
           venue: "Nowrosjee Wadia College"
           title: Research in Astrophysics
           link: ""
