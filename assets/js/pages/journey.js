@@ -76,7 +76,7 @@ Site.ready.then(function (data) {
   var hy = Math.round(28 - minY);
   var H = Math.round(maxY - minY + 56);
 
-  var blocks = '', labels = '';
+  var blocks = '', labels = '', details = '';
   stops.forEach(function (s, k) {
     var b = box(yT[k], hy, T[k]);
     var cT = Site.mix(accent, '#ffffff', n > 1 ? (k / (n - 1)) * 0.72 : 0);
@@ -87,7 +87,7 @@ Site.ready.then(function (data) {
       return pc(((p[0] - xL) / (xR - xL)) * 100) + '% ' + pc(((p[1] - yL) / (yR - yL)) * 100) + '%';
     }).join(',');
     var place = s.place || s.short || '', abbr = s.abbr || s.short || place;
-    var onLeft = k % 2 === 0;
+    var onLeft = true;                            /* names always on the left, details open on the right */
     var z = n - Math.abs(k - horizonAt);          /* blocks nearest the horizon are drawn last */
 
     blocks += '<div class="blk" data-i="' + k + '" style="z-index:' + z + '">' +
@@ -99,48 +99,36 @@ Site.ready.then(function (data) {
       '<path class="grid" d="' + b.grid + '"/></svg>' +
       '<button type="button" data-i="' + k + '" aria-pressed="false" aria-label="' + esc(place) + (s.year ? ', ' + esc(s.year) : '') + '" style="left:' + pc((xL / W) * 100) + '%;top:' + pc((yL / H) * 100) + '%;width:' + pc(((xR - xL) / W) * 100) + '%;height:' + pc(((yR - yL) / H) * 100) + '%;clip-path:polygon(' + hl + ')"></button></div>';
 
-    labels += '<div class="label ' + (onLeft ? 'on-left' : 'on-right') + '" data-i="' + k + '" data-r="' + pc(((W - (xL - 26)) / W) * 100) + '" data-l="' + pc(((xR + 26) / W) * 100) + '" data-home="' + (onLeft ? 'left' : 'right') + '" style="top:' + pc((b.midY / H) * 100) + '%;' +
-      (onLeft ? 'right:' + pc(((W - (xL - 26)) / W) * 100) : 'left:' + pc(((xR + 26) / W) * 100)) + '%">' +
-      '<span class="pill">' + esc(s.year) + '</span>' +
-      '<h2 class="name-wrap" style="margin:0"><button type="button" class="name" data-i="' + k + '" title="' + esc(place) + '">' + esc(abbr) + '</button></h2>' +
-      '<div class="more">' +
+    var info =
         (abbr !== place ? '<p class="full">' + esc(place) + '</p>' : '') +
         (s.role ? '<p class="sr">' + esc(s.role) + '</p>' : '') +
         (s.mentor ? '<p class="sr">' + esc(s.mentor) + '</p>' : '') +
         (s.text ? '<p class="txt">' + esc(s.text) + '</p>' : '') +
-        (s.topics ? '<p class="topics"><b style="font-weight:500">Examples:</b> <i>' + esc(s.topics) + '</i></p>' : '') +
-      '</div></div>';
+        (s.topics ? '<p class="topics"><b style="font-weight:500">Examples:</b> <i>' + esc(s.topics) + '</i></p>' : '');
+
+    labels += '<div class="label ' + (onLeft ? 'on-left' : 'on-right') + '" data-i="' + k + '" style="top:' + pc((b.midY / H) * 100) + '%;' +
+      (onLeft ? 'right:' + pc(((W - (xL - 26)) / W) * 100) : 'left:' + pc(((xR + 26) / W) * 100)) + '%">' +
+      '<span class="pill">' + esc(s.year) + '</span>' +
+      '<h2 class="name-wrap" style="margin:0"><button type="button" class="name" data-i="' + k + '" title="' + esc(place) + '">' + esc(abbr) + '</button></h2>' +
+      '<div class="more">' + info + '</div></div>';
+
+    details += '<div class="detail" data-i="' + k + '" style="top:' + pc((b.midY / H) * 100) + '%;left:' + pc(((xR + 26) / W) * 100) + '%">' + info + '</div>';
   });
 
   Site.$('tower').innerHTML =
     '<svg class="defs" aria-hidden="true"><defs><pattern id="hatchJ" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0b1f14" stroke-opacity=".38" stroke-width="1.2"/></pattern></defs></svg>' +
-    '<div class="stage"><div class="art" style="aspect-ratio:' + W + ' / ' + H + '">' + blocks + '</div><div class="labels">' + labels + '</div></div>';
+    '<div class="stage"><div class="art" style="aspect-ratio:' + W + ' / ' + H + '">' + blocks + '</div><div class="labels">' + labels + details + '</div></div>';
 
-  function setSide(el, left) {
-    el.classList.toggle('on-left', left); el.classList.toggle('on-right', !left);
-    el.style.right = left ? el.getAttribute('data-r') + '%' : '';
-    el.style.left = left ? '' : el.getAttribute('data-l') + '%';
-  }
   function select(i) {
-    document.querySelectorAll('.blk').forEach(function (el) { el.setAttribute('data-sel', String(+el.getAttribute('data-i') === i)); });
-    document.querySelectorAll('.label').forEach(function (el) { el.setAttribute('data-sel', String(+el.getAttribute('data-i') === i)); });
-    /* an open label grows downward: any label on the same side that it now covers
-       hops to the other side of the tower (or fades if that side is busy too) */
-    var labs = Array.prototype.slice.call(document.querySelectorAll('.label')), sel = labs[i];
-    labs.forEach(function (el) { setSide(el, el.getAttribute('data-home') === 'left'); el.removeAttribute('data-dim'); });
-    if (sel) {
-      var r = sel.getBoundingClientRect();
-      function hit(a, b) { return a.top < b.bottom && a.bottom > b.top; }
-      labs.forEach(function (el) {
-        if (el === sel || el.className.split(' ')[1] !== sel.className.split(' ')[1]) return;
-        if (!hit(el.getBoundingClientRect(), r)) return;
-        var wasLeft = el.classList.contains('on-left');
-        setSide(el, !wasLeft);
-        var q = el.getBoundingClientRect(), clash = labs.some(function (o) {
-          return o !== el && o.className.split(' ')[1] === el.className.split(' ')[1] && hit(o.getBoundingClientRect(), q);
-        });
-        if (clash) { setSide(el, wasLeft); el.setAttribute('data-dim', 'true'); }
-      });
+    ['.blk', '.label', '.detail'].forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el) { el.setAttribute('data-sel', String(+el.getAttribute('data-i') === i)); });
+    });
+    /* keep the opened details inside the drawing: slide them up if they would run past the bottom */
+    document.querySelectorAll('.detail').forEach(function (d) { d.style.transform = ''; });
+    var dt = document.querySelector('.detail[data-sel="true"]'), stage = document.querySelector('.stage');
+    if (dt && stage && getComputedStyle(dt).position === 'absolute') {
+      var over = dt.getBoundingClientRect().bottom - stage.getBoundingClientRect().bottom;
+      if (over > 0) dt.style.transform = 'translateY(' + -Math.min(over, dt.offsetTop + dt.offsetHeight * 0) + 'px)';
     }
     document.querySelectorAll('.blk button').forEach(function (el) { el.setAttribute('aria-pressed', String(+el.getAttribute('data-i') === i)); });
   }
