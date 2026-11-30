@@ -17,9 +17,9 @@ Site.ready.then(function (data) {
   function sync() { btn.setAttribute('aria-label', player.classList.contains('paused') ? 'Play' : 'Pause'); }
   if (!src) { player.hidden = true; }
   else {
-    var START = 25.1;                   /* the main theme comes in here; the first 25 s are very quiet */
+    var START = 0;                      /* time-theme.mp3 is the track already trimmed to where the main theme comes in, so it starts instantly */
     var au = new Audio(src); au.preload = 'auto'; au.volume = 0;
-    function fadeIn() { var t0 = performance.now(); (function step(t) { var k = Math.min(1, (t - t0) / 1800); au.volume = k * k; if (k < 1 && !au.paused) requestAnimationFrame(step); })(t0); }
+    function fadeIn() { var t0 = performance.now(); (function step(t) { var k = Math.min(1, (t - t0) / 700); au.volume = k * k; if (k < 1 && !au.paused) requestAnimationFrame(step); })(t0); }
     function seekStart() { try { au.currentTime = START; } catch (e) {} }
     au.addEventListener('loadedmetadata', seekStart); au.addEventListener('canplay', function () { if (!au.dataset.seeked) { au.dataset.seeked = '1'; if (au.currentTime < START - 0.5) seekStart(); } });
     if (au.readyState > 0) seekStart();

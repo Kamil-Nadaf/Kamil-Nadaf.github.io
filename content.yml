@@ -235,7 +235,7 @@ about:
     label: Now playing in the office
     title: Time
     artist: Hans Zimmer
-    audio: assets/media/time.mp3
+    audio: assets/media/time-theme.mp3
 
 # ── Studio ───────────────────────────────────────────────────
 studio:
