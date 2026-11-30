@@ -19,8 +19,8 @@ Site.ready.then(function (data) {
   function rd(x) { return Math.round(x * 10) / 10; }
   function pc(x) { return Math.round(x * 100) / 100; }
 
-  function box(yTop, hy) {
-    var r = (CUBES * UNIT) / Math.SQRT2, t = LAYERS * UNIT, yBot = yTop - t;
+  function box(yTop, hy, t) {
+    var r = (CUBES * UNIT) / Math.SQRT2, yBot = yTop - t;
     var L = [-r, Z0], Fr = [0, Z0 - r], R = [r, Z0], B = [0, Z0 + r];
     function pr(w, y) { return [rd(CX + (F * w[0]) / w[1]), rd(hy - (F * y) / w[1])]; }
     function lerp(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; }
@@ -63,12 +63,14 @@ Site.ready.then(function (data) {
   }
 
   /* vertical position of every block: the horizon runs through the middle one */
-  var horizonAt = Math.floor((n - 1) / 2), t = LAYERS * UNIT, yT = [], i;
-  yT[horizonAt] = t / 2;
-  for (i = horizonAt - 1; i >= 0; i--) yT[i] = yT[i + 1] + GAP + t;
-  for (i = horizonAt + 1; i < n; i++) yT[i] = yT[i - 1] - t - GAP;
+  /* blocks get thinner as you go down the tower: the newest is full height, the oldest about 45% of it */
+  var horizonAt = Math.floor((n - 1) / 2), yT = [], T = [], i;
+  for (i = 0; i < n; i++) T[i] = LAYERS * UNIT * (1 - (n > 1 ? (i / (n - 1)) * 0.55 : 0));
+  yT[horizonAt] = T[horizonAt] / 2;
+  for (i = horizonAt - 1; i >= 0; i--) yT[i] = yT[i + 1] + GAP + T[i];
+  for (i = horizonAt + 1; i < n; i++) yT[i] = yT[i - 1] - T[i - 1] - GAP;
 
-  var first = stops.map(function (s, k) { return box(yT[k], 0); });
+  var first = stops.map(function (s, k) { return box(yT[k], 0, T[k]); });
   var minY = Math.min.apply(null, first.map(function (b) { return Math.min.apply(null, b.ys); }));
   var maxY = Math.max.apply(null, first.map(function (b) { return Math.max.apply(null, b.ys); }));
   var hy = Math.round(28 - minY);
@@ -76,7 +78,7 @@ Site.ready.then(function (data) {
 
   var blocks = '', labels = '';
   stops.forEach(function (s, k) {
-    var b = box(yT[k], hy);
+    var b = box(yT[k], hy, T[k]);
     var cT = Site.mix(accent, '#ffffff', n > 1 ? (k / (n - 1)) * 0.72 : 0);
     var cR = Site.mix(cT, '#000000', 0.3), cP = Site.mix(cT, '#ffffff', 0.28);
     var xL = Math.min.apply(null, b.xs), xR = Math.max.apply(null, b.xs);
@@ -97,7 +99,7 @@ Site.ready.then(function (data) {
       '<path class="grid" d="' + b.grid + '"/></svg>' +
       '<button type="button" data-i="' + k + '" aria-pressed="false" aria-label="' + esc(place) + (s.year ? ', ' + esc(s.year) : '') + '" style="left:' + pc((xL / W) * 100) + '%;top:' + pc((yL / H) * 100) + '%;width:' + pc(((xR - xL) / W) * 100) + '%;height:' + pc(((yR - yL) / H) * 100) + '%;clip-path:polygon(' + hl + ')"></button></div>';
 
-    labels += '<div class="label ' + (onLeft ? 'on-left' : 'on-right') + '" data-i="' + k + '" style="top:' + pc((b.midY / H) * 100) + '%;' +
+    labels += '<div class="label ' + (onLeft ? 'on-left' : 'on-right') + '" data-i="' + k + '" data-r="' + pc(((W - (xL - 26)) / W) * 100) + '" data-l="' + pc(((xR + 26) / W) * 100) + '" data-home="' + (onLeft ? 'left' : 'right') + '" style="top:' + pc((b.midY / H) * 100) + '%;' +
       (onLeft ? 'right:' + pc(((W - (xL - 26)) / W) * 100) : 'left:' + pc(((xR + 26) / W) * 100)) + '%">' +
       '<span class="pill">' + esc(s.year) + '</span>' +
       '<h2 class="name-wrap" style="margin:0"><button type="button" class="name" data-i="' + k + '" title="' + esc(place) + '">' + esc(abbr) + '</button></h2>' +
@@ -114,18 +116,30 @@ Site.ready.then(function (data) {
     '<svg class="defs" aria-hidden="true"><defs><pattern id="hatchJ" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#0b1f14" stroke-opacity=".38" stroke-width="1.2"/></pattern></defs></svg>' +
     '<div class="stage"><div class="art" style="aspect-ratio:' + W + ' / ' + H + '">' + blocks + '</div><div class="labels">' + labels + '</div></div>';
 
+  function setSide(el, left) {
+    el.classList.toggle('on-left', left); el.classList.toggle('on-right', !left);
+    el.style.right = left ? el.getAttribute('data-r') + '%' : '';
+    el.style.left = left ? '' : el.getAttribute('data-l') + '%';
+  }
   function select(i) {
     document.querySelectorAll('.blk').forEach(function (el) { el.setAttribute('data-sel', String(+el.getAttribute('data-i') === i)); });
     document.querySelectorAll('.label').forEach(function (el) { el.setAttribute('data-sel', String(+el.getAttribute('data-i') === i)); });
-    /* an open label grows downward: fade the labels on the same side that it now covers */
+    /* an open label grows downward: any label on the same side that it now covers
+       hops to the other side of the tower (or fades if that side is busy too) */
     var labs = Array.prototype.slice.call(document.querySelectorAll('.label')), sel = labs[i];
-    labs.forEach(function (el) { el.removeAttribute('data-dim'); });
+    labs.forEach(function (el) { setSide(el, el.getAttribute('data-home') === 'left'); el.removeAttribute('data-dim'); });
     if (sel) {
       var r = sel.getBoundingClientRect();
+      function hit(a, b) { return a.top < b.bottom && a.bottom > b.top; }
       labs.forEach(function (el) {
         if (el === sel || el.className.split(' ')[1] !== sel.className.split(' ')[1]) return;
-        var q = el.getBoundingClientRect();
-        if (q.top < r.bottom && q.bottom > r.top) el.setAttribute('data-dim', 'true');
+        if (!hit(el.getBoundingClientRect(), r)) return;
+        var wasLeft = el.classList.contains('on-left');
+        setSide(el, !wasLeft);
+        var q = el.getBoundingClientRect(), clash = labs.some(function (o) {
+          return o !== el && o.className.split(' ')[1] === el.className.split(' ')[1] && hit(o.getBoundingClientRect(), q);
+        });
+        if (clash) { setSide(el, wasLeft); el.setAttribute('data-dim', 'true'); }
       });
     }
     document.querySelectorAll('.blk button').forEach(function (el) { el.setAttribute('aria-pressed', String(+el.getAttribute('data-i') === i)); });
