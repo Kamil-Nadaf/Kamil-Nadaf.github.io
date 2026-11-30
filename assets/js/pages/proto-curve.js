@@ -36,7 +36,7 @@ Site.ready.then(function (data) {
   function page(id) { return (data.pages || []).filter(function (p) { return p.id === id; })[0] || { href: id + '.html', label: id }; }
   function link(id, text) { var p = page(id); return '<a class="lb btn btn-line" href="' + esc(p.href) + '">' + esc(text || p.label) + '</a>'; }
   var r = data.research || {}, j = data.journey || {}, a = data.about || {}, st = data.studio || {},
-      pubs = (data.publications && data.publications.items) || [], talks = (data.talks && data.talks.items) || [], c = data.contact || {};
+      pubs = (data.publications && data.publications.items) || [], talks = ((data.talks && data.talks.sections) || []).reduce(function (a, g) { return a.concat(g.items || []); }, []), c = data.contact || {};
   var CARDS = [
     { peak: 1, id: 'about', html: '<h3>' + esc(a.title) + '</h3><p>' + esc(a.lead) + '</p>' + link('about') },
     { peak: 2, id: 'research', html: '<h3>' + esc(r.title) + '</h3><p>' + esc(r.intro) + '</p><ul class="mini">' +
@@ -46,7 +46,7 @@ Site.ready.then(function (data) {
     { peak: 6, id: 'studio', html: '<h3>' + esc(st.title) + '</h3><p>' + esc(st.text) + '</p>' + link('studio') },
     { peak: 9, id: 'publications', html: '<h3>' + esc(page('publications').label) + ' and ' + esc(page('talks').label) + '</h3><ul class="mini">' +
         pubs.slice(0, 2).map(function (p) { return '<li><b>' + esc(p.year) + '</b>' + esc(p.title) + '</li>'; }).join('') +
-        talks.slice(0, 1).map(function (t) { return '<li><b>' + esc(t.date) + '</b>' + esc(t.title) + '</li>'; }).join('') + '</ul>' +
+        talks.slice(0, 1).map(function (t) { return '<li><b>' + esc(t.date || '2026') + '</b>' + esc(t.title) + '</li>'; }).join('') + '</ul>' +
         '<div class="two">' + link('publications') + link('talks') + '</div>' }
   ];
   var CONTACT = '<h3>' + esc(c.title) + '</h3>' + (data.person && data.person.email ? '<p><a class="mail" href="mailto:' + esc(data.person.email) + '">' + esc(data.person.email) + '</a></p>' : '') +
