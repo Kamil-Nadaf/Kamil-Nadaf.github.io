@@ -98,8 +98,8 @@ research:
     - tag: Shocks
       title: Shocks inside the jet
       text: Shells in the jet collide and drive a forward and a reverse shock. I fit this two-shock hydrodynamic model directly to time-resolved Fermi-GBM data, to test it against the shapes of real pulses, and study how particles are accelerated when the magnetic field decays behind the shock.
-      video: assets/media/shocks.mp4
-      poster: assets/media/shocks.jpg
+      video: assets/media/shocks.mp4?v=3
+      poster: assets/media/shocks.jpg?v=3
     - tag: Engines
       title: What the merger leaves behind
       text: After two neutron stars merge, a short-lived neutron star or magnetar may survive before collapsing, and its wobble can leave quasi-periodic oscillations in the gamma rays. I search for these, and for late X-ray flares hidden in archival data, to learn what the central engine is.
@@ -316,7 +316,7 @@ talks:
           venue: "BH Nepal 2026"
           title: Study of GRB Pulse Morphology Using Internal Shock Hydrodynamic Model
           link: "https://sites.google.com/view/bh-nepal-2026/home"
-          image: assets/media/shocks.jpg
+          image: assets/media/shocks.jpg?v=3
     - title: Given talks
       items:
         - date: "Apr 2026"
