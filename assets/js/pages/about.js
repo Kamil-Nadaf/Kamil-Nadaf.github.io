@@ -46,7 +46,8 @@ Site.ready.then(function (data) {
       else if (!document.hidden && au.paused && !chosen && player.dataset.started === '1') start().catch(function () {});
     });
     au.addEventListener('play', function () { player.dataset.started = '1'; });
-    /* on the home page the music starts only when the visitor presses play */
+    /* starts by itself when the home page opens; if the browser blocks sound, on the first click, tap or key press */
+    start().catch(function () { kinds.forEach(function (k) { document.addEventListener(k, firstTouch, true); }); });
   }
   sync();
 
