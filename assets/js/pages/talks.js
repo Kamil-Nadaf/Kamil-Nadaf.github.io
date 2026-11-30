@@ -1,26 +1,31 @@
-/* Talks page: cinematic billboard + horizontal rows of cards, newest first */
+/* Talks page: filter chips + grid of cards, newest first */
 Site.ready.then(function (data) {
-  var esc = Site.esc, secs = (data.talks && data.talks.sections) || [], n = 0;
-  function year(t) { var m = /\d{4}/.exec(t.date || ''); return m ? m[0] : ''; }
+  var esc = Site.esc, items = (data.talks && data.talks.items) || [], cur = 'All';
+  var tints = ['#d4e5da', '#e2e7df', '#cfdfd6', '#dfe6e3'];
+  var cats = ['All'];
+  items.forEach(function (t) { if (cats.indexOf(t.cat) < 0) cats.push(t.cat); });
+  var chips = Site.$('talks-chips'), grid = Site.$('talks-list'), n;
+
   function card(t) {
-    var th = t.image ? '<img src="' + esc(t.image) + '" alt="" loading="lazy">'
-      : '<div class="tile m' + (n++ % 4) + '"><span class="ty">' + esc(year(t)) + '</span></div>';
-    var inner = '<div class="th">' + th + '<div class="shade"><span class="pill">' + esc(t.date || '') + '</span><div>' +
-      '<div class="ct">' + esc(t.title) + '</div><div class="cv">' + esc(t.venue) + '</div></div></div></div>';
+    var pic = t.image
+      ? '<img class="p" src="' + esc(t.image) + '" alt="" loading="lazy">'
+      : '<span class="tint" style="background:' + tints[n++ % 4] + '"></span><img class="a" src="' + esc(t.art || '') + '" alt="" loading="lazy">';
+    var inner = '<div class="pic">' + pic + '<span class="cat">' + esc(t.cat) + '</span></div>' +
+      '<div class="tbody"><h3 class="t">' + esc(t.title) + '</h3><div class="v">' + esc(t.venue) + '</div></div>' +
+      '<div class="tfoot"><span class="tdate">' + esc(t.date) + '</span><span class="go' + (t.link ? '' : ' dim') + '">&rarr;</span></div>';
     return t.link ? '<a class="tcard" href="' + esc(t.link) + '" target="_blank" rel="noopener">' + inner + '</a>'
                   : '<div class="tcard">' + inner + '</div>';
   }
-  var f = secs.length && secs[0].items && secs[0].items[0], hero = '';
-  if (f) {
-    hero = '<div class="billboard">' + (f.image ? '<img src="' + esc(f.image) + '" alt="">' : '') +
-      '<div class="bb-shade"></div><div class="bb-year">' + esc(year(f)) + '</div><div class="bb-text">' +
-      '<span class="bb-badge">Latest talk</span><h2>' + esc(f.title) + '</h2>' +
-      '<p class="bb-meta"><b>' + esc(f.date) + '</b> · ' + esc(f.venue) + ' · ' + esc(secs[0].title.replace(/s$/, '')) + '</p>' +
-      (f.link ? '<a class="bb-btn" href="' + esc(f.link) + '" target="_blank" rel="noopener">View talk</a>' : '') + '</div></div>';
+  function draw() {
+    n = 0;
+    chips.innerHTML = cats.map(function (c) {
+      return '<button type="button" class="chip' + (c === cur ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+    grid.innerHTML = items.filter(function (t) { return cur === 'All' || t.cat === cur; }).map(card).join('');
   }
-  var rows = secs.map(function (s) {
-    return '<section class="talk-group"><h2 class="talk-group-h">' + esc(s.title) + ' <small>' + (s.items || []).length + '</small></h2><div class="trow">' +
-      (s.items || []).map(card).join('') + '</div></section>';
-  }).join('');
-  Site.$('talks-list').innerHTML = hero + rows;
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    cur = b.getAttribute('data-c'); draw();
+  });
+  draw();
 });

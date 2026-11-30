@@ -309,52 +309,55 @@ publications:
 # ── Talks ────────────────────────────────────────────────────
 talks:
   title: Talks
-  sections:
-    - title: International conference talks
-      items:
-        - date: "Oct 2026"
-          venue: "BH Nepal 2026"
-          title: Study of GRB Pulse Morphology Using Internal Shock Hydrodynamic Model
-          link: "https://sites.google.com/view/bh-nepal-2026/home"
-          image: assets/media/shocks.jpg?v=3
-    - title: Given talks
-      items:
-        - date: "Apr 2026"
-          venue: "SWIFR, Yunnan University"
-          title: Testing Internal-Shock Model for GRB Prompt Pulses
-          link: ""
-        - date: "Aug 2024"
-          venue: "IIA Bengaluru (Aug 2024), NIT Jamshedpur (May 2024), IIA Bengaluru (Apr 2024)"
-          title: Optimization of the Feature Tracking Code to Analyze Small-Scale Magnetic Features of the Quiet Sun
-          link: ""
-        - date: "Apr 2023"
-          venue: "NIT Jamshedpur"
-          title: General Theory of Relativity and Gravitational Waves
-          link: ""
-    - title: Teaching
-      items:
-        - date: "Jul 2026"
-          venue: "Summer School GRIPS, Nanjing University"
-          title: "The Dark Night: A hands-on introduction to Fermi-GBM GRB analysis"
-          link: ""
-          image: assets/media/talks/teaching-dark-night.jpg
-    - title: Open discussions with young students
-      items:
-        - date: "Dec 2025"
-          venue: "Nanjing University"
-          title: "The Dark Night: Journey into High Energy Astrophysics"
-          link: ""
-          image: assets/media/talks/open-dark-night.jpg
-        - date: "Jul 2025"
-          venue: "Nowrosjee Wadia College"
-          title: Research in Astrophysics
-          link: ""
-    - title: Posters
-      items:
-        - date: "Jan 2025"
-          venue: "Poster, Sun, Space Weather and Solar-Stellar Connections, IIA Bengaluru"
-          title: Enhancing the efficiency of feature tracking algorithms to analyze high resolution solar observations
-          link: "https://drive.google.com/file/d/1bCc9i4wjVn5lyty332LAke9e0cuBgU4T/view?usp=sharing"
+  items:
+    - date: "Oct 2026"
+      cat: Conference
+      title: Study of GRB Pulse Morphology Using Internal Shock Hydrodynamic Model
+      venue: BH Nepal 2026
+      link: "https://sites.google.com/view/bh-nepal-2026/home"
+      image: assets/media/shocks.jpg?v=3
+    - date: "Jul 2026"
+      cat: Teaching
+      title: "The Dark Night: hands-on Fermi-GBM GRB analysis"
+      venue: Summer School GRIPS, Nanjing University
+      link: ""
+      image: assets/media/talks/teaching-dark-night.jpg
+    - date: "Apr 2026"
+      cat: Given talk
+      title: Testing Internal-Shock Model for GRB Prompt Pulses
+      venue: SWIFR, Yunnan University
+      link: ""
+      art: assets/media/talks/ill-board.svg
+    - date: "Dec 2025"
+      cat: Students
+      title: "The Dark Night: Journey into High Energy Astrophysics"
+      venue: Nanjing University
+      link: ""
+      image: assets/media/talks/open-dark-night.jpg
+    - date: "Jul 2025"
+      cat: Students
+      title: Research in Astrophysics
+      venue: Nowrosjee Wadia College
+      link: ""
+      art: assets/media/talks/ill-talk.svg
+    - date: "Jan 2025"
+      cat: Poster
+      title: Enhancing the efficiency of feature tracking algorithms for high resolution solar observations
+      venue: IIA Bengaluru
+      link: "https://drive.google.com/file/d/1bCc9i4wjVn5lyty332LAke9e0cuBgU4T/view?usp=sharing"
+      art: assets/media/talks/ill-podium.svg
+    - date: "Aug 2024"
+      cat: Given talk
+      title: Optimization of the Feature Tracking Code for Small-Scale Magnetic Features of the Quiet Sun
+      venue: IIA Bengaluru · NIT Jamshedpur
+      link: ""
+      art: assets/media/talks/ill-scope.svg
+    - date: "Apr 2023"
+      cat: Given talk
+      title: General Theory of Relativity and Gravitational Waves
+      venue: NIT Jamshedpur
+      link: ""
+      art: assets/media/talks/ill-board.svg
 
 # ── Contact and links ────────────────────────────────────────
 contact:

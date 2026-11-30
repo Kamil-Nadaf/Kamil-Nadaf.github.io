@@ -1,38 +1,28 @@
-/* Talks page */
-/* Talks: cinematic stage with billboard and rows */
-.talk-rows { position: relative; background: #0c1116; color: #E6EAEA; border-radius: 16px; overflow: hidden; padding: 0 0 36px;
-  background-image: radial-gradient(900px 420px at 85% -5%, rgba(63,210,122,.16), transparent 60%), radial-gradient(700px 500px at -5% 60%, rgba(30,94,63,.35), transparent 65%), radial-gradient(rgba(230,234,234,.16) 1px, transparent 1.4px); background-size: auto, auto, 46px 46px; }
-.billboard { position: relative; min-height: 520px; overflow: hidden; }
-.billboard img { position: absolute; right: 0; top: 0; height: 100%; width: 68%; object-fit: cover; filter: saturate(1.1) contrast(1.05); }
-.bb-shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0c1116 28%, rgba(12,17,22,.6) 55%, rgba(12,17,22,0) 80%), linear-gradient(0deg, #0c1116 0%, rgba(12,17,22,0) 35%); }
-.bb-year { position: absolute; right: 32px; top: 8px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(120px, 20vw, 260px); line-height: .85; color: transparent; -webkit-text-stroke: 2px rgba(63,210,122,.75); letter-spacing: -.02em; }
-.bb-text { position: relative; min-height: 520px; box-sizing: border-box; padding: 56px 56px 64px; display: flex; flex-direction: column; justify-content: flex-end; max-width: 700px; }
-.bb-badge { align-self: flex-start; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; letter-spacing: .16em; font-size: 14px; text-transform: uppercase; color: #0c1116; background: #3FD27A; padding: 4px 12px; border-radius: 3px; box-shadow: 0 0 24px rgba(63,210,122,.55); }
-.bb-text h2 { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.6vw, 64px); line-height: .96; margin: 16px 0 14px; letter-spacing: -.005em; }
-.bb-meta { font-family: 'Big Shoulders Display', sans-serif; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 15px; color: rgba(230,234,234,.8); margin: 0 0 24px; }
-.bb-meta b { color: #3FD27A; font-weight: 800; }
-.bb-btn { align-self: flex-start; background: #E6EAEA; color: #0c1116; text-decoration: none; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 19px; padding: 12px 30px; border-radius: 4px; transition: background .2s, box-shadow .2s; }
-.bb-btn:hover { background: #3FD27A; box-shadow: 0 0 28px rgba(63,210,122,.6); }
-.talk-group { padding: 0 40px; margin-top: 8px; }
-.talk-group-h { display: flex; align-items: center; gap: 14px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 2.4vw, 32px); line-height: 1; margin: 22px 0 6px; color: #E6EAEA; }
-.talk-group-h::before { content: ''; width: 6px; height: 28px; background: #3FD27A; border-radius: 2px; box-shadow: 0 0 14px rgba(63,210,122,.7); }
-.talk-group-h small { font-size: 14px; letter-spacing: .12em; color: rgba(230,234,234,.5); font-weight: 600; }
-.trow { display: flex; gap: 18px; overflow-x: auto; padding: 22px 6px 34px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #1E5E3F transparent; }
-.tcard { flex: 0 0 340px; scroll-snap-align: start; color: inherit; text-decoration: none; display: block; position: relative; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; border-radius: 10px; }
-.tcard:hover { transform: translateY(-8px) scale(1.06); z-index: 3; box-shadow: 0 0 0 2px #3FD27A, 0 18px 50px rgba(0,0,0,.6), 0 0 40px rgba(63,210,122,.35); }
-.tcard .th { position: relative; width: 340px; height: 210px; overflow: hidden; border-radius: 10px; background: #0f2f20; }
-.tcard .th img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
-.tcard:hover .th img { transform: scale(1.08); }
-.tile { position: absolute; inset: 0; background-color: #0f2f20; background-image: linear-gradient(135deg, #1E5E3F 0%, #0b1a14 80%); }
-.tile::before { content: ''; position: absolute; inset: 0; }
-.m0::before { background: repeating-radial-gradient(circle at 82% 28%, transparent 0 16px, rgba(63,210,122,.28) 17px 18px); }
-.m1::before { background: repeating-conic-gradient(from 0deg at 20% 78%, rgba(63,210,122,.22) 0 5deg, transparent 5deg 11deg); }
-.m2::before { background: radial-gradient(rgba(63,210,122,.5) 1.5px, transparent 2px) 0 0/22px 22px; mask-image: linear-gradient(120deg, transparent 20%, #000 90%); -webkit-mask-image: linear-gradient(120deg, transparent 20%, #000 90%); }
-.m3::before { background: repeating-linear-gradient(115deg, transparent 0 18px, rgba(63,210,122,.2) 18px 20px); }
-.ty { position: absolute; left: 16px; top: 6px; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 92px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(230,234,234,.55); }
-.shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,17,22,.15) 0%, rgba(12,17,22,0) 35%, rgba(12,17,22,.92) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 12px; box-sizing: border-box; }
-.pill { align-self: flex-start; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #0c1116; background: #3FD27A; padding: 2px 9px; border-radius: 3px; }
-.ct { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 21px; line-height: 1.02; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
-.cv { font-size: 13px; line-height: 1.35; margin-top: 6px; color: #3FD27A; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .3s, opacity .3s; font-family: 'Big Shoulders Text', 'Spectral', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
-.tcard:hover .cv { max-height: 60px; opacity: 1; }
-@media (max-width: 720px) { .talk-group { padding: 0 16px; } .bb-text { padding: 32px 24px 40px; } .billboard img { width: 100%; opacity: .45; } .tcard { flex-basis: 280px; } .tcard .th { width: 280px; height: 175px; } }
+/* Talks page: simple cards */
+.tlabel { display: flex; align-items: center; gap: 18px; justify-content: center; margin: 4px 0 24px; font-family: var(--f-body); font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--ink); }
+.tlabel::before, .tlabel::after { content: ''; flex: 1; height: 1px; background: #b4bfba; }
+.talk-chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+.chip { font-family: var(--f-body); font-size: 13px; padding: 7px 18px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); cursor: pointer; transition: background .2s, color .2s; }
+.chip:hover { background: rgba(30, 94, 63, .1); }
+.chip.on { background: var(--accent); color: var(--light); }
+.talk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.tcard { display: flex; flex-direction: column; background: var(--light); border: 1px solid #c4cdc8; color: inherit; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.tcard:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(17, 21, 25, .14); }
+.tcard .pic { position: relative; height: 190px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tcard .pic img.p { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tcard .pic .tint { position: absolute; inset: 0; }
+.tcard .pic img.a { position: relative; height: 150px; width: auto; }
+.tcard .cat { position: absolute; left: 12px; top: 12px; font-family: var(--f-body); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; background: var(--light); color: var(--accent); padding: 4px 10px; border: 1px solid var(--accent); }
+.tcard .tbody { padding: 16px 18px 0; flex: 1; }
+.tcard .t { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 21px; line-height: 1.15; margin: 0 0 8px; }
+.tcard .v { font-size: 14px; line-height: 1.4; color: #4a545a; font-style: italic; }
+.tcard .tfoot { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 16px; margin-top: 12px; border-top: 1px solid #dde3df; }
+.tcard .tdate { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 20px; }
+.tcard .go { width: 34px; height: 34px; border: 1px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 15px; transition: background .2s, color .2s; }
+a.tcard:hover .go { background: var(--accent); color: var(--light); }
+.tcard .go.dim { opacity: .35; }
+.talk-end { margin-top: 44px; background: #10241b; color: var(--paper); text-align: center; padding: 30px 20px; }
+.talk-end b { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 26px; margin-bottom: 4px; }
+.talk-end span { font-style: italic; font-size: 15px; opacity: .8; }
+@media (max-width: 980px) { .talk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .talk-grid { grid-template-columns: 1fr; } }

@@ -36,7 +36,7 @@ Site.ready.then(function (data) {
   function page(id) { return (data.pages || []).filter(function (p) { return p.id === id; })[0] || { href: id + '.html', label: id }; }
   function link(id, text) { var p = page(id); return '<a class="lb btn btn-line" href="' + esc(p.href) + '">' + esc(text || p.label) + '</a>'; }
   var r = data.research || {}, j = data.journey || {}, a = data.about || {}, st = data.studio || {},
-      pubs = (data.publications && data.publications.items) || [], talks = ((data.talks && data.talks.sections) || []).reduce(function (a, g) { return a.concat(g.items || []); }, []), c = data.contact || {};
+      pubs = (data.publications && data.publications.items) || [], talks = (data.talks && data.talks.items) || [], c = data.contact || {};
   var CARDS = [
     { peak: 1, id: 'about', html: '<h3>' + esc(a.title) + '</h3><p>' + esc(a.lead) + '</p>' + link('about') },
     { peak: 2, id: 'research', html: '<h3>' + esc(r.title) + '</h3><p>' + esc(r.intro) + '</p><ul class="mini">' +
