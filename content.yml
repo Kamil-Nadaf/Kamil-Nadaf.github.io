@@ -41,25 +41,15 @@ person:
 # Each page is its own file (for example research.html) with its own
 # stylesheet in assets/css/pages/ and script in assets/js/pages/.
 pages:
+  - id: about
+    label: About Me
+    href: index.html
+    teaser: A physicist who paints, and plays a little violin.
   - id: research
     label: Research
     href: research.html
     teaser: The engines behind gamma-ray bursts, and the signals they leave behind.
     art: assets/media/jets.jpg
-  - id: journey
-    label: Journey
-    href: journey.html
-    teaser: Five places, stacked one on top of the other.
-    ink: assets/media/tree-ink.png
-  - id: about
-    label: About
-    href: about.html
-    teaser: A physicist who paints, and plays a little violin.
-  - id: studio
-    label: Studio
-    href: studio.html
-    teaser: Black holes next to violins. Sketches and paintings.
-    ink: assets/media/sketchbook-ink.png
   - id: publications
     label: Publications
     href: publications.html
@@ -68,6 +58,16 @@ pages:
     label: Talks
     href: talks.html
     teaser: Talks, posters and seminars.
+  - id: journey
+    label: Journey
+    href: journey.html
+    teaser: Five places, stacked one on top of the other.
+    ink: assets/media/tree-ink.png
+  - id: studio
+    label: Studio
+    href: studio.html
+    teaser: Black holes next to violins. Sketches and paintings.
+    ink: assets/media/sketchbook-ink.png
   - id: contact
     label: Contact
     href: contact.html

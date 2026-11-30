@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="assets/css/base.css?v=20261128b">
   <link rel="stylesheet" href="assets/css/pages/home.css?v=20261128b">
   <link rel="stylesheet" href="assets/css/pages/proto-time.css?v=20261128b">
+  <link rel="stylesheet" href="assets/css/pages/about.css?v=20261130h">
 </head>
 <body class="proto-time">
 
@@ -63,6 +64,41 @@
 
   <div class="ticker" aria-label="Themes"><div class="marquee lb" id="ticker"></div></div>
 
+  <!-- About Me: the old About page, now part of the home page -->
+  <section class="about-me" id="about">
+    <div class="wrap">
+      <p class="ph-script" data-page="about"></p>
+      <h2 class="d" data-k="about.title"></h2>
+      <p class="lede" data-k="about.lead"></p>
+    </div>
+    <div class="wrap section split">
+      <div class="portrait-col">
+        <div class="sel sel-a"><span></span><span></span></div>
+        <div class="sel sel-b"></div>
+        <div class="portrait" id="portrait"><span class="lb">Your portrait,<br>posterised in ink</span></div>
+        <div class="player" id="player">
+          <div class="player-row">
+            <button class="play" id="play" aria-label="Play">
+              <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+              <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z" fill="currentColor"/></svg>
+            </button>
+            <div>
+              <p class="lb small accent" data-k="about.now_playing.label"></p>
+              <p class="d player-title" data-k="about.now_playing.title"></p>
+              <p class="sr" data-k="about.now_playing.artist"></p>
+            </div>
+            <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="bar"><div class="prog"></div></div>
+        </div>
+      </div>
+      <div class="bio">
+        <p class="body" data-k="about.text"></p>
+        <div class="interests" id="interests"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap section">
     <h2 class="d doors-title" data-k="home.doors_title"></h2>
     <nav class="doors" id="doors" aria-label="All pages"></nav>
@@ -76,6 +112,7 @@
 <script src="assets/js/scroll.js?v=20261128b"></script>
 <script src="assets/js/pages/home.js?v=20261128b"></script>
 <script src="assets/js/pages/hero-gw.js?v=20261128b"></script>
-<script src="assets/js/pages/proto-time.js?v=20261128b"></script>
+<script src="assets/js/pages/proto-time.js?v=20261130h"></script>
+<script src="assets/js/pages/about.js?v=20261130h"></script>
 </body>
 </html>

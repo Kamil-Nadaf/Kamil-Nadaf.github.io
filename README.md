@@ -6,7 +6,7 @@ All text lives in one file, `content.yml`. Each page has its own HTML, CSS and J
 ## Structure
 
 ```
-index.html  research.html  journey.html  about.html
+index.html (home + About Me)  research.html  journey.html
 studio.html publications.html talks.html contact.html
 
 content.yml                 all text, links, colours, menu

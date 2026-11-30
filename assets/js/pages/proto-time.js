@@ -19,8 +19,8 @@ Site.ready.then(function (data) {
     { p: 0.00, u: 0.0 },
     { p: 0.10, u: 0.6, num: 'I',   phase: 'Inspiral', id: 'about' },
     { p: 0.45, u: 7.2, num: 'II',  phase: 'Merger',   id: 'research' },
-    { p: 0.62, u: 8.5, num: 'III', phase: 'Jets',     id: 'journey' },
-    { p: 0.80, u: 10.8, num: 'IV', phase: 'Ripples',  id: 'work' },
+    { p: 0.62, u: 8.5, num: 'III', phase: 'Jets',     id: 'pubtalks' },
+    { p: 0.80, u: 10.8, num: 'IV', phase: 'Ripples',  id: 'journey' },
     { p: 1.00, u: 13.8 }
   ];
 
@@ -30,15 +30,16 @@ Site.ready.then(function (data) {
   function hl(id, text) { var p = page(id); return '<a class="open-h" href="' + esc(p.href) + '">' + esc(text) + '</a>'; }
   function row(id, tag, text) { var p = page(id); return '<li><a href="' + esc(p.href) + '"><b>' + esc(tag) + '</b>' + esc(text) + '</a></li>'; }
   var html = {
-    about: '<h2>' + hl('about', a.title) + '</h2><p class="say">' + esc(a.lead) + '</p>' + btn('about', 'Open About'),
+    about: '<h2><a class="open-h" href="#about">' + esc(a.title) + '</a></h2><p class="say">' + esc(a.lead) + '</p><a class="lb btn btn-ink" href="#about">More about me</a>',
     research: '<h2>' + hl('research', r.title) + '</h2><p class="say">' + esc(r.intro) + '</p>' +
       '<ul class="ch-list">' + (r.items || []).map(function (it) { return row('research', it.tag, it.title); }).join('') + '</ul>' + btn('research', 'Open Research'),
-    journey: '<h2>' + hl('journey', j.title) + '</h2>' +
-      '<ul class="ch-list">' + stops.map(function (s) { return row('journey', s.year, s.short); }).join('') + '</ul>' + btn('journey', 'Open Journey'),
-    work: '<h2>Studio, Publications, Talks</h2>' +
-      '<ul class="ch-list">' + ['studio', 'publications', 'talks', 'contact'].map(function (id) {
+    pubtalks: '<h2>Publications and Talks</h2>' +
+      '<ul class="ch-list">' + ['publications', 'talks'].map(function (id) {
         var p = page(id); return row(id, p.label, p.teaser || '');
-      }).join('') + '</ul>'
+      }).join('') + '</ul>' + btn('publications', 'Open Publications'),
+    journey: '<h2>' + hl('journey', j.title) + '</h2>' +
+      '<ul class="ch-list">' + stops.map(function (s) { return row('journey', s.year, s.short); }).join('') +
+      row('studio', 'Studio', page('studio').teaser || '') + '</ul>' + btn('journey', 'Open Journey')
   };
   CH.forEach(function (c, i) {
     if (!c.id) return;
@@ -64,6 +65,12 @@ Site.ready.then(function (data) {
   // opening a page: a ring of paper spreads from the click, then the page loads
   panelsBox.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
+    if (a && a.getAttribute('href').charAt(0) === '#') {
+      e.preventDefault();
+      var tgt = document.querySelector(a.getAttribute('href'));
+      if (tgt) tgt.scrollIntoView({ behavior: Site.reduceMotion ? 'auto' : 'smooth' });
+      return;
+    }
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button || Site.reduceMotion) return;
     e.preventDefault();
     var o = document.createElement('div');
