@@ -98,13 +98,13 @@ research:
     - tag: Shocks
       title: Shocks inside the jet
       text: Shells in the jet collide and drive a forward and a reverse shock. I fit this two-shock hydrodynamic model directly to time-resolved Fermi-GBM data, to test it against the shapes of real pulses, and study how particles are accelerated when the magnetic field decays behind the shock.
-      video: assets/media/jets.mp4
-      poster: assets/media/jets.jpg
+      video: assets/media/shocks.mp4
+      poster: assets/media/shocks.jpg
     - tag: Engines
       title: What the merger leaves behind
       text: After two neutron stars merge, a short-lived neutron star or magnetar may survive before collapsing, and its wobble can leave quasi-periodic oscillations in the gamma rays. I search for these, and for late X-ray flares hidden in archival data, to learn what the central engine is.
-      video: assets/media/merger.mp4
-      poster: assets/media/merger.jpg
+      video: assets/media/jets.mp4
+      poster: assets/media/jets.jpg
     - tag: Messengers
       title: Many messengers, one event
       text: Gravitational waves, early optical light from the Mephisto telescope, very high energy photons and neutrinos each see a different part of a burst. Together they break degeneracies that one messenger alone cannot.
@@ -273,48 +273,49 @@ studio:
 publications:
   title: Publications
   ads_link: "https://ui.adsabs.harvard.edu/"
+  # Newest work first. "group" puts papers under a heading (same group = same heading).
   items:
-    - year: "2026"
-      journal: "arXiv:2610.41729"
-      title: "SN 2025dys: A luminous supernova explosion from a partially stripped helium star"
-      authors: Zhao, J., Kumar, B., Rameshan, G., Sahu, D. K., Zhang, B.-B., Nadaf, K., et al.
-      link: "https://arxiv.org/abs/2610.41729"
-    - year: "2026"
-      journal: "The Astrophysical Journal, 1011, 125"
-      title: "Short Spike, Long Story: Episode-dependent Shifts of Long-duration Type-I Gamma-Ray Bursts on the Ep,z-Eiso Plane"
-      authors: Jiang, Y.-H., Chen, R.-C., Yan, Z.-Y., Nadaf, K., Zhao, X.-H., Zhang, B.-B.
-      link: "https://arxiv.org/abs/2606.15098"
-    - year: "2026"
+    - group: High Energy Astrophysics
+      year: "2026"
       journal: In preparation
       title: Study of GRB Pulse Morphology Using Internal Shock Hydrodynamic Model
       authors: Nadaf, K., Charlet, A., Rahaman, S. K. M., Zhang, B.-B., Granot, J., Beniamini, P.
       link: ""
-    - year: "2026"
+    - group: High Energy Astrophysics
+      year: "2026"
       journal: In preparation
       title: A photohadronic interpretation of the MAGIC spectrum of GRB 201216C
       authors: Sahu, S., Páez-Sánchez, D. I., Salvador Miranda, L., Xiong, D., Zhang, B.-B., Nadaf, K.
       link: ""
-    - year: "2025"
+    - group: High Energy Astrophysics
+      year: "2026"
+      journal: "arXiv:2610.41729"
+      title: "SN 2025dys: A luminous supernova explosion from a partially stripped helium star"
+      authors: Zhao, J., Kumar, B., Rameshan, G., Sahu, D. K., Zhang, B.-B., Nadaf, K., et al.
+      link: "https://arxiv.org/abs/2610.41729"
+    - group: High Energy Astrophysics
+      year: "2026"
+      journal: "The Astrophysical Journal, 1011, 125"
+      title: "Short Spike, Long Story: Episode-dependent Shifts of Long-duration Type-I Gamma-Ray Bursts on the Ep,z-Eiso Plane"
+      authors: Jiang, Y.-H., Chen, R.-C., Yan, Z.-Y., Nadaf, K., Zhao, X.-H., Zhang, B.-B.
+      link: "https://arxiv.org/abs/2606.15098"
+    - group: Solar Physics
+      year: "2025"
       journal: In preparation
       title: Evolution of small-scale magnetic features on the solar photosphere
       authors: Verma, J., Nadaf, K., Anusha, L. S.
       link: ""
-    - year: "2025"
-      journal: "Poster, International Solar Physics Conference: Sun, Space Weather, and Solar-Stellar Connection"
-      title: Enhancing the efficiency of feature tracking algorithms to analyze high resolution solar observations
-      authors: Verma, J., Anusha, L. S., Nadaf, K.
-      link: "https://drive.google.com/file/d/1bCc9i4wjVn5lyty332LAke9e0cuBgU4T/view?usp=sharing"
 
 # ── Talks ────────────────────────────────────────────────────
 talks:
-  title: Talks
+  title: Talks and posters
   items:
-    - date: "2026"
+    - date: "Oct 2026"
       venue: "Talk, BH Nepal 2026"
       title: Study of GRB Pulse Morphology Using Internal Shock Hydrodynamic Model
       link: "https://sites.google.com/view/bh-nepal-2026/home"
     - date: "Jan 2025"
-      venue: "Poster, International Solar Physics Conference"
+      venue: "Poster, Sun, Space Weather and Solar-Stellar Connections, IIA Bengaluru"
       title: Enhancing the efficiency of feature tracking algorithms to analyze high resolution solar observations
       link: "https://drive.google.com/file/d/1bCc9i4wjVn5lyty332LAke9e0cuBgU4T/view?usp=sharing"
     - date: "Seminar"

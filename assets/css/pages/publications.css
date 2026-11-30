@@ -8,3 +8,7 @@
 .entry .sr { margin-top: 8px; font-size: 20px; }
 .underline { display: inline-block; margin-top: 34px; font-size: 12px; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
 @media (max-width: 760px) { .entry { grid-template-columns: minmax(0, 1fr); gap: 8px; } .entry .yr { font-size: 56px; } }
+
+/* Group headings (High Energy Astrophysics, Solar Physics, ...) */
+.pub-group + .pub-group { margin-top: 72px; }
+.pub-group-h { margin-bottom: 20px; font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 48px); line-height: .95; color: var(--accent); }
