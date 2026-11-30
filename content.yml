@@ -89,26 +89,37 @@ ticker:
 research:
   title: Drawn in gamma rays
   intro: >-
-    Gamma-ray bursts are the brightest explosions since the Big Bang.
-    I study the engines that power them and the signals they leave behind.
+    Gamma-ray bursts are the brightest explosions since the Big Bang, and short
+    enough to work as laboratories for extreme physics. My PhD with Prof. Bin-Bin
+    Zhang at Nanjing University joins hydrodynamic models with data: theory of
+    the shocks inside the jet, multi-messenger observations of the engine, and
+    machine learning and new detectors such as the GRID CubeSats to read the data.
   items:
-    - tag: Jets
-      title: Jets and central engines
-      text: How a newborn black hole or magnetar punches relativistic jets through a collapsing star.
+    - tag: Shocks
+      title: Shocks inside the jet
+      text: Shells in the jet collide and drive a forward and a reverse shock. I fit this two-shock hydrodynamic model directly to time-resolved Fermi-GBM data, to test it against the shapes of real pulses, and study how particles are accelerated when the magnetic field decays behind the shock.
       video: assets/media/jets.mp4
       poster: assets/media/jets.jpg
-    - tag: Mergers
-      title: Neutron star mergers
-      text: Two dead stars spiral in and collide, powering a short burst and forging heavy elements.
+    - tag: Engines
+      title: What the merger leaves behind
+      text: After two neutron stars merge, a short-lived neutron star or magnetar may survive before collapsing, and its wobble can leave quasi-periodic oscillations in the gamma rays. I search for these, and for late X-ray flares hidden in archival data, to learn what the central engine is.
       video: assets/media/merger.mp4
       poster: assets/media/merger.jpg
-    - tag: Waves
-      title: Gravitational waves
-      text: Ripples in spacetime that arrive with the light, so one event can be heard and seen.
+    - tag: Messengers
+      title: Many messengers, one event
+      text: Gravitational waves, early optical light from the Mephisto telescope, very high energy photons and neutrinos each see a different part of a burst. Together they break degeneracies that one messenger alone cannot.
       video: assets/media/waves.mp4
       poster: assets/media/waves.jpg
   experience_title: Projects so far
   experience:
+    - year: "2026"
+      title: Internal shocks and the shape of GRB pulses
+      place: Nanjing University
+      text: Fitting the internal-shock hydrodynamic models of Rahaman et al. and Charlet et al. to time-resolved Fermi-GBM spectra, with A. Charlet, S. K. Minhajur Rahaman, B.-B. Zhang, J. Granot and P. Beniamini. Bayesian fits with BaySpec and dynesty, from single pulses to a survey of the GBM archive. First results presented at BH Nepal 2026.
+    - year: "2026"
+      title: Archival X-ray flares after short bursts
+      place: Nanjing University
+      text: A systematic re-analysis of archival X-ray data that overlaps with gamma-ray instruments, looking for late flares after short bursts that were missed or taken for noise. They would point to a central engine that keeps working after the prompt phase.
     - year: "2024"
       title: Gamma-ray burst afterglow modelling
       place: ARIES
@@ -178,8 +189,8 @@ journey:
       place: Nanjing University
       role: PhD, gamma-ray bursts
       mentor: with Prof. Bin-Bin Zhang
-      text: "[What you are working on now, and the question driving it.]"
-      topics: "[topics, tools, methods]"
+      text: I fit internal-shock models to gamma-ray burst pulses with Prof. Bin-Bin Zhang and collaborators at the Open University of Israel, and search archival X-ray data for late flares after short bursts.
+      topics: Fermi-GBM, internal shocks, Bayesian inference, BaySpec, dynesty, X-ray flares
 
 # ── About ────────────────────────────────────────────────────
 about:
@@ -204,7 +215,7 @@ about:
     - title: Education
       items: ["2022 to 2024: M.Sc. Physics, NIT Jamshedpur", "2018 to 2021: B.Sc. Physics, Savitribai Phule Pune University", "2017 to 2018: HSC, Fergusson College", "2015 to 2016: SSC, Himgiri Vidyalaya"]
     - title: Work
-      items: ["Dec 2024 to present: Long Term Project Student, ARIES", "Aug 2024 to present: Long Term Project Student, IUCAA", "Jan to Aug 2024: Visiting Student Programme intern, IIA"]
+      items: ["2026 to present: PhD student, Nanjing University, with Prof. Bin-Bin Zhang", "Dec 2024 to present: Long Term Project Student, ARIES", "Aug 2024 to present: Long Term Project Student, IUCAA", "Jan to Aug 2024: Visiting Student Programme intern, IIA"]
     - title: Skills
       items: [Python, Julia, Mathematica, IDL, C++, Fortran, Git, TeX, MCMC, Bayesian inference, Bilby, Numba, Linux, Blender, Photoshop]
     - title: Honours
@@ -263,10 +274,25 @@ publications:
   title: Publications
   ads_link: "https://ui.adsabs.harvard.edu/"
   items:
-    - year: "2025"
+    - year: "2026"
+      journal: "arXiv:2610.41729"
+      title: "SN 2025dys: A luminous supernova explosion from a partially stripped helium star"
+      authors: Zhao, J., Kumar, B., Rameshan, G., Sahu, D. K., Zhang, B.-B., Nadaf, K., et al.
+      link: "https://arxiv.org/abs/2610.41729"
+    - year: "2026"
+      journal: "The Astrophysical Journal, 1011, 125"
+      title: "Short Spike, Long Story: Episode-dependent Shifts of Long-duration Type-I Gamma-Ray Bursts on the Ep,z-Eiso Plane"
+      authors: Jiang, Y.-H., Chen, R.-C., Yan, Z.-Y., Nadaf, K., Zhao, X.-H., Zhang, B.-B.
+      link: "https://arxiv.org/abs/2606.15098"
+    - year: "2026"
       journal: In preparation
-      title: Constraining fraction of dark matter inside the core of compact stars using observations like GW170817
-      authors: Mahapatra, P., Nadaf, K., Mukherjee, T., Ganguly, A.
+      title: Study of GRB Pulse Morphology Using Internal Shock Hydrodynamic Model
+      authors: Nadaf, K., Charlet, A., Rahaman, S. K. M., Zhang, B.-B., Granot, J., Beniamini, P.
+      link: ""
+    - year: "2026"
+      journal: In preparation
+      title: A photohadronic interpretation of the MAGIC spectrum of GRB 201216C
+      authors: Sahu, S., Páez-Sánchez, D. I., Salvador Miranda, L., Xiong, D., Zhang, B.-B., Nadaf, K.
       link: ""
     - year: "2025"
       journal: In preparation
@@ -283,6 +309,10 @@ publications:
 talks:
   title: Talks
   items:
+    - date: "2026"
+      venue: "Talk, BH Nepal 2026"
+      title: Study of GRB Pulse Morphology Using Internal Shock Hydrodynamic Model
+      link: "https://sites.google.com/view/bh-nepal-2026/home"
     - date: "Jan 2025"
       venue: "Poster, International Solar Physics Conference"
       title: Enhancing the efficiency of feature tracking algorithms to analyze high resolution solar observations
