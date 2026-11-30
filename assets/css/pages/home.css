@@ -13,7 +13,7 @@
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 96px), transparent calc(100% - 60px)); mask-image: linear-gradient(to right, #000 calc(100% - 96px), transparent calc(100% - 60px)); }
 .vertical { position: absolute; right: 22px; top: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 3; }
 .vert-cn { writing-mode: vertical-rl; font-family: 'Noto Serif SC', serif; font-size: 24px; letter-spacing: .3em; }
-.vert-line { width: 1px; height: 70px; background: var(--ink); }
+.vert-line { width: 1px; height: 40px; background: var(--ink); }
 .vert-cap { writing-mode: vertical-rl; font-size: 10px; }
 
 /* two columns that fill the screen: words on the left, the clock on the right */

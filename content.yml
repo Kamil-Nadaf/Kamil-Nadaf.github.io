@@ -33,8 +33,8 @@ person:
     gamma-ray bursts: the most exotic, luminous and beautiful events since the
     Big Bang itself. Outside physics, I am an artist and a music lover.
   email: kamilnadaf.phy@gmail.com
-  vertical_text: 是时候了          # vertical text on the right of the hero
-  vertical_caption: It's Time
+  vertical_text: 我们无法选择自己的时代          # vertical text on the right of the hero
+  vertical_caption: We don't get to choose our time
 
 # ── Pages ────────────────────────────────────────────────────
 # One entry per page. Order here = order in the menu and on the home page.
