@@ -6,3 +6,10 @@
 .entry .lb { font-size: 12px; }
 .entry h2 { margin-top: 10px; font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 2.4vw, 34px); line-height: .98; }
 @media (max-width: 760px) { .entry { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+/* Sections */
+.talk-group + .talk-group { margin-top: 72px; }
+.talk-group-h { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 48px); line-height: .95; color: var(--accent); margin: 0 0 18px; }
+.entry.has-img { grid-template-columns: 260px minmax(0, 1fr) 280px; align-items: start; }
+.entry .thumb { width: 280px; max-width: 100%; display: block; border: 1.5px solid var(--ink); }
+@media (max-width: 960px) { .entry.has-img { grid-template-columns: minmax(0, 1fr); } }
