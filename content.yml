@@ -58,6 +58,10 @@ pages:
     label: Talks
     href: talks.html
     teaser: Talks, posters and seminars.
+  - id: lectures
+    label: Lectures
+    href: lectures.html
+    teaser: Lecture notes on GRB data analysis, from counting photons to fitting models.
   - id: journey
     label: Journey
     href: journey.html
@@ -132,6 +136,10 @@ research:
       title: Faster feature tracking for quiet Sun data
       place: IIA
       text: A new Julia and Python version of the IDL code by Anusha et al. (2017) that tracks small-scale magnetic features in the solar photosphere. Run time dropped from 7 hours to 2 hours 30 minutes in Python and from 1 hour to 25 minutes in Julia, with no parallelisation.
+      images:
+        - assets/media/research/feature-tracking/magnetogram.png
+        - assets/media/research/feature-tracking/feature-mask.png
+        - assets/media/research/feature-tracking/tracking.gif
     - year: "2023"
       title: Roberts linkage for seismic isolation in LIGO
       place: IUCAA
@@ -373,3 +381,40 @@ contact:
     - label: CV
       url: "https://drive.google.com/file/d/13gMO9WSsgKhGrXZBZ8_lfxgSGRPQck5t/view"
   footer_line: Some timelines never end.
+
+# ── Lectures (Netflix-style page, lectures.html) ─────────────
+# One row per theme, one item per lecture. slide = the slide number where
+# the lecture starts in the deck (0-based, as in the address bar #/45).
+# status: ready or soon. art picks the poster picture.
+lectures:
+  base: lectures/grb-data-analysis/index.html
+  hero:
+    kicker: Lecture series
+    title: GRB Data Analysis
+    chips: ["10 lectures", "Fermi GBM", "From statistics to fitting"]
+    text: A from-scratch course for beginners. Start with counting photons, end with fitting physical models to real Fermi GBM data. Every idea has an everyday example and a small interactive widget.
+    play: Start Lecture 1
+    roadmap: Course roadmap
+  rows:
+    - title: Statistics from scratch
+      note: Lectures 1 to 2
+      items:
+        - {num: 1, title: "Data, counting and distributions", status: ready, slide: 2, slides: 43, art: counts, badge: Watch, blurb: "Events, bins and counts; Poisson and Gaussian noise; signal, noise and S/N; choosing a bin width.", tags: [Poisson, Gaussian, S/N, Binning]}
+        - {num: 2, title: "Likelihood and Bayes", status: ready, slide: 45, slides: 16, art: likelihood, badge: Watch, blurb: "Scoring a guess, maximum likelihood, priors and posteriors, credible versus confidence intervals.", tags: [Likelihood, Bayes, Intervals]}
+    - title: Fermi GBM data
+      note: Lectures 3 to 4
+      items:
+        - {num: 3, title: "GBM data and light curves", status: ready, slide: 61, slides: 21, art: lightcurve, badge: New, blurb: "GBM data types, a real GBM light curve, Bayesian Blocks and T90 measured on real data.", tags: [GBM, Light curves, Bayesian Blocks, T90]}
+        - {num: 4, title: "Signal and noise", status: soon, art: signal, blurb: "Background estimation, source interval, Li and Ma significance, upper limits.", tags: [Background, Significance]}
+    - title: Spectra and fitting
+      note: Lectures 5 to 7
+      items:
+        - {num: 5, title: "Spectral models", status: soon, art: spectrum, blurb: "Power law, Band, cut-off power law, black body, nuFnu and Ep.", tags: [Band, Ep, Thermal]}
+        - {num: 6, title: "Spectra and the response matrix", status: soon, art: response, blurb: "Why a detector blurs the photon spectrum, and how to forward-fold.", tags: [Response, Folding]}
+        - {num: 7, title: "Fit statistics", status: soon, art: fit, blurb: "Cstat, PGstat and fitting empirical models.", tags: [Cstat, PGstat]}
+    - title: Parameters and models
+      note: Lectures 8 to 10
+      items:
+        - {num: 8, title: "Parameter estimation", status: soon, art: posterior, blurb: "MCMC, nested sampling and corner plots.", tags: [MCMC, Corner plots]}
+        - {num: 9, title: "Model comparison", status: soon, art: compare, blurb: "AIC, BIC, Bayes factors and the F-test pitfall.", tags: [AIC, BIC, Bayes factor]}
+        - {num: 10, title: "Fitting physical models", status: soon, art: physical, blurb: "Bring your own physical model into the fit.", tags: [Physical models]}

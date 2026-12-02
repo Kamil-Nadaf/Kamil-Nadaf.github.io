@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Gamma-Ray Burst Data Analysis · Kamil Nadaf</title>
+<meta name="description" content="A from-scratch course on GRB data analysis: statistics, lightcurves, spectra, model fitting and parameter estimation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Text:wght@600&family=Gloock&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="vendor/reveal/reset.css">
+<link rel="stylesheet" href="vendor/reveal/reveal.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<nav id="toc" aria-label="Slides"><div class="toc-head"><span id="toc-title">Contents</span><button id="toc-x" type="button" title="Hide (T)">‹</button></div><div id="toc-lec"><a id="toc-back" href="../../lectures.html" hidden>← All lectures</a><span id="toc-chips"></span></div><ol></ol></nav>
+<button id="toc-open" type="button" title="Show contents (T)">☰</button>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════════ FRONT MATTER ═══════════════ -->
+
+<section class="title-slide">
+  <div class="kicker">Course</div>
+  <h1>Gamma-Ray Burst Data Analysis</h1>
+  <div class="sub">From photons to physics: lightcurves, spectra, model fitting and parameter estimation</div>
+  <div class="by">Kamil Nadaf</div>
+</section>
+
+<section>
+  <h2>Course roadmap</h2>
+  <div class="cols three roadmap">
+    <div>
+      <h4>Part A · Statistics from scratch</h4>
+      <ol>
+        <li class="now">Data, counting and distributions</li>
+        <li>Likelihood and Bayes</li>
+      </ol>
+    </div>
+    <div>
+      <h4>Part B · GRB data</h4>
+      <ol start="3">
+        <li>GBM data and lightcurves: binning, Bayesian Blocks, \(T_{90}\)</li>
+        <li>Background and the source interval</li>
+        <li>Spectral models: PL, CPL, Band, black body</li>
+        <li>Spectra and the response matrix</li>
+      </ol>
+    </div>
+    <div>
+      <h4>Part C · Fitting and inference</h4>
+      <ol start="7">
+        <li>Fit statistics: Cstat, PGstat</li>
+        <li>Parameter estimation: MCMC, nested sampling, corner plots</li>
+        <li>Model comparison: AIC, BIC, Bayes factors</li>
+        <li>Fitting your own physical models</li>
+      </ol>
+    </div>
+  </div>
+  <p class="muted small" style="margin-top:1.2em">Every lecture: maths, then small code from scratch, then real Fermi GBM data. Arrow keys move between slides; <b>Esc</b> shows the overview; add <code>?print-pdf</code> to the address to print.</p>
+</section>
+
+<section class="title-slide" data-lecture="1">
+  <div class="kicker">Lecture 1</div>
+  <h1>Data, counting and distributions</h1>
+  <div class="sub">The statistics you need before touching a GRB lightcurve</div>
+</section>
+
+<section class="part">
+  <div class="kicker">Part A</div>
+  <h2>Data: events and counts</h2>
+  <ol class="defs">
+    <li>What an event is</li>
+    <li>How events become counts in bins</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Why statistics?</h2>
+  <ul>
+    <li>Measure the same burst twice and the numbers differ: <span class="hl">every measurement is random</span></li>
+    <li>Physics tells you what the number <em>should</em> be; statistics tells you how far to trust what you <em>got</em></li>
+    <li>Fermi GBM records individual photons, so the randomness is built into the signal itself</li>
+    <li>This lecture: the vocabulary and the three distributions you will use all course</li>
+  </ul>
+  <p class="muted small">Assumed background: calculus and Python. Statistics terms are defined where they first appear.</p>
+</section>
+
+<section>
+  <h2>What is an "event"? Start with rain</h2>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Rain falls on a tin roof. Each drop makes one <em>ping</em>. You write down the time of every ping. <span class="hl">One ping = one event.</span></p></div>
+  <ul>
+    <li>Counting pings in each one-second window gives a number per window: 18, 28, 18, 22, ... That window is a <span class="hl">bin</span>, the number is the <span class="hl">count</span>, and pings per second is the <span class="hl">rate</span></li>
+    <li>Heavier rain: higher rate. Same rain, different seconds: different counts</li>
+    <li><b>In Fermi GBM:</b> a gamma-ray photon hits a detector crystal. The electronics record its arrival time and energy. One photon = one event, and the raw data is a long list of times like 0.013 s, 0.021 s, 0.090 s, ...</li>
+  </ul>
+</section>
+
+<section>
+  <h2>From photon events to a histogram</h2>
+  <img class="fig wide" src="figures/l01_events_hist.png" alt="Event arrival times above a histogram of counts per one-second bin">
+  <ul class="defs">
+    <li><span class="hl">event</span>, one photon (arrival time, energy)</li>
+    <li><span class="hl">bin</span>, a time interval (width \(\Delta t\)) between two <span class="hl">bin edges</span></li>
+    <li><span class="hl">count</span>, the number of events in a bin (\(N\))</li>
+    <li><span class="hl">rate</span>, counts per second (\(\hat r=N/\Delta t\)). True rate here is 20/s, yet the counts scatter</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Events and bins</h2>
+  <div class="widget" data-widget="events"></div>
+</section>
+
+<section class="part">
+  <div class="kicker">Part B</div>
+  <h2>Describing data</h2>
+  <ol class="defs">
+    <li>Mean, variance and standard deviation</li>
+    <li>Why divide by n−1</li>
+    <li>True values versus values from data</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Describing data</h2>
+  <p>For \(n\) numbers \(x_1,\dots,x_n\):</p>
+  $$\bar x=\frac1n\sum_i x_i,\qquad s^2=\frac{1}{n-1}\sum_i (x_i-\bar x)^2,\qquad s=\sqrt{s^2}$$
+  <ul>
+    <li><span class="hl">mean</span>, the centre (\(\bar x\)). <span class="hl">variance</span>, the typical squared spread (\(s^2\)). <span class="hl">standard deviation</span>, the typical spread in the same units (\(s\))</li>
+    <li>Divide by \(n-1\), not \(n\) (<code>ddof=1</code>): explained two slides on</li>
+  </ul>
+  <div class="box warn"><b class="t">Do not confuse</b>
+    \(s\) is the scatter of <em>one</em> measurement. The <span class="hl">standard error of the mean</span>, the uncertainty on the <em>average</em> (\(s/\sqrt n\)), and shrinks with more data.</div>
+</section>
+
+<section>
+  <h2>Example by hand: five one-second counts</h2>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Pings from the rain on five successive seconds: <b>3, 5, 4, 6, 2</b></p></div>
+  <ul>
+    <li>mean, the centre (\(\bar x\)): \((3+5+4+6+2)/5=4\)</li>
+    <li>deviations from the mean: \(-1,\,+1,\,0,\,+2,\,-2\); squared: \(1,1,0,4,4\), sum \(=10\)</li>
+    <li>variance, the typical squared spread (\(s^2\)): \(10/(5-1)=2.5\). Standard deviation, the typical spread (\(s\)): \(\sqrt{2.5}\approx1.6\). A typical second is about 1.6 pings away from 4</li>
+    <li>standard error of the mean, the uncertainty on the average (\(s/\sqrt5\)): \(\approx0.7\). The <em>average</em> of these five seconds is known to about \(\pm0.7\), better than any single second</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Why divide by \(n-1\)?</h2>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Take <em>one</em> measurement, \(n=1\). Its mean is itself, so its deviation from the mean is 0, which wrongly says "no scatter". Dividing by \(n-1=0\) gives 0/0: honestly <em>undefined</em>. One number tells you nothing about spread.</p></div>
+  <ul>
+    <li>The true centre (\(\mu\)) is unknown. The sample mean (\(\bar x\)) sits <em>inside</em> your data, so deviations from \(\bar x\) are always a little smaller than from \(\mu\)</li>
+    <li>Exactly: \(\sum(x_i-\bar x)^2=\sum(x_i-\mu)^2-n(\bar x-\mu)^2\), and on average the two terms on the right are \(n\sigma^2\) and \(\sigma^2\)</li>
+    <li>So \(\E\big[\sum(x_i-\bar x)^2\big]=(n-1)\sigma^2\): dividing by \(n-1\) gives the right answer on average (<span class="hl">unbiased</span>)</li>
+    <li>Check: 400,000 samples of \(n=5\) Poisson counts, true variance 4. Divide by \(n\): average 3.20. Divide by \(n-1\): average 4.00</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>True values versus values from data</h2>
+  <div class="widget" data-widget="variance"></div>
+</section>
+
+<section>
+  <h2>Expectation, population and sample</h2>
+  $$\mu=\E[X]=\sum_k k\,P(k)\ \ \Big(\text{or }\int x\,p(x)\,dx\Big),\qquad \Var[X]=\E\big[(X-\mu)^2\big]$$
+  <ul>
+    <li><span class="hl">population</span>, the true underlying distribution. <span class="hl">sample</span>, your finite data drawn from it (\(x_1,\dots,x_n\))</li>
+    <li>Sample mean and variance are <em>estimates</em> of \(\mu\) and \(\Var\)</li>
+    <li>Statistics is learning about the population from the sample</li>
+  </ul>
+</section>
+
+<section class="part">
+  <div class="kicker">Part C</div>
+  <h2>Probability and distributions</h2>
+  <ol class="defs">
+    <li>Random variables, pmf and pdf</li>
+    <li>The distributions GRB analysis uses</li>
+    <li>Poisson and Gaussian in detail</li>
+    <li>Why Gaussians are everywhere</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Random variables, pmf and pdf</h2>
+  <img class="fig wide" src="figures/l01_pmf_pdf.png" alt="A discrete pmf bar chart beside a continuous pdf with shaded area">
+  <ul class="defs">
+    <li><span class="hl">random variable</span>, a quantity not fixed before you measure it (e.g. the count \(N\))</li>
+    <li><span class="hl">pmf</span>, the probability of each possible count (\(P(N=k)\)); \(N\) is the count you will get, \(k\) is one particular value you ask about; probabilities sum to 1</li>
+    <li><span class="hl">pdf</span>, the probability density of a continuous value (\(p(x)\)); \(P(a&lt;x&lt;b)=\int_a^b p\,dx\), total area 1</li>
+  </ul>
+</section>
+
+<section>
+  <h2>pmf versus pdf: a die and a bus</h2>
+  <div class="cols two">
+    <div class="box ex"><b class="t">pmf: roll a die</b>
+      <p>You can list every outcome: \(P(1)=P(2)=\dots=P(6)=\tfrac16\). The six probabilities add to 1. Counts of photons work the same way: 0, 1, 2, ... with a probability for each.</p></div>
+    <div class="box ex"><b class="t">pdf: wait for a bus</b>
+      <p>The bus comes at some moment in the next 10 minutes. The chance of <em>exactly</em> 4.000000 minutes is 0, but the chance of arriving between 4 and 5 minutes is the <em>area</em> under the density curve between 4 and 5 (here 10%).</p></div>
+  </div>
+  <p class="small muted">Discrete things you count have a pmf. Continuous things you measure (time, energy) have a pdf.</p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>pmf: the probability of each value</h2>
+  <div class="widget" data-widget="pmf"></div>
+  <p class="refs">See the chapter on probability distributions in Ivezić, Connolly, VanderPlas &amp; Gray, <em>Statistics, Data Mining, and Machine Learning in Astronomy</em> (Princeton Univ. Press, updated ed. 2020, ISBN 9780691197050): <a href="https://oeaw.ac.at/resources/Record/9780691197050">catalogue record</a></p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>pdf: probability is an area</h2>
+  <div class="widget" data-widget="pdf"></div>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>A zoo of common distributions</h2>
+  <div class="widget" data-widget="zoo"></div>
+  <p class="refs">Properties and formulae: see the chapter on probability distributions in Ivezić, Connolly, VanderPlas &amp; Gray, <em>Statistics, Data Mining, and Machine Learning in Astronomy</em>: <a href="https://oeaw.ac.at/resources/Record/9780691197050">catalogue record</a></p>
+</section>
+
+<section>
+  <h2>The Poisson distribution</h2>
+  <p>Expected counts in a bin of width \(\Delta t\) at rate \(r\): \(\lambda=r\,\Delta t\)</p>
+  $$P(N\,|\,\lambda)=\frac{\lambda^{N}e^{-\lambda}}{N!},\qquad N=0,1,2,\dots$$
+  <div class="box"><b class="t">Where it comes from</b>
+    Split \(\Delta t\) into \(n\) tiny slices, each with chance \(p=\lambda/n\) of one photon: a Binomial\((n,p)\).
+    Let \(n\to\infty\) with \(np=\lambda\) fixed and the Binomial becomes Poisson.</div>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Raindrops landing on one paving slab: on average 5 per second, so \(\lambda=5\). In a given second you might see 3, or 7, or 5, never the same every time. The formula says how likely each number is. It assumes drops land independently at a steady rate.</p></div>
+</section>
+
+<section>
+  <h2>Mean and variance are both \(\lambda\)</h2>
+  $$\E[N]=\sum_{N=0}^{\infty}N\,\frac{\lambda^N e^{-\lambda}}{N!}=\lambda e^{-\lambda}\sum_{N=1}^{\infty}\frac{\lambda^{N-1}}{(N-1)!}=\lambda$$
+  $$\Var[N]=\E[N^2]-\E[N]^2=\lambda\qquad\Rightarrow\qquad\sigma_N=\sqrt{\lambda}$$
+  <ul>
+    <li>The noise is not an instrument flaw: it is the photons themselves</li>
+    <li><span class="hl">Fano factor</span>, variance divided by mean (\(F=\Var/\E\)), equals 1 for Poisson; larger means extra variability beyond counting noise</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Poisson explorer</h2>
+  <div class="widget" data-widget="poisson"></div>
+</section>
+
+<section>
+  <h2>The Gaussian distribution</h2>
+  $$p(x)=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\!\Big[-\frac{(x-\mu)^2}{2\sigma^2}\Big],\qquad z=\frac{x-\mu}{\sigma}$$
+  <img class="fig wide" style="max-height:250px" src="figures/l01_gauss.png" alt="Gaussian with shaded one, two and three sigma regions">
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Measure a table's length with a ruler many times. Readings cluster around the true length. A reading \(3\sigma\) away is so rare that "\(3\sigma\)" is the usual bar for a detection. Try it on the next slide.</p></div>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Measure a table with a ruler</h2>
+  <div class="widget" data-widget="ruler"></div>
+</section>
+
+<section>
+  <h2>Why Gaussians are everywhere: the central limit theorem</h2>
+  <p>Add \(n\) independent numbers, each with mean \(\mu\) and variance \(\sigma^2\): the sum has mean \(n\mu\), variance \(n\sigma^2\) and, for large \(n\), a <span class="hl">Gaussian</span> shape, whatever the original shape.</p>
+  <img class="fig wide" style="max-height:200px" src="figures/l01_clt.png" alt="Histograms of sums of uniform numbers for n = 1, 2, 5 and 30">
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>One die is flat: 1 to 6 equally likely. Add ten dice: totals near 35 are common, totals of 10 or 60 almost never happen. Many small random pieces added together make a bell.</p></div>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Central limit theorem</h2>
+  <div class="widget" data-widget="clt"></div>
+</section>
+
+<section class="part">
+  <div class="kicker">Part D</div>
+  <h2>Uncertainty</h2>
+  <ol class="defs">
+    <li>Uncertainty, signal, noise and S/N</li>
+    <li>1σ, 2σ, 3σ: confidence is not tightness</li>
+    <li>Relative error shrinks as 1/√N</li>
+    <li>Subtracting the background, and where √N fails</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Words you need: uncertainty, signal, noise, S/N</h2>
+  <ul class="defs">
+    <li><span class="hl">uncertainty</span> (\(\sigma\)), how far a measured number typically is from the true value, quoted as a standard deviation (<em>standard uncertainty</em>)</li>
+    <li><span class="hl">relative error</span> (\(\sigma_N/N\)), the uncertainty as a fraction of the value itself: 0.1 means 10%</li>
+    <li><span class="hl">signal</span> (\(S\)), the counts that come from the burst you want to study</li>
+    <li><span class="hl">background</span> (\(B\)), the counts that come from everything else in the detector</li>
+    <li><span class="hl">noise</span>, the random scatter of the counts, measured by their uncertainty (\(\sigma\))</li>
+    <li><span class="hl">signal-to-noise ratio</span> (S/N), the signal divided by its noise (\(S/\sigma_S\)). S/N = 3 means the signal is 3\(\sigma\) above zero (pictures in Part E)</li>
+  </ul>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>A radio station is the signal, the hiss between stations is the background and its crackle is the noise. A strong station (high S/N) is clear; a weak one (low S/N) is lost in the crackle.</p></div>
+  <p class="refs">Uncertainty, standard uncertainty and relative standard uncertainty (§5.1.6): JCGM 100:2008, <em>Guide to the expression of uncertainty in measurement</em>, <a href="https://doi.org/10.59161/JCGM100-2008E">doi:10.59161/JCGM100-2008E</a> &nbsp;·&nbsp;
+  Significance of a gamma-ray detection above background: Li &amp; Ma (1983), ApJ 272, 317: <a href="https://doi.org/10.1086/161295">doi:10.1086/161295</a></p>
+</section>
+
+<section>
+  <h2>Confidence is not tightness</h2>
+  <ul class="defs">
+    <li><b>Tight constraint</b>: a narrow range, such as 120 ± 2 cm.</li>
+    <li><b>Confidence level</b>: how often a range of this kind contains the true value.</li>
+    <li>A wider range gives higher confidence; a narrower range gives lower confidence.</li>
+  </ul>
+  <table>
+    <tr><th>Interval</th><th>Width</th><th>Contains the true value</th><th>Wrong about</th></tr>
+    <tr><td>68% (±1σ)</td><td>narrowest</td><td>68.3% of the time</td><td>1 time in 3</td></tr>
+    <tr><td>95% (±2σ)</td><td>wider</td><td>95.4% of the time</td><td>1 time in 22</td></tr>
+    <tr><td>99.7% (±3σ)</td><td>widest</td><td>99.7% of the time</td><td>1 time in 370</td></tr>
+  </table>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Guess a friend's age. "Between 29 and 31" is tight but often wrong. "Between 20 and 40" is loose but almost always right. "Between 0 and 120" is always right and tells you nothing.</p></div>
+  <p class="cap">A 99% interval is not a tighter constraint than a 68% one. It is a more cautious statement about the same measurement. When comparing results, quote the same level for both.</p>
+</section>
+
+<section>
+  <h2>Relative error shrinks as \(1/\sqrt N\)</h2>
+  <ol class="defs">
+    <li>Counts (\(N\)): how many photons you detected, for example \(N=100\).</li>
+    <li>Uncertainty (\(\sqrt N\)): the typical scatter of a count. \(N=100\) gives \(\pm10\); \(N=10{,}000\) gives \(\pm100\).</li>
+    <li>Relative error: uncertainty divided by the value, \(\sqrt N/N=1/\sqrt N\).</li>
+  </ol>
+  <table>
+    <tr><th>Counts \(N\)</th><th>Uncertainty \(\sqrt N\)</th><th>Relative error \(1/\sqrt N\)</th></tr>
+    <tr><td>100</td><td>\(\pm10\)</td><td>10%</td></tr>
+    <tr><td>10,000</td><td>\(\pm100\)</td><td>1%</td></tr>
+    <tr><td>1,000,000</td><td>\(\pm1{,}000\)</td><td>0.1%</td></tr>
+  </table>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>100 coin flips give about 50 heads \(\pm5\) (10% scatter). 10,000 flips give about 5,000 \(\pm50\) (1%). 100 times more flips, 10 times smaller relative error. To halve it you need four times the counts.</p></div>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Average many exposures: noise falls as \(1/\sqrt N\)</h2>
+  <div class="widget" data-widget="stackrel"></div>
+  <p class="cap">A frame is one photo (exposure) from the telescope. Simulated: three stars plus random noise; the circled target is the faintest. Averaging \(N\) photos is like looking \(N\) times longer.</p>
+</section>
+
+<section>
+  <h2>Subtracting the background</h2>
+  <ol class="defs">
+    <li>Two measurements, same exposure time: \(N_{on}\) = counts while looking at the burst (source + background); \(N_{off}\) = counts while looking at empty sky (background only).</li>
+    <li>Estimate the source: \(\hat S = N_{on}-N_{off}\). The hat means "estimated from data", not the true \(S\).</li>
+    <li>Each count is random with scatter \(\sqrt{\text{counts}}\). Example: \(N_{on}=130\) (scatter 11.4), \(N_{off}=100\) (scatter 10).</li>
+    <li>Scatters do not cancel. Their squares (variances) add: \(\sigma_S=\sqrt{130+100}\approx15\).</li>
+  </ol>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Weigh a truck empty: \(5000\pm30\) kg. Weigh it loaded: \(8000\pm30\) kg. The cargo is 3000 kg, but its uncertainty is \(\sqrt{30^2+30^2}\approx42\) kg, <em>larger</em> than either weighing. Subtracting removes the average background, never its noise.</p></div>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Subtract the background, 5000 times</h2>
+  <div class="widget" data-widget="netcounts"></div>
+</section>
+
+<section>
+  <h2>Where \(\sqrt N\) errors fail</h2>
+  <ul>
+    <li>The Gaussian approximation needs roughly \(N\gtrsim 20\) per bin</li>
+    <li>At \(N=0\) the quoted error \(\sqrt0=0\), which is plainly wrong</li>
+    <li>Least-squares (\(\chi^2\)) fitting with these errors is biased for low counts</li>
+  </ul>
+  <div class="box"><b class="t">Fix</b>
+    Use the Poisson distribution itself as a likelihood: \(\ln\mathcal L(\lambda\,|\,N)=N\ln\lambda-\lambda-\ln N!\) &nbsp;(Lecture 2)</div>
+  <p class="refs">
+    Cash (1979), ApJ 228, 939: <a href="https://doi.org/10.1086/156922">doi:10.1086/156922</a> &nbsp;·&nbsp;
+    Gehrels (1986), ApJ 303, 336: <a href="https://doi.org/10.1086/164079">doi:10.1086/164079</a> &nbsp;·&nbsp;
+    Hogg, Bovy &amp; Lang, <em>Data analysis recipes: Fitting a model to data</em>: <a href="https://arxiv.org/abs/1008.4686">arXiv:1008.4686</a></p>
+</section>
+
+<section class="part">
+  <div class="kicker">Part E</div>
+  <h2>Signal and noise</h2>
+  <ol class="defs">
+    <li>What S/N = 3 means</li>
+    <li>A signal hidden in noise: 1D light curve</li>
+    <li>A signal hidden in noise: 2D image</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>What does S/N = 3 mean?</h2>
+  <div class="widget" data-widget="snr"></div>
+  <p class="refs">Significance of a gamma-ray detection above background: Li &amp; Ma (1983), ApJ 272, 317: <a href="https://doi.org/10.1086/161295">doi:10.1086/161295</a></p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Signal plus noise (simulated)</h2>
+  <div class="widget" data-widget="sigsnr"></div>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Signal hidden in noise: a telescope image</h2>
+  <div class="widget" data-widget="sig2d"></div>
+  <p class="cap">S = peak height. Galaxy image: supplied by the course author (credit to be confirmed).</p>
+</section>
+
+<section class="part">
+  <div class="kicker">Part F</div>
+  <h2>From data to light curves</h2>
+  <ol class="defs">
+    <li>Binning: bin width versus time resolution, and how to choose it</li>
+    <li>Rebinning</li>
+    <li>Code: events to counts to rate</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Binning: signal versus time resolution</h2>
+  <ul class="defs">
+    <li>Bin: a short time slice in which you count photons. Bin width (\(\Delta t\)): how long the slice is.</li>
+    <li>Rate in a bin: \(\hat r=N/\Delta t\), uncertainty \(\sqrt N/\Delta t\) (\(N\) = counts in the bin).</li>
+  </ul>
+  <div class="widget" data-widget="binning"></div>
+</section>
+
+<section class="dense">
+  <h2>How to decide the bin width</h2>
+  <ol class="defs">
+    <li>Start from your question: what is the shortest feature you must see (a pulse, a rise)? Use bins several times narrower than it.</li>
+    <li>Check the counts per bin: the relative error is \(1/\sqrt N\), so 100 counts gives 10% and 25 counts gives 20%. Choose the error you can accept.</li>
+    <li>Pick the <span class="hl">widest bin that still resolves the feature</span>: it has the least noise.</li>
+    <li>Rules of thumb for \(n\) events: Freedman&ndash;Diaconis \(2\,\mathrm{IQR}\,n^{-1/3}\) (IQR: spread of the middle half), Scott \(3.49\,\sigma\,n^{-1/3}\). Both assume a smooth shape; a GRB is not, so Lecture 3 lets the data choose (Bayesian Blocks).</li>
+  </ol>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Photographing a hummingbird: a fast shutter freezes the wing but the picture is grainy; a slow one is smooth but blurred. Bin width is your shutter time.</p></div>
+  <p class="refs">Scott (1979), Biometrika 66, 605: <a href="https://doi.org/10.1093/biomet/66.3.605">doi:10.1093/biomet/66.3.605</a> &middot; Freedman &amp; Diaconis (1981), Z. Wahrsch. verw. Gebiete 57, 453: <a href="https://doi.org/10.1007/BF01025868">doi:10.1007/BF01025868</a> &middot; Scargle et al. (2013), ApJ 764, 167: <a href="https://arxiv.org/abs/1207.5578">arXiv:1207.5578</a></p>
+</section>
+
+
+
+<section>
+  <h2>Rebinning is exact</h2>
+  <p>If \(N_1\sim\mathrm{Pois}(\lambda_1)\) and \(N_2\sim\mathrm{Pois}(\lambda_2)\) are independent, then</p>
+  $$N_1+N_2\;\sim\;\mathrm{Pois}(\lambda_1+\lambda_2)$$
+  <ul>
+    <li>Merging bins gives a valid Poisson variable: rebinning breaks no statistics</li>
+    <li>Bin width is a modelling choice, not a correctness question</li>
+    <li>Lecture 3: let the <em>data</em> choose the bins (Bayesian Blocks)</li>
+  </ul>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>Rain pings from 10:00 to 10:01: 18. From 10:01 to 10:02: 22. For the two minutes together: 40, and that 40 is again an ordinary Poisson count. Merging windows never spoils the statistics.</p></div>
+</section>
+
+<section>
+  <h2>Code: events to counts to rate</h2>
+<pre><code><span class="k">import</span> numpy <span class="k">as</span> np
+rng = np.random.default_rng(42)
+
+gaps = rng.exponential(1/20, size=600)      <span class="c"># waiting times, rate 20/s</span>
+t    = np.cumsum(gaps); t = t[t &lt; 10]       <span class="c"># event times in 0..10 s</span>
+
+edges = np.arange(0, 11, 1.0)               <span class="c"># bin edges</span>
+N, _  = np.histogram(t, bins=edges)         <span class="c"># counts per bin</span>
+rate  = N / 1.0                             <span class="c"># counts per second</span>
+err   = np.sqrt(N) / 1.0                    <span class="c"># Poisson error (N &gt;~ 20)</span></code></pre>
+  <p class="muted small">Notebook: <code>notebooks/Lecture_01_Data_and_Distributions.ipynb</code></p>
+</section>
+
+<section>
+  <h2>Lecture 1 takeaways</h2>
+  <ul>
+    <li>Events → bins → counts → rate; the count is a random variable</li>
+    <li>Mean, variance, standard deviation describe scatter; standard error describes the mean</li>
+    <li>Photon counts are Poisson: \(\E[N]=\Var[N]=\lambda\), fractional noise \(1/\sqrt N\)</li>
+    <li>Large counts look Gaussian (central limit theorem); the \(\pm n\sigma\) rule gives probabilities</li>
+    <li>Errors from independent sources add in quadrature, including background subtraction</li>
+    <li>\(\sqrt N\) errors fail at low counts → Lecture 2: likelihood and Bayes</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ END LECTURE 1 ═══════════════ -->
+
+<!-- ═══════════════ LECTURE 2 ═══════════════ -->
+
+<section class="title-slide" data-lecture="2">
+  <div class="kicker">Lecture 2</div>
+  <h1>Likelihood and Bayes</h1>
+  <div class="sub">From counts to a best guess, and how to say how sure we are</div>
+</section>
+
+<section class="part">
+  <div class="kicker">Part A</div>
+  <h2>Likelihood: scoring a guess</h2>
+  <ol class="defs">
+    <li>Parameter and model</li>
+    <li>Likelihood</li>
+    <li>Best guess: maximum likelihood</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Statistics runs backwards</h2>
+  <ul>
+    <li><span class="hl">Probability</span> goes forwards: the rate is known, so predict the counts (Lecture 1)</li>
+    <li><span class="hl">Inference</span> goes backwards: the counts are known, so learn the rate</li>
+    <li><span class="hl">parameter</span>, a number in our description that we want to learn (the rate \(\lambda\))</li>
+    <li><span class="hl">model</span>, the rule that gives the probability of any data for each value of the parameter (here: counts are Poisson with rate \(\lambda\))</li>
+  </ul>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>You stand at a bus stop for one hour and see 3 buses. Forwards: "buses come 3 per hour, so I expect about 3." Backwards: "I saw 3, so what is the real timetable rate?" The backwards question is the one a GRB scientist asks about every lightcurve.</p></div>
+  <p class="refs">Generative model (the rule that gives the data for given parameters) as the starting point of any fit: Hogg, Bovy &amp; Lang (2010), <em>Data analysis recipes: fitting a model to data</em>, <a href="https://arxiv.org/abs/1008.4686">arXiv:1008.4686</a></p>
+</section>
+
+<section>
+  <h2>Likelihood</h2>
+  <ul>
+    <li><span class="hl">likelihood</span> (\(L(\lambda)\)): the probability of the data we actually saw, worked out for each guessed value of the parameter</li>
+    <li>Data are fixed (we saw \(N\) counts); the guess \(\lambda\) is what we change</li>
+    <li>For \(N\) counts in 1 s: \(L(\lambda)=\dfrac{\lambda^{N}e^{-\lambda}}{N!}\) (the Poisson formula from Lecture 1)</li>
+    <li>A likelihood is <b>not</b> the probability of the parameter, and its area need not be 1</li>
+  </ul>
+  <table>
+    <tr><th>Guessed rate</th><th>Probability of seeing exactly 3 buses</th></tr>
+    <tr><td>\(\lambda=1\) per hour</td><td>\(L=0.061\)</td></tr>
+    <tr><td>\(\lambda=3\) per hour</td><td>\(L=0.224\) (best of the three)</td></tr>
+    <tr><td>\(\lambda=10\) per hour</td><td>\(L=0.0076\)</td></tr>
+  </table>
+  <p class="refs">Likelihood = probability of the data viewed as a function of the hypothesis/parameters: Particle Data Group, <em>Statistics</em> review (Cowan &amp; Lista, 2025), §40.1: <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf">pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf</a></p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Likelihood of a rate</h2>
+  <div class="widget" data-widget="like"></div>
+</section>
+
+<section>
+  <h2>Best guess: maximum likelihood</h2>
+  <ul>
+    <li><span class="hl">maximum likelihood estimate</span> (\(\hat\lambda\)): the guess with the highest likelihood, the top of the peak</li>
+    <li>Work with \(\ln L\) (the <span class="hl">log-likelihood</span>): many data multiply their probabilities, and logarithms turn products into sums; the peak stays at the same place</li>
+    <li>Poisson, counts \(x_1,\dots,x_n\) with sum \(S\): \(\ln L=S\ln\lambda-n\lambda+\text{const}\)</li>
+    <li>Peak: \(\dfrac{d\ln L}{d\lambda}=\dfrac{S}{\lambda}-n=0\;\Rightarrow\;\hat\lambda=S/n\), the mean count</li>
+    <li>Width of the peak = uncertainty: where \(\ln L\) has fallen by \(\tfrac12\) gives an approximate 68% (1\(\sigma\)) interval</li>
+  </ul>
+  <p class="small">Example, one measurement \(N=3\): \(\hat\lambda=3\), likelihood interval \([1.58,\,5.08]\), while \(N\pm\sqrt N\) gives \([1.27,\,4.73]\). The likelihood interval is lopsided, as the Poisson curve is.</p>
+  <p class="refs">Maximum-likelihood estimators and likelihood-based confidence regions: Particle Data Group, <em>Statistics</em> (2025), §40.2 and §40.4.2.3: <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf">pdg.lbl.gov</a> &nbsp;·&nbsp; the numbers 1.58 and 5.08 for \(x=3\) also appear in <a href="https://arxiv.org/abs/2010.00356">arXiv:2010.00356</a>, Fig. 1</p>
+</section>
+
+<section class="part">
+  <div class="kicker">Part B</div>
+  <h2>Bayes: adding what we knew before</h2>
+  <ol class="defs">
+    <li>Prior, likelihood, posterior</li>
+    <li>The posterior for a Poisson rate</li>
+    <li>Prior against data</li>
+  </ol>
+</section>
+
+<section class="dense">
+  <h2>Bayes' theorem in words</h2>
+  <ul>
+    <li><span class="hl">prior</span> (\(\pi(\lambda)\)): how plausible each value of the parameter was before the new data</li>
+    <li><span class="hl">posterior</span> (\(p(\lambda\,|\,\text{data})\)): how plausible each value is after the data</li>
+    <li>The data enter only through the likelihood</li>
+  </ul>
+  $$p(\lambda\,|\,\text{data})=\frac{L(\lambda)\,\pi(\lambda)}{\int L(\lambda')\,\pi(\lambda')\,d\lambda'}\qquad\text{posterior}\;\propto\;\text{likelihood}\times\text{prior}$$
+  <p class="small">The bottom is just a number that makes the posterior's area equal to 1.</p>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>A smoke alarm beeps while you cook. The beep is almost certain if there is a fire (high likelihood), but burnt toast is far more common than fires (the prior), so the posterior says "probably toast". In a lightcurve, a spike is likewise more likely a noise fluctuation than a burst unless it is strong enough to beat that prior.</p></div>
+  <p class="refs">Bayes' theorem for hypotheses/parameters (Eq. 40.1): Particle Data Group, <em>Statistics</em> (2025), §40.1: <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf">pdg.lbl.gov</a> &nbsp;·&nbsp; book-length tutorial: Sivia &amp; Skilling, <em>Data Analysis: A Bayesian Tutorial</em>, 2nd ed., OUP 2006, ISBN 9780198568322</p>
+</section>
+
+<section>
+  <h2>Where the posterior comes from</h2>
+  <ul>
+    <li>Likelihood for \(N\) counts in \(T\) seconds: \(L(\lambda)\propto\lambda^{N}e^{-\lambda T}\)</li>
+    <li>Prior: the <span class="hl">gamma distribution</span>, a family of curves for positive numbers set by two numbers (\(\alpha,\beta\)): \(\pi(\lambda)\propto\lambda^{\alpha-1}e^{-\beta\lambda}\)</li>
+    <li>Multiply: \(p(\lambda\,|\,\text{data})\propto\lambda^{\alpha+N-1}e^{-(\beta+T)\lambda}\), again a gamma curve</li>
+  </ul>
+  $$\text{posterior}=\text{Gamma}(\alpha+N,\ \beta+T),\qquad \text{mean}=\frac{\alpha+N}{\beta+T}$$
+  <ul>
+    <li>Read the prior as <b>earlier data</b>: \(\alpha\) counts seen in \(\beta\) seconds</li>
+    <li><span class="hl">flat prior</span> (no preference, \(\alpha=1,\beta=0\)): posterior = Gamma\((N+1,\,T)\), the same shape as the likelihood</li>
+  </ul>
+  <p class="small">Check: no earlier data and \(N=3,\ T=1\) gives mean \(4\) and most probable value \(3\), the maximum-likelihood guess.</p>
+  <p class="refs">The algebra above is the whole derivation (multiply the two power-times-exponential forms). Gamma distribution as used in analysis: Ivezić et al., <em>Statistics, Data Mining, and Machine Learning in Astronomy</em>, <a href="https://oeaw.ac.at/resources/Record/9780691197050">catalogue record</a></p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Prior × likelihood = posterior</h2>
+  <div class="widget" data-widget="bayes"></div>
+</section>
+
+<section>
+  <h2>What to notice</h2>
+  <ol>
+    <li>Prior flat: the posterior is the likelihood curve; nothing is added</li>
+    <li>Few counts (try \(N=3,\ T=1\)) and a strong prior: the posterior sits between the prior and the data</li>
+    <li>More data (raise \(N\) and \(T\) together, keeping \(N/T\) fixed): the posterior narrows and moves to the data; the prior is forgotten</li>
+    <li>A wider interval always means more confidence: switch 1\(\sigma\) to 3\(\sigma\) and watch the shaded region grow</li>
+  </ol>
+  <div class="box warn"><b class="t">Good practice</b>
+    <p>State the prior you used and check that your conclusion survives a different reasonable prior. With plenty of data it will; with few counts it may not.</p></div>
+  <p class="refs">Discussion of "non-informative" priors and common misunderstandings: Cousins, <em>Lectures on Statistics in Theory</em>, <a href="https://arxiv.org/abs/1807.05996">arXiv:1807.05996</a></p>
+</section>
+
+<section class="part">
+  <div class="kicker">Part C</div>
+  <h2>Two kinds of interval</h2>
+  <ol class="defs">
+    <li>Credible and confidence intervals</li>
+    <li>Confidence as a long-run hit rate</li>
+    <li>Same data, different answers</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Credible versus confidence</h2>
+  <table>
+    <tr><th></th><th>Credible interval (Bayes)</th><th>Confidence interval (frequentist)</th></tr>
+    <tr><td>Built from</td><td>the posterior (prior × likelihood)</td><td>a recipe applied to the data (for example the likelihood cut-off)</td></tr>
+    <tr><td>What the number means</td><td>given these data, the parameter lies inside with probability 68%</td><td>if we repeated the experiment many times, 68% of such intervals would contain the true value</td></tr>
+    <tr><td>What is random</td><td>the parameter (our belief about it)</td><td>the interval (it changes with each data set)</td></tr>
+    <tr><td>Needs a prior</td><td>yes</td><td>no</td></tr>
+  </table>
+  <ul>
+    <li>Confidence level is <b>not</b> "the probability the truth is in this interval"</li>
+    <li>Higher level means a <b>wider</b> interval (Lecture 1)</li>
+  </ul>
+  <p class="refs">Definitions: Particle Data Group, <em>Statistics</em> (2025), §40.4.1 (Bayesian credible intervals) and §40.4.2 (frequentist confidence intervals): <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf">pdg.lbl.gov</a> &nbsp;·&nbsp; common misreadings: <a href="https://arxiv.org/abs/1807.05996">arXiv:1807.05996</a></p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Confidence is a long-run hit rate</h2>
+  <div class="widget" data-widget="cover"></div>
+</section>
+
+<section>
+  <h2>Same data, different answers</h2>
+  <p>One measurement of \(N=3\) counts in 1 s, 68% intervals:</p>
+  <table>
+    <tr><th>Method</th><th>Interval</th><th>Note</th></tr>
+    <tr><td>\(N\pm\sqrt N\)</td><td>1.27 to 4.73</td><td>symmetric; covers the truth too rarely at low rates</td></tr>
+    <tr><td>Likelihood, ln L down by ½</td><td>1.58 to 5.08</td><td>lopsided, follows the Poisson curve</td></tr>
+    <tr><td>Bayesian, flat prior, central 68%</td><td>2.09 to 5.92</td><td>Gamma(4, 1); posterior mean 4</td></tr>
+  </table>
+  <ul>
+    <li>Many counts: all three agree. Few counts: they differ, so say which one you quote</li>
+    <li>The Bayesian interval moves with the prior; the others do not</li>
+    <li>GRB fits mostly use Bayesian intervals (Lectures 8–10)</li>
+  </ul>
+  <p class="small">Bayesian numbers: the 15.9% and 84.1% points of Gamma(4, 1), computed with SciPy.</p>
+</section>
+
+<section>
+  <h2>Lecture 2 takeaways</h2>
+  <ul>
+    <li>Likelihood scores each guessed parameter by the probability of the data actually seen</li>
+    <li>The best guess is the peak of the likelihood; for Poisson it is the mean count</li>
+    <li>The width of the peak (ln L down by ½) gives an approximate 1\(\sigma\) interval</li>
+    <li>Bayes: posterior \(\propto\) likelihood \(\times\) prior; for a Poisson rate with a gamma prior it is Gamma\((\alpha+N,\ \beta+T)\)</li>
+    <li>Credible interval = probability about the parameter; confidence interval = long-run hit rate of a recipe</li>
+    <li>Higher confidence means a wider interval, never a tighter one</li>
+    <li>Next, Lecture 3: what Fermi GBM data look like and how to make lightcurves</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ END LECTURE 2 ═══════════════ -->
+
+<!-- ═══════════════ LECTURE 3 ═══════════════ -->
+
+<section class="title-slide" data-lecture="3">
+  <div class="kicker">Lecture 3</div>
+  <h1>GBM data and light curves</h1>
+  <div class="sub">From a list of photons to a light curve, Bayesian Blocks and \(T_{90}\)</div>
+</section>
+
+<section class="part">
+  <div class="kicker">Part A</div>
+  <h2>Fermi GBM and its data</h2>
+  <ol class="defs">
+    <li>What GBM is</li>
+    <li>Three data types: TTE, CTIME, CSPEC</li>
+    <li>The files for one burst</li>
+  </ol>
+</section>
+
+<section>
+  <h2>The Fermi Gamma-ray Burst Monitor</h2>
+  <ul>
+    <li><span class="hl">scintillator</span>: a crystal that gives a flash of light when a gamma ray deposits energy in it; the flash size tells the energy</li>
+    <li>GBM: <b>12 NaI</b> detectors (8 keV to 1 MeV) and <b>2 BGO</b> detectors (about 200 keV to 40 MeV), watching the whole sky not blocked by the Earth</li>
+    <li><span class="hl">trigger</span>: the on-board decision that the count rate has jumped above background; its time is the <span class="hl">trigger time</span> (\(T_0\)), and all burst times are measured from it</li>
+    <li>About 250 GRB triggers per year; threshold about 0.7 photons cm\(^{-2}\) s\(^{-1}\) (50–300 keV, 1 s peak)</li>
+  </ul>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>A security camera that records all the time but marks the moment the motion sensor fires. \(T_0\) is that mark; we look at what happened before and after it.</p></div>
+  <p class="refs">All numbers: Meegan et al. (2009), ApJ 702, 791, <a href="https://doi.org/10.1088/0004-637X/702/1/791">doi:10.1088/0004-637X/702/1/791</a> (abstract; §2.1 NaI, §2.2 BGO) · <a href="https://arxiv.org/abs/0908.0450">arXiv:0908.0450</a></p>
+</section>
+
+<section class="dense">
+  <h2>Three data types</h2>
+  <p class="small"><span class="hl">energy channel</span>: one of the ranges into which each flash is sorted by size (a measured energy, not yet the true photon energy; Lecture 6).</p>
+  <table>
+    <tr><th>Type</th><th>What it stores</th><th>Energy channels</th><th>Time resolution</th></tr>
+    <tr><td><b>TTE</b> (time-tagged)</td><td>every count: time, channel, detector</td><td>128</td><td>2 µs</td></tr>
+    <tr><td><b>CTIME</b></td><td>counts already binned</td><td>8</td><td>0.256 s (64 ms after trigger)</td></tr>
+    <tr><td><b>CSPEC</b></td><td>counts already binned</td><td>128</td><td>4.096 s (1.024 s after trigger)</td></tr>
+  </table>
+  <p class="small">Since November 2012 TTE is recorded continuously. This lecture uses TTE, so we choose the bins ourselves.</p>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>TTE is a shop's receipt roll (every sale with its time); CTIME and CSPEC are hourly sales summaries by 8 or 128 product types.</p></div>
+  <p class="refs">Paciesas et al. (2012), ApJS 199, 18, <a href="https://doi.org/10.1088/0067-0049/199/1/18">doi:10.1088/0067-0049/199/1/18</a> · Meegan et al. (2009), §3.4 · continuous TTE: <a href="https://fermi.gsfc.nasa.gov/ssc/data/access/gbm/gbm_data_products.html">FSSC GBM data products</a></p>
+</section>
+
+<section>
+  <h2>The files for one burst</h2>
+  <ul>
+    <li>Every trigger has a name <code>bnYYMMDDfff</code>: date, then the <b>fraction of the day</b> (bn090131090 = 31 Jan 2009, 0.090 of the day)</li>
+    <li>One TTE file per detector: <code>glg_tte_n9_bn090131090_v01.fit</code>; detectors <code>n0</code>…<code>n9</code>, <code>na</code>, <code>nb</code> (NaI 10, 11), <code>b0</code>, <code>b1</code> (BGO)</li>
+    <li>Use the detectors that faced the burst; the GBM catalog lists them (<code>bcat_detector_mask</code>). For bn090131090: n0, n6, n9, na</li>
+    <li>Files are public at the <span class="hl">HEASARC</span> archive; the <span class="hl">Fermi Gamma-ray Data Tools</span> (gdt-fermi) download and read them in Python</li>
+  </ul>
+  <p class="small">Our running example in this lecture is real: bn090131090, chosen because it is bright, long and has more than one pulse.</p>
+  <p class="refs">Naming and detector mask: <a href="https://heasarc.gsfc.nasa.gov/W3Browse/all/fermigbrst.html">HEASARC Fermi GBM Burst Catalog (fermigbrst) field descriptions</a> · tools: Goldstein, Cleveland &amp; Kocevski (2023), <a href="https://github.com/USRA-STI/gdt-fermi">gdt-fermi</a> · catalog: von Kienlin et al. (2020), <a href="https://doi.org/10.3847/1538-4357/ab7a18">doi:10.3847/1538-4357/ab7a18</a></p>
+</section>
+
+<section class="part">
+  <div class="kicker">Part B</div>
+  <h2>From events to a light curve</h2>
+  <ol class="defs">
+    <li>The five steps</li>
+    <li>A real GBM light curve</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Making a light curve</h2>
+  <ul>
+    <li><span class="hl">light curve</span>: count rate (counts per second) against time</li>
+    <li><span class="hl">background</span>: counts the detector records that do not come from the burst</li>
+  </ul>
+  <ol>
+    <li>Choose the detectors that saw the burst (the catalog list)</li>
+    <li>Choose an energy range: <b>50–300 keV</b> is the standard band for GBM durations</li>
+    <li>Bin the event times (Lecture 1, Part F) and sum the detectors</li>
+    <li>Pick <b>background windows</b> before and after the burst, where there is no burst emission</li>
+    <li>Fit a smooth curve (here a straight line) through the background windows and subtract it under the burst (more in Lecture 4)</li>
+  </ol>
+  <p class="refs">50–300 keV as the band where GRBs release most of their energy in GBM: von Kienlin et al. (2020), <a href="https://doi.org/10.3847/1538-4357/ab7a18">doi:10.3847/1538-4357/ab7a18</a> · background windows of each burst: <a href="https://heasarc.gsfc.nasa.gov/W3Browse/all/fermigbrst.html">HEASARC fermigbrst</a></p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>A real GBM light curve</h2>
+  <div class="widget" data-widget="gbmlc"></div>
+</section>
+
+<section class="part">
+  <div class="kicker">Part C</div>
+  <h2>Bayesian Blocks</h2>
+  <ol class="defs">
+    <li>The idea: blocks of constant rate</li>
+    <li>How the best blocks are found</li>
+    <li>Using it well</li>
+  </ol>
+</section>
+
+<section class="dense">
+  <h2>Bayesian Blocks: the idea</h2>
+  <ul>
+    <li><span class="hl">block</span>: a stretch of time where the rate is treated as constant</li>
+    <li><span class="hl">change point</span>: a block edge, a time where the data say the rate changed</li>
+    <li>It chooses the <b>number and positions</b> of blocks itself: wide where little happens, narrow where the burst varies</li>
+    <li>Score of one block with \(N_k\) counts in a time \(T_k\) (event data): \(\;N_k\ln(N_k/T_k)\)</li>
+    <li>Each new block costs a penalty, <span class="hl">ncp_prior</span>, set by the <span class="hl">false-alarm probability</span> \(p_0\) (the chance of accepting a change point that is only noise):
+      $$\text{ncp\_prior}=4-\ln\!\big(73.53\,p_0\,N^{-0.478}\big)$$</li>
+  </ul>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>A traffic counter that reports "quiet until 7:40, busy until 9:10, quiet again" instead of every minute, adding a period only when the change is clear.</p></div>
+  <p class="refs">Scargle et al. (2013), ApJ 764, 167, <a href="https://doi.org/10.1088/0004-637X/764/2/167">doi:10.1088/0004-637X/764/2/167</a>, <a href="https://arxiv.org/abs/1207.5578">arXiv:1207.5578</a> (Eq. 19, Eq. 21) · the "ln" missing from the printed Eq. 21: Scargle et al., <a href="https://arxiv.org/abs/1304.2818">arXiv:1304.2818</a> · same formulas in <a href="https://docs.astropy.org/en/stable/api/astropy.stats.bayesian_blocks.html">astropy.stats.bayesian_blocks</a></p>
+</section>
+
+<section>
+  <h2>How the best blocks are found</h2>
+  <p>The data are split into small <span class="hl">cells</span> (one per event, or one per fine bin). Then, <span class="hl">dynamic programming</span> (solving a big problem by reusing the answers to smaller ones):</p>
+  <ol>
+    <li>Go through the cells from left to right</li>
+    <li>For cell \(r\), try every possible start \(i\) of the <b>last</b> block: score = best score up to cell \(i-1\) + score of block \(i..r\) − ncp_prior</li>
+    <li>Keep the best start and its score for cell \(r\)</li>
+    <li>At the end, follow the stored starts backwards: these are the change points</li>
+  </ol>
+  <ul>
+    <li>Gives the exact best partition, in work proportional to \(N^2\)</li>
+    <li>Check: our JavaScript version gives the same 33 blocks as astropy on the real burst (64 ms cells, \(p_0=0.01\))</li>
+  </ul>
+  <p class="refs">Algorithm: Scargle et al. (2013), <a href="https://arxiv.org/abs/1207.5578">arXiv:1207.5578</a> · comparison run with astropy 8.0.3 (this course, notebook for Lecture 3)</p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Bayesian Blocks on a real burst</h2>
+  <div class="widget" data-widget="bblocks"></div>
+</section>
+
+<section>
+  <h2>Using Bayesian Blocks well</h2>
+  <ul>
+    <li>For event data, \(p_0\) is only roughly the real false-alarm rate. If it matters (for example deciding whether a burst is real), calibrate the penalty by running the method on simulated data with no signal</li>
+    <li>Blocks describe <b>where the rate changes</b>; they are not a physical model of pulses</li>
+    <li>On TTE you can use every event as a cell, or fine bins (64 ms) to save time; for our burst both give almost the same edges</li>
+    <li>Blocks are also used to pick out separate pulses in a burst</li>
+  </ul>
+  <p class="refs">Calibration warning: <a href="https://docs.astropy.org/en/stable/api/astropy.stats.Events.html">astropy.stats.Events</a> documentation · pulse identification with Bayesian Blocks: Norris, Scargle &amp; Bonnell (2001), <a href="https://arxiv.org/abs/astro-ph/0105052">arXiv:astro-ph/0105052</a></p>
+</section>
+
+<section class="part">
+  <div class="kicker">Part D</div>
+  <h2>\(T_{90}\): how long is a burst?</h2>
+  <ol class="defs">
+    <li>Definition and recipe</li>
+    <li>Our number versus the GBM catalog</li>
+    <li>Short and long bursts</li>
+  </ol>
+</section>
+
+<section>
+  <h2>\(T_{90}\) and \(T_{50}\)</h2>
+  <ul>
+    <li><span class="hl">\(T_{90}\)</span>: the time over which the burst's background-subtracted counts grow from <b>5% to 95%</b> of their total</li>
+    <li><span class="hl">\(T_{50}\)</span>: the same from 25% to 75%</li>
+  </ul>
+  <ol>
+    <li>Subtract the background from the light curve</li>
+    <li>Add up the net counts from the start: this <span class="hl">cumulative</span> curve rises during the burst, then goes flat at the total</li>
+    <li>Read the times where the curve crosses 5% and 95% of the total: \(T_{90}=t_{95}-t_{5}\)</li>
+  </ol>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>A marathon: the time from 5% to 95% of runners finishing. The first and last few runners do not stretch it.</p></div>
+  <p class="refs">Definition: Kouveliotou et al. (1993), ApJ 413, L101, <a href="https://doi.org/10.1086/186969">doi:10.1086/186969</a> · method and systematics: Koshut et al. (1996), ApJ 463, 570, <a href="https://doi.org/10.1086/177272">doi:10.1086/177272</a></p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Measure \(T_{90}\)</h2>
+  <div class="widget" data-widget="t90"></div>
+</section>
+
+<section>
+  <h2>Our \(T_{90}\) versus the GBM catalog</h2>
+  <table>
+    <tr><th>bn090131090, 50–300 keV</th><th>\(T_{90}\) (s)</th><th>start \(t_5\) (s)</th><th>\(T_{50}\) (s)</th></tr>
+    <tr><td>This lecture: counts, n0+n6+n9+na, 1.024 s bins, straight-line background</td><td>35.30</td><td>2.81</td><td>22.51</td></tr>
+    <tr><td>GBM catalog</td><td>35.07 ± 1.06</td><td>3.07</td><td>22.27 ± 0.36</td></tr>
+  </table>
+  <ul>
+    <li>They agree within the catalog uncertainty</li>
+    <li>The catalog uses the <b>photon flux</b> from spectral fits in each time bin (Lecture 6), not raw counts, so small differences are expected</li>
+    <li>Our pre-burst background window starts at −25 s because the TTE file starts there (catalog: −31.9 s)</li>
+  </ul>
+  <p class="refs">Catalog values: <a href="https://heasarc.gsfc.nasa.gov/W3Browse/all/fermigbrst.html">HEASARC fermigbrst</a>, retrieved 2 Dec 2026 · catalog method (deconvolved photon flux, 5% to 95% of fluence): Paciesas et al. (2012), <a href="https://arxiv.org/abs/1201.3099">arXiv:1201.3099</a></p>
+</section>
+
+<section>
+  <h2><span class="try">Try it</span>Short and long bursts</h2>
+  <div class="widget" data-widget="t90cat"></div>
+  <p class="refs">Two classes divided near 2 s: Kouveliotou et al. (1993), <a href="https://doi.org/10.1086/186969">doi:10.1086/186969</a> · first GBM catalog: 88 of 487 GRBs (18%) short: Paciesas et al. (2012), <a href="https://arxiv.org/abs/1201.3099">arXiv:1201.3099</a></p>
+</section>
+
+<section>
+  <h2>\(T_{90}\) is a measurement, not a property</h2>
+  <ul>
+    <li>It depends on the <b>energy band</b> (GBM: 50–300 keV) and on the detector's sensitivity</li>
+    <li>It depends on the <b>background</b> choice: windows and polynomial order (try it in the notebook)</li>
+    <li>A faint tail can sink into the noise, so faint bursts can look shorter (simulated widget: lower the strength)</li>
+    <li>The short/long divide is a statistical split of two overlapping groups; one burst's class is not certain from \(T_{90}\) alone</li>
+  </ul>
+  <div class="box ex"><b class="t">Everyday example</b>
+    <p>How long is a song that fades out? It depends on how quiet the room is and on when you decide the last note has gone. A burst's tail is the same.</p></div>
+  <p class="refs">Systematic effects on \(T_{90}\): Koshut et al. (1996), <a href="https://doi.org/10.1086/177272">doi:10.1086/177272</a> · effect of background choice, up to ~20% for some bursts: Kommers et al. (2001), <a href="https://arxiv.org/abs/astro-ph/0012519">arXiv:astro-ph/0012519</a></p>
+</section>
+
+<section>
+  <h2>Code: TTE to light curve, blocks and \(T_{90}\)</h2>
+<pre><code><span class="k">from</span> gdt.missions.fermi.gbm.finders <span class="k">import</span> TriggerFinder
+<span class="k">from</span> gdt.missions.fermi.gbm.tte <span class="k">import</span> GbmTte
+<span class="k">from</span> astropy.stats <span class="k">import</span> bayesian_blocks
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+TriggerFinder(<span class="s">'090131090'</span>).get_tte(<span class="s">'data'</span>, dets=[<span class="s">'n0'</span>,<span class="s">'n6'</span>,<span class="s">'n9'</span>,<span class="s">'na'</span>])
+t = np.sort(np.concatenate([GbmTte.open(f).slice_energy((<span class="n">50.</span>, <span class="n">300.</span>)).data.times
+                            <span class="k">for</span> f <span class="k">in</span> files]))      <span class="c"># event times since T0</span>
+
+edges = np.arange(-<span class="n">24.96</span>, <span class="n">85.96</span>, <span class="n">0.064</span>)
+counts, _ = np.histogram(t, edges)               <span class="c"># 64 ms light curve</span>
+centres = <span class="n">0.5</span>*(edges[<span class="n">1</span>:] + edges[:-<span class="n">1</span>])
+blocks = bayesian_blocks(centres, counts, fitness=<span class="s">'events'</span>, p0=<span class="n">0.01</span>)</code></pre>
+  <p class="muted small">Full, tested version with background and \(T_{90}\): <code>notebooks/Lecture_03_GBM_Data_and_Light_Curves.ipynb</code></p>
+</section>
+
+<section>
+  <h2>Lecture 3 takeaways</h2>
+  <ul>
+    <li>GBM: 12 NaI + 2 BGO detectors; data as TTE (every count), CTIME and CSPEC (pre-binned)</li>
+    <li>A light curve = choose detectors, energy band (50–300 keV), bins; subtract a background fitted in windows</li>
+    <li>Bayesian Blocks choose bins from the data; \(p_0\) sets how cautious they are</li>
+    <li>\(T_{90}\) = time from 5% to 95% of the background-subtracted counts; our 35.3 s matches the catalog 35.07 ± 1.06 s</li>
+    <li>\(T_{90}\) depends on band, detector and background: report how you measured it</li>
+    <li>Next, Lecture 4: background and signal in detail, significance and upper limits</li>
+  </ul>
+</section>
+
+<!-- ═══════════════ END LECTURE 3 ═══════════════ -->
+
+
+
+</div>
+</div>
+<div class="brand">Kamil Nadaf · GRB Data Analysis</div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="widgets.js"></script>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script>
+  // Render maths first so Reveal measures the final layout.
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\(", right: "\\)", display: false}
+    ],
+    macros: {"\\E": "\\mathbb{E}", "\\Var": "\\mathrm{Var}"},
+    throwOnError: false
+  });
+  Reveal.initialize({
+    hash: true, slideNumber: "c/t", progress: true, controls: true,
+    width: 1280, height: 720, margin: 0.04, center: false,
+    transition: "fade", transitionSpeed: "fast", pdfSeparateFragments: false, embedded: true
+  });
+  // Left contents bar: click a title to jump; current slide is highlighted.
+  (function () {
+    var ol = document.querySelector("#toc ol"), secs = Array.prototype.slice.call(document.querySelectorAll(".reveal .slides > section")), items = [];
+    secs.forEach(function (sec, i) {
+      var h = sec.querySelector("h1,h2"), hc = h ? h.cloneNode(true) : null; if (hc) Array.prototype.forEach.call(hc.querySelectorAll(".katex-mathml"), function (n) { n.remove(); });
+      var raw = hc ? hc.textContent : "", t = h ? raw.replace(/^\s*Try it\s*/, "") : "Slide " + (i + 1), tried = h && /Try it/.test(raw);
+      var li = document.createElement("li"), a = document.createElement("a"); a.href = "#/" + i; a.textContent = t.trim();
+      if (tried) { li.className = "tr"; }
+      if (sec.classList.contains("part")) { li.className = "pt"; a.textContent = sec.querySelector(".kicker").textContent + " · " + t.trim(); }
+      li.appendChild(a); ol.appendChild(li); items.push(li); });
+    // group slides by lecture; the bar shows only the lecture you are in
+    var grp = [], cur = 1, starts = {}, ltitle = {};
+    secs.forEach(function (sec, i) { var n = sec.getAttribute("data-lecture"); if (n) { cur = +n; starts[cur] = i; var hh = sec.querySelector("h1"); ltitle[cur] = hh ? hh.textContent : ""; } grp.push(cur); });
+    if (!starts[1]) starts[1] = 0;
+    var chips = document.getElementById("toc-chips");
+    Object.keys(starts).forEach(function (n) { var c = document.createElement("a"); c.href = "#/" + starts[n]; c.textContent = "L" + n; c.title = "Lecture " + n + ": " + ltitle[n]; c.setAttribute("data-n", n); chips.appendChild(c); });
+    if (/\/lectures\//.test(location.pathname)) document.getElementById("toc-back").hidden = false;
+    function sync() { var c = Reveal.getIndices().h, g = grp[c];
+      items.forEach(function (li, i) { li.classList.toggle("on", i === c); li.hidden = grp[i] !== g; });
+      document.getElementById("toc-title").textContent = "Lecture " + g + " · " + (ltitle[g] || "");
+      Array.prototype.forEach.call(chips.children, function (a) { a.classList.toggle("on", +a.getAttribute("data-n") === g); });
+      var on = items[c]; if (on) { var box = document.getElementById("toc"), top = on.offsetTop, bot = top + on.offsetHeight;
+        if (top < box.scrollTop + 40) box.scrollTop = top - 40; else if (bot > box.scrollTop + box.clientHeight - 20) box.scrollTop = bot - box.clientHeight + 20; } }
+    function show(v) { document.body.classList.toggle("toc-off", !v); setTimeout(function () { Reveal.layout(); }, 50); }
+    document.getElementById("toc-x").onclick = function () { show(false); };
+    document.getElementById("toc-open").onclick = function () { show(true); };
+    document.addEventListener("keydown", function (e) { if ((e.key === "t" || e.key === "T") && !e.ctrlKey && !e.metaKey) show(document.body.classList.contains("toc-off")); });
+    if (window.innerWidth < 900) document.body.classList.add("toc-off");
+    Reveal.on("slidechanged", sync); Reveal.on("ready", function () { sync(); Reveal.layout(); }); window.addEventListener("resize", function () { Reveal.layout(); });
+  })();
+</script>
+</body>
+</html>

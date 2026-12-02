@@ -1,0 +1,52 @@
+/* Lectures page: Netflix-style browser in the course colours (deep green, sage, cream, terracotta) */
+body.lecs { --ink: #F2EEE6; --paper: #101D1B; --g1: #1B3733; --g2: #0C1614; --sage: #97B3AE; --terra: #C4947A; --cream: #F5F2ED;
+  background: var(--paper); color: var(--cream); }
+body.lecs .nav { position: relative; z-index: 5; }
+body.lecs .logo i:first-child { background: var(--sage); }
+body.lecs .foot { background: #0A1210; color: var(--cream); border-top: 1px solid rgba(245,242,237,.12); }
+
+/* hero */
+.hero { position: relative; margin-top: -86px; padding: 150px 0 70px; min-height: 66vh; overflow: hidden;
+  background: radial-gradient(ellipse at 78% 38%, #2C5A52 0%, #17302C 38%, var(--g2) 78%); border-bottom: 1px solid rgba(245,242,237,.1); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,22,20,.92) 0%, rgba(12,22,20,.55) 46%, rgba(12,22,20,0) 75%), linear-gradient(0deg, var(--paper) 0%, rgba(16,29,27,0) 28%); pointer-events: none; }
+.hero-art { position: absolute; right: 0; top: 0; width: 66%; height: 100%; opacity: .95; }
+.hero-in { position: relative; z-index: 2; max-width: 1380px; margin: 0 auto; padding: 0 48px; }
+.hero .kick { font-family: var(--f-label); font-weight: 600; letter-spacing: .3em; font-size: 13px; color: var(--terra); text-transform: uppercase; }
+.hero h1 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(54px, 8vw, 128px); line-height: .84; margin: 12px 0 18px; max-width: 760px; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 18px; }
+.hero .meta span { font-family: var(--f-label); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid rgba(245,242,237,.35); padding: 3px 10px; border-radius: 3px; }
+.hero p { max-width: 540px; font-size: 19px; line-height: 1.55; color: rgba(245,242,237,.86); }
+.hero .btns { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+.lbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: 4px; font-family: var(--f-label); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: 14px; cursor: pointer; border: 0; }
+.lbtn.play { background: var(--cream); color: #12201E; } .lbtn.play::before { content: "▶"; font-size: 12px; }
+.lbtn.ghost { background: rgba(245,242,237,.14); color: var(--cream); backdrop-filter: blur(4px); }
+.lbtn:hover { opacity: .85; }
+
+/* rows */
+.lrow { position: relative; padding: 34px 0 6px; }
+.lrow h2 { font-family: var(--f-label); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: 17px; color: var(--cream); padding: 0 48px; max-width: 1380px; margin: 0 auto 14px; }
+.lrow h2 small { margin-left: 12px; color: var(--sage); letter-spacing: .12em; font-size: 12px; }
+.track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; padding: 14px max(48px, calc((100vw - 1284px) / 2)) 34px; scrollbar-width: none; scroll-padding-left: 48px; }
+.track::-webkit-scrollbar { display: none; }
+.arrow { position: absolute; top: 90px; bottom: 34px; width: 52px; z-index: 3; border: 0; color: var(--cream); font-size: 30px; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.lrow:hover .arrow { opacity: 1; }
+.arrow.l { left: 0; background: linear-gradient(90deg, rgba(16,29,27,.92), rgba(16,29,27,0)); } .arrow.r { right: 0; background: linear-gradient(-90deg, rgba(16,29,27,.92), rgba(16,29,27,0)); }
+
+/* poster card */
+.card { position: relative; flex: none; width: 244px; height: 350px; scroll-snap-align: start; border-radius: 6px; overflow: hidden; color: var(--cream); cursor: pointer; text-decoration: none;
+  background: linear-gradient(165deg, var(--g1) 0%, var(--g2) 100%); border: 1px solid rgba(245,242,237,.12); transition: transform .25s ease, box-shadow .25s ease; display: block; }
+.card:hover, .card:focus-visible { transform: scale(1.07); z-index: 4; box-shadow: 0 16px 40px rgba(0,0,0,.55); opacity: 1; }
+.card .art { position: absolute; left: 0; top: 0; width: 100%; height: 62%; }
+.card .num { position: absolute; left: 14px; top: 6px; font-family: var(--f-display); font-weight: 900; font-size: 92px; line-height: 1; color: var(--cream); opacity: .92; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+.card .badge { position: absolute; right: 10px; top: 12px; font-family: var(--f-label); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; background: var(--terra); color: #12201E; padding: 2px 8px; border-radius: 2px; }
+.card .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 14px; background: linear-gradient(0deg, rgba(10,18,16,.96) 62%, rgba(10,18,16,0)); }
+.card h3 { font-family: var(--f-name); font-weight: 400; font-size: 21px; line-height: 1.12; margin: 0 0 6px; }
+.card .sub { font-family: var(--f-label); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); }
+.card .more { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .3s ease, opacity .25s ease; font-size: 14px; line-height: 1.45; color: rgba(245,242,237,.88); }
+.card:hover .more, .card:focus-visible .more { max-height: 150px; opacity: 1; margin-top: 8px; }
+.card .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; } .card .tags i { font-style: normal; font-size: 11px; border: 1px solid rgba(245,242,237,.3); padding: 0 6px; border-radius: 2px; color: rgba(245,242,237,.85); }
+.card.soon { cursor: default; filter: saturate(.55); } .card.soon:hover { transform: none; box-shadow: none; } .card.soon .art, .card.soon .num { opacity: .5; }
+.card.soon .badge { background: transparent; color: var(--sage); border: 1px solid var(--sage); }
+@media (max-width: 720px) { .hero-in, .lrow h2 { padding: 0 22px; } .track { padding-left: 22px; padding-right: 22px; } .card { width: 200px; height: 296px; } .card .num { font-size: 72px; } .hero { padding-top: 130px; } .hero-art { width: 100%; opacity: .5; } }
+.hero-art svg, .card .art svg { width: 100%; height: 100%; display: block; }
+.hero-art { -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 22%); mask-image: linear-gradient(0deg, transparent 0%, #000 22%); }

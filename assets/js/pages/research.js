@@ -15,8 +15,17 @@ Site.ready.then(function (data) {
   if (ex) {
     Site.$('exp-title').textContent = r.experience_title || '';
     ex.innerHTML = (r.experience || []).map(function (e) {
+      var imgs = (e.images || []).map(function (src) {
+        return '<a href="' + esc(src) + '" target="_blank" rel="noopener">' +
+          '<img src="' + esc(src) + '" alt="" loading="lazy" ' +
+          'style="width:84px;height:84px;object-fit:cover;border-radius:8px;">' +
+          '</a>';
+      }).join('');
+      var gallery = imgs
+        ? '<div class="xp-gallery" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' + imgs + '</div>'
+        : '';
       return '<article class="xp"><div class="yr">' + esc(e.year) + '</div><div><p class="lb">' + esc(e.place) + '</p>' +
-        '<h3>' + esc(e.title) + '</h3><p class="tx">' + esc(e.text) + '</p></div></article>';
+        '<h3>' + esc(e.title) + '</h3><p class="tx">' + esc(e.text) + '</p>' + gallery + '</div></article>';
     }).join('');
   }
 
